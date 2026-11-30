@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Hisaab</title>
 <meta name="theme-color" content="#0E1419" id="themeColor">
@@ -174,7 +175,7 @@
 
   /* ---------- connect (hosted app first run) ---------- */
   #connect { position:fixed; inset:0; z-index:96; display:none; flex-direction:column; justify-content:center; padding:24px 20px calc(24px + var(--bot));
-             background:radial-gradient(120% 70% at 50% 0%, #1A5A86 0%, #0B3C5D 45%, #061D2E 100%); color:#fff; overflow-y:auto; }
+             background:radial-gradient(120% 60% at 50% 0%, #1D2832 0%, #0E1419 60%); color:#fff; overflow-y:auto; }
   #connect.on { display:flex; }
   #connect .box { max-width:420px; width:100%; margin:0 auto; }
   #connect h1 { font-size:24px; margin:16px 0 4px; } #connect p { font-size:13px; opacity:.75; margin:0 0 18px; line-height:1.5; }
@@ -182,6 +183,11 @@
   #connect input { width:100%; padding:13px; border-radius:12px; border:1.5px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; font-size:15px; }
   #connect input:focus { outline:none; border-color:#F2A541; }
   #connect .btn { background:#F2A541; color:#10212E; }
+  #connect form { margin:0; }
+  #connect .pw { position:relative; } #connect .pw input { padding-right:66px; }
+  #connect .pw button { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:0; color:#F2A541; font-size:13px; font-weight:600; padding:8px 10px; }
+  #connect .btn { margin-top:20px; }
+  #connect .linkbtn { display:block; margin:16px auto 0; background:none; border:0; color:inherit; opacity:.7; font-size:13px; text-decoration:underline; text-underline-offset:3px; }
   #connect .logo { width:64px; height:64px; border-radius:16px; box-shadow:0 10px 26px rgba(0,0,0,.4); }
 
   /* ---------- tab bar ---------- */
@@ -269,11 +275,27 @@
 
 <div id="connect"><div class="box">
   <svg class="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#104A70"/><text x="50" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="50" fill="#F2A541">₹</text><rect x="27" y="73" width="13" height="11" rx="2.5" fill="#fff"/><rect x="44" y="66" width="13" height="18" rx="2.5" fill="#fff"/><rect x="61" y="56" width="13" height="28" rx="2.5" fill="#F2A541"/></svg>
-  <h1>Connect Hisaab</h1>
-  <p>Paste your <b>Hisaab API</b> link and key once. They stay only on this phone.</p>
-  <label>API link</label><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off">
-  <label>Key</label><input id="cKey" type="text" placeholder="Your secret key" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <button class="btn" id="cSave">Connect</button>
+  <div id="loginView">
+    <h1>Sign in</h1>
+    <p>Every rupee, in its place.</p>
+    <form id="loginForm" action="about:blank" method="post" target="lsink" autocomplete="on">
+      <label for="lUser">Username</label>
+      <input id="lUser" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <label for="lPass">Password</label>
+      <div class="pw"><input id="lPass" name="password" type="password" autocomplete="current-password" required><button type="button" id="lEye">Show</button></div>
+      <button class="btn" type="submit" id="lGo">Sign in</button>
+    </form>
+    <button class="linkbtn" id="toKey" type="button">Use API link &amp; key instead</button>
+  </div>
+  <div id="keyView" hidden>
+    <h1>Connect with key</h1>
+    <p>Paste your <b>Hisaab API</b> link and key. They stay only on this phone.</p>
+    <label>API link</label><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off">
+    <label>Key</label><input id="cKey" type="text" placeholder="Your secret key" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn" id="cSave" type="button">Connect</button>
+    <button class="linkbtn" id="toLogin" type="button">Back to sign in</button>
+  </div>
+  <iframe name="lsink" id="lsink" title="" tabindex="-1" aria-hidden="true" style="display:none"></iframe>
 </div></div>
 
 <div class="app">
@@ -1040,13 +1062,18 @@ function openSettings() {
     '<div class="label">Bills · ' + inr(bills.filter(b => b.active).reduce((a, b) => a + (b.amount || 0), 0)) + ' / month</div><div class="card" style="padding:2px 14px">' +
       bills.map(b => '<button class="set-row" data-bill="' + esc(b.id) + '"><span>' + esc(b.name) + (b.active ? '' : '<span class="tag">Paused</span>') + '<div class="s">' + (b.amount ? inr(b.amount) : 'Amount varies') + ' · every ' + b.day + ordinal(b.day) + ' · ' + esc(b.account) + '</div></span><span class="chev">›</span></button>').join('') +
       '<button class="set-row" id="sAddBill"><span style="color:var(--accent);font-weight:600">+ Add bill</span></button></div>' +
-    (IN_GOOGLE ? '' : '<div class="label">Connection</div><div class="card" style="padding:2px 14px"><button class="set-row" id="sConn"><span>🔗 Hisaab API<div class="s">' +
-      esc(API ? API.url.replace(/^https:\/\/script\.google\.com\/macros\/s\/(.{6}).*/, 'script.google.com/…$1…') : 'Not connected') + '</div></span><span class="chev">›</span></button></div>'));
+    (IN_GOOGLE ? '' : '<div class="label">Account</div><div class="card" style="padding:2px 14px"><button class="set-row" id="sConn"><span>👤 ' +
+      (API && API.user ? 'Signed in as ' + esc(API.user) : 'Connected with key') + '<div class="s">' +
+      esc(API ? API.url.replace(/^https:\/\/script\.google\.com\/macros\/s\/(.{6}).*/, 'script.google.com/…$1…') : '') +
+      '</div></span><span class="chev" style="color:var(--red);font-size:13px;font-weight:600">Sign out</span></button></div>'));
   if ($('sTheme')) $('sTheme').onclick = e => { const b = e.target.closest('button'); if (!b) return; THEME = b.dataset.v; store('theme_site', THEME); applyTheme();
     [...$('sTheme').children].forEach(x => x.classList.toggle('on', x === b)); };
   $('sBud').onclick = openBudgets;
   $('sAddBill').onclick = () => openBillEdit(null);
-  if ($('sConn')) $('sConn').onclick = () => { closeDrawer(); showConnect(); };
+  if ($('sConn')) { let armed = false; $('sConn').onclick = () => {
+    if (!armed) { armed = true; $('sConn').querySelector('.chev').textContent = 'Tap again';
+      setTimeout(() => { armed = false; const c = $('sConn') && $('sConn').querySelector('.chev'); if (c) c.textContent = 'Sign out'; }, 3000); return; }
+    signOut(); }; }
   $('drawer').querySelectorAll('[data-bill]').forEach(el => el.onclick = () => openBillEdit(bills.filter(b => b.id === el.dataset.bill)[0]));
 }
 const ordinal = n => (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
@@ -1192,23 +1219,71 @@ document.addEventListener('visibilitychange', () => {
   if (today() !== lastDay) { if ($('aDate').value === lastDay) $('aDate').value = today(); lastDay = today(); if (DATA) renderAll(); }
   processQueue();
 });
-// Hosted on your own site: first time, ask for the API link + key (or take them from #api=…&key=… in the link)
-function showConnect() {
+// Hosted on your own site: sign in with username + password (the API link comes from config.json on the website),
+// or connect with the API link + key, or open a link with #api=…&key=…
+function showConnect(keyMode) {
   hideSplash();
   $('connect').classList.add('on');
+  $('loginView').hidden = !!keyMode; $('keyView').hidden = !keyMode;
   if (API) { $('cUrl').value = API.url; $('cKey').value = API.key; }
+  if (API && API.user && !$('lUser').value) $('lUser').value = API.user;
 }
+function apiPost(url, body) {
+  return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Error'); return j.data; });
+}
+function siteApiUrl() {
+  return fetch('config.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => { throw new Error('config.json not found on the website. Add it (see setup), or use API link & key.'); })
+    .then(c => { const u = String(c.api || '').trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)) throw new Error('Put your API link in config.json on GitHub (it must end with /exec)');
+      return u; });
+}
+function connected(api, d, msg) {
+  API = api; store('api', API);
+  $('connect').classList.remove('on'); setData(d); toast(msg);
+  $('lPass').value = '';
+}
+$('loginForm').addEventListener('submit', e => {
+  const f = $('loginForm');
+  if (f.dataset.ok === '1') { f.dataset.ok = ''; return; }      // the real submit below: lets iPhone offer "Save Password"
+  e.preventDefault();
+  const user = $('lUser').value.trim(), pass = $('lPass').value;
+  if (!user || !pass) return toastError('Enter username and password');
+  const b = $('lGo'); b.disabled = true; b.textContent = 'Signing in…';
+  let url;
+  siteApiUrl()
+    .then(u => { url = u; return apiPost(url, { fn: 'login', arg: { user: user, pass: pass } }); })
+    .then(r => { const api = { url: url, key: r.key, user: r.user || user };
+      return apiPost(url, { key: api.key, fn: 'getData', arg: {} }).then(d => {
+        f.dataset.ok = '1';
+        try { f.requestSubmit ? f.requestSubmit() : f.submit(); } catch (x) { f.dataset.ok = ''; }
+        setTimeout(() => connected(api, d, '✅ Welcome, ' + api.user), 60);
+      }); })
+    .catch(err => toastError(isNetErr(err) ? 'No internet' : err))
+    .finally(() => { b.disabled = false; b.textContent = 'Sign in'; });
+});
+$('lEye').onclick = () => { const i = $('lPass'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('lEye').textContent = show ? 'Hide' : 'Show'; };
+$('toKey').onclick = () => showConnect(true);
+$('toLogin').onclick = () => showConnect(false);
 $('cSave').onclick = () => {
   const url = $('cUrl').value.trim(), key = $('cKey').value.trim();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url)) return toastError('Paste the full API link ending with /exec');
   if (!key) return toastError('Enter the key');
   const b = $('cSave'); b.disabled = true; b.textContent = 'Connecting…';
-  API = { url: url, key: key };
-  server('getData').then(d => {
-    store('api', API); $('connect').classList.remove('on'); setData(d); toast('✅ Connected');
-  }).catch(e => { API = load('api', null); toastError(e); })
+  apiPost(url, { key: key, fn: 'getData', arg: {} })
+    .then(d => connected({ url: url, key: key }, d, '✅ Connected'))
+    .catch(e => toastError(isNetErr(e) ? 'No internet' : e))
     .finally(() => { b.disabled = false; b.textContent = 'Connect'; });
 };
+function signOut() {
+  if (QUEUE.length) return toastError(QUEUE.length + ' entr' + (QUEUE.length > 1 ? 'ies are' : 'y is') + ' still saving. Try again when online.');
+  try { ['api', 'data'].forEach(k => localStorage.removeItem('hisaab_' + k)); } catch (e) {}
+  const u = API && API.user; API = null; DATA = null;
+  closeDrawer(); showConnect(false); if (u) $('lUser').value = u;
+  toast('👋 Signed out');
+}
 if (!IN_GOOGLE && location.hash.length > 1) {
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('api') && hp.get('key')) { API = { url: hp.get('api'), key: hp.get('key') }; store('api', API); }
