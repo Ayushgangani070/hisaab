@@ -3,7 +3,7 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Hisaab</title>
-<meta name="theme-color" content="#0D2638" id="themeColor">
+<meta name="theme-color" content="#0E1419" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,10 +22,11 @@
   :root[data-theme=dark] { --bg:#0E1419; --card:#18212A; --line:#26313B; --text:#E8EEF3; --text2:#C9D3DC; --muted:#8B9AA7;
           --field:#111A21; --seg:#222C36; --segOn:#33404C; --segTxt:#A9B6C1; --press:#1F2933; --track:#26313B;
           --tabbg:rgba(20,28,35,.94); --accent:#F2A541; --heroA:#163B57; --heroB:#0D2638; --red:#FF6B6B; --green:#4CC487;
-          --topbg:#0D2638; --toptext:#FFFFFF; --topbtn:rgba(255,255,255,.12); --topline:#F2A541; color-scheme:dark; }
+          --topbg:#0E1419; --toptext:#FFFFFF; --topbtn:rgba(255,255,255,.10); --topline:#F2A541; color-scheme:dark; }
   * { box-sizing:border-box; font-family:'Lexend',-apple-system,sans-serif; -webkit-tap-highlight-color:transparent; }
   html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
-  .app { position:fixed; inset:0; display:flex; flex-direction:column; }
+  .app { position:fixed; top:0; left:0; right:0; bottom:0; height:var(--apph, 100%); display:flex; flex-direction:column; }
+  html, body { background:var(--bg); }
   * { scrollbar-width:none; -ms-overflow-style:none; }
   ::-webkit-scrollbar { display:none; width:0; height:0; }
   button { font:inherit; color:inherit; cursor:pointer; }
@@ -90,6 +91,10 @@
   .btn { display:block; text-align:center; text-decoration:none; width:100%; border:0; border-radius:14px; padding:15px; font-size:16px; font-weight:600; background:var(--navy); color:#fff; margin-top:16px; }
   .btn:active { transform:scale(.99); opacity:.92; } .btn:disabled { opacity:.5; }
   .btn.ghost { background:var(--card); color:var(--accent); border:1.5px solid var(--line); margin-top:10px; }
+  .lt-amt { font-size:30px; font-weight:800; text-align:center; padding:6px 0 12px; letter-spacing:-.5px; }
+  .lt-row { display:flex; justify-content:space-between; gap:12px; padding:11px 2px; border-top:1px solid var(--line); font-size:14px; }
+  .lt-row span { color:var(--muted); } .lt-row b { font-weight:600; text-align:right; }
+  .lt-note { font-size:12.5px; color:var(--muted); line-height:1.5; margin:4px 4px 6px; }
   .btn.danger { background:var(--card); color:var(--red); border:1.5px solid #F3C9C9; margin-top:10px; }
   .btn.danger.armed { background:var(--red); color:#fff; }
   .search { position:relative; } .search input { padding-left:36px; }
@@ -151,7 +156,7 @@
   /* ---------- splash ---------- */
   #splash { position:fixed; inset:0; z-index:95; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff;
             background:#FFFFFF; color:#0B3C5D; transition:opacity .35s ease, visibility .35s; }
-  :root[data-theme=dark] #splash { background:radial-gradient(120% 70% at 50% 0%, #1A5A86 0%, #0B3C5D 45%, #061D2E 100%); color:#fff; }
+  :root[data-theme=dark] #splash { background:radial-gradient(120% 60% at 50% 30%, #18303F 0%, #0E1419 70%); color:#fff; }
   #splash.hide { opacity:0; visibility:hidden; }
   .sp-ring { width:96px; height:96px; border-radius:28px; padding:6px; background:linear-gradient(145deg,rgba(11,60,93,.10),rgba(11,60,93,.02));
              box-shadow:0 16px 38px rgba(11,60,93,.25); animation:pop .5s cubic-bezier(.2,1.4,.4,1) both; }
@@ -181,7 +186,7 @@
 
   /* ---------- tab bar ---------- */
   .tabbar { flex:none; position:relative; z-index:20; display:flex; background:var(--tabbg);
-            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line); padding:3px 6px calc(2px + var(--bot)); }
+            backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line); padding:4px 6px max(4px, calc(var(--bot) - 16px)); }
   .tabbar button { flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:1px; font-size:9.5px; color:#93A0AC; padding:3px 0 2px; }
   .tabbar svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; }
   .tabbar button.on { color:var(--accent); } .tabbar button.on svg { stroke-width:2.2; }
@@ -221,6 +226,20 @@
 </head>
 <body>
 <script>
+// iPhone home-screen app: iOS reports a viewport shorter than the screen (by the status bar), leaving an empty strip
+// at the bottom. Use the real screen height instead.
+(function () {
+  function fit() {
+    try {
+      var sa = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+      var portrait = window.innerHeight > window.innerWidth;
+      var full = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+      if (sa && full > window.innerHeight) document.documentElement.style.setProperty('--apph', full + 'px');
+      else document.documentElement.style.removeProperty('--apph');
+    } catch (e) {}
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+})();
 // Runs before anything is drawn: where are we, and which theme?
 (function () {
   var d = document.documentElement, inGoogle = !!(window.google && google.script);
@@ -235,7 +254,7 @@
       var t = JSON.parse(localStorage.getItem('hisaab_theme_site') || '"dark"');
       var dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       d.dataset.theme = dark ? 'dark' : 'light';
-      document.getElementById('themeColor') && document.getElementById('themeColor').setAttribute('content', dark ? '#0D2638' : '#FFFFFF');
+      document.getElementById('themeColor') && document.getElementById('themeColor').setAttribute('content', dark ? '#0E1419' : '#FFFFFF');
     }
   } catch (e) { d.dataset.theme = inGoogle ? 'light' : 'dark'; }
 })();
@@ -356,6 +375,7 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function parseYmd(s) { const p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function fullDate(s) { const d = parseYmd(s); return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); }
 function dayLabel(s) {
   const d = parseYmd(s), t = parseYmd(today()), diff = Math.round((t - d) / 864e5);
   if (diff === 0) return 'Today'; if (diff === 1) return 'Yesterday';
@@ -492,7 +512,7 @@ function applyLocal(fn, a) {
     const i = findLocalTx(a.row, a.orig);
     if (i > -1) {
       txEffect(DATA.tx[i], -1);
-      if (fn === 'deleteTransaction') DATA.tx.splice(i, 1);
+      if (fn === 'deleteTransaction') { undoLoanLocal(DATA.tx[i]); DATA.tx.splice(i, 1); }
       else { const t = txArr(a, a.row); txEffect(t, 1); DATA.tx[i] = t; }
     }
   }
@@ -541,6 +561,16 @@ function applyLocal(fn, a) {
     s.month.budgetLeft = s.month.budget - s.month.expense;
   }
   recalcTotals(); store('data', DATA); renderAll();
+}
+function undoLoanLocal(t) {
+  if (LOAN_CATS.indexOf(t[4]) < 0) return;
+  const paying = t[4] === LOAN_CATS[0], amt = Number(t[7]) || 0;
+  const person = String(t[3]).replace(paying ? /^Loan repaid to\s*/ : /^Loan returned by\s*/, '').trim();
+  const cands = DATA.loans.filter(l => l.person === person && l.type === (paying ? 'To Pay' : 'To Receive') && l.paid >= amt - 0.001);
+  const loan = cands.filter(l => l.last === t[1])[0] || cands[0];
+  if (!loan) return;
+  loan.paid -= amt; loan.pending += amt; loan.status = loan.pending > 0.001 ? 'Pending' : 'Settled';
+  if (paying) DATA.summary.toPay += amt; else DATA.summary.toReceive += amt;
 }
 function balanceOf(name) { const a = DATA.summary.accounts.filter(x => x.name === name)[0]; return a ? a.balance : 0; }
 
@@ -673,7 +703,7 @@ $('hList').onclick = e => { const b = e.target.closest('.item'); if (b) openEdit
 /* ---------- edit sheet ---------- */
 function openEdit(t) {
   if (!t[0]) return toast('⏳ Saving this entry… try again in a second', 'warn');
-  if (LOAN_CATS.indexOf(t[4]) > -1) return toast('🤝 Loan repayment — change it in the MONEY OWED sheet', 'warn');
+  if (LOAN_CATS.indexOf(t[4]) > -1) return openLoanTx(t);
   const E = { type: t[2], amt: t[7], desc: t[3], cat: t[4], acc: t[5], to: t[6], date: t[1] };
   const keep = () => { if (!$('eAmt')) return; E.amt = $('eAmt').value; E.desc = $('eDesc').value; if ($('eCat')) E.cat = $('eCat').value;
     E.acc = $('eAcc').value; if ($('eTo')) E.to = $('eTo').value; E.date = $('eDate').value; };
@@ -712,6 +742,26 @@ function openEdit(t) {
     };
   };
   draw();
+}
+/* a loan repayment entry from History: details + delete (the loan's pending goes back up) */
+function openLoanTx(t) {
+  const paying = t[4] === LOAN_CATS[0];
+  openSheet('Loan repayment',
+    '<div class="card">' +
+    '<div class="lt-amt" style="color:' + (paying ? 'var(--red)' : 'var(--green)') + '">' + (paying ? '−' : '+') + inr(t[7]) + '</div>' +
+    '<div class="lt-row"><span>Entry</span><b>' + esc(t[3]) + '</b></div>' +
+    '<div class="lt-row"><span>Account</span><b>' + esc(t[5]) + '</b></div>' +
+    '<div class="lt-row"><span>Date</span><b>' + esc(fullDate(t[1])) + '</b></div>' +
+    '</div>' +
+    '<p class="lt-note">Deleting removes this entry and its repayment in Loans: ' + inr(t[7]) + ' goes back to pending and back into ' + esc(t[5]) + '. ' +
+    'To change the amount or date, delete it and add the repayment again from Loans.</p>' +
+    '<button class="btn danger" id="ltDel">Delete repayment</button>', 'plain');
+  let armed = false;
+  $('ltDel').onclick = () => {
+    if (!armed) { armed = true; $('ltDel').classList.add('armed'); $('ltDel').textContent = 'Tap again to delete';
+      setTimeout(() => { armed = false; const b = $('ltDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete repayment'; } }, 3000); return; }
+    closeDrawer(); submitOp('deleteTransaction', { row: t[0], orig: [t[1], t[2], t[3], t[4], t[5], t[6], t[7]] }, '🗑️ Repayment deleted');
+  };
 }
 /* ================= LOANS ================= */
 function renderLoans() {
@@ -1066,7 +1116,7 @@ const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)')
 function applyTheme() {
   const dark = !IN_GOOGLE && (THEME === 'dark' || (THEME === 'auto' && mq && mq.matches));
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const tc = $('themeColor'); if (tc) tc.setAttribute('content', dark ? '#0D2638' : '#FFFFFF');
+  const tc = $('themeColor'); if (tc) tc.setAttribute('content', dark ? '#0E1419' : '#FFFFFF');
 }
 if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
 
