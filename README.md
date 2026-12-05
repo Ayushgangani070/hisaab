@@ -2,6 +2,8 @@
 
 **Every rupee, in its place.**
 
+![Version](https://img.shields.io/badge/version-1.0.0-0D2638) ![PWA](https://img.shields.io/badge/PWA-installable-2E9E5B) ![Backend](https://img.shields.io/badge/backend-Google%20Apps%20Script-4285F4) ![Data](https://img.shields.io/badge/data-Google%20Sheets-0F9D58)
+
 Hisaab is a personal finance and small-business tracker that runs as an installable web app (PWA) on your phone. A Google Sheet holds all the data, and a Google Apps Script web app serves as the API between the two. There is no separate server or database, and no monthly cost.
 
 **Live app:** https://ayushgangani070.github.io/hisaab/
@@ -51,6 +53,7 @@ Switch with the 💼 button next to Settings. Business mode uses the same bank a
 | `config.json` | URL of the Apps Script web app the app connects to |
 | `manifest.json` | PWA manifest (name, colours, icons) |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | App icons |
+| `CHANGELOG.md` | Release history |
 
 ### Sheet tabs
 
@@ -63,6 +66,9 @@ Hidden tabs can be opened from **View → Hidden sheets**. Tabs marked as app-ma
 ---
 
 ## Setup and updates
+
+### Installing on a phone
+Open the live app link in your phone's browser, sign in, then choose **Add to Home Screen** (Safari: Share → Add to Home Screen; Chrome: ⋮ → Install app).
 
 ### Updating the app (`index.html`)
 1. In this repository, choose **Add file → Upload files**, upload the new `index.html` and commit.

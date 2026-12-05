@@ -1,0 +1,10 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit private Apps Script copies (API key, password)
+*.gs
+*.env
+secrets*
