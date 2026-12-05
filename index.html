@@ -105,6 +105,24 @@
   .monthnav b { font-size:15px; }
   .totals { display:flex; gap:10px; font-size:12px; color:var(--muted); justify-content:center; margin:4px 0 0; }
 
+  /* ---------- business mode ---------- */
+  html:not(.biz) .tabbar .bz, html.biz .tabbar .ps { display:none; }
+  html.biz .top { border-bottom-color:#7E57C2 !important; }
+  html.biz #modeBtn { background:#7E57C2; } html.biz #modeBtn svg { stroke:#fff; }
+  html.biz .tabbar button.on { color:#9C7BE0; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 12px; } .tiles.three { grid-template-columns:repeat(3,1fr); }
+  .tiles button { border:0; background:var(--card); border-radius:14px; padding:10px 4px 9px; font-size:11.5px; color:var(--text2); display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .tiles button span { font-size:22px; }
+  .prod { display:block; width:100%; text-align:left; border:0; background:var(--card); border-radius:16px; padding:13px 14px; margin-bottom:10px; color:var(--text); }
+  .prod .h { display:flex; justify-content:space-between; align-items:center; gap:8px; } .prod .h b { font-size:15px; }
+  .prod .q { font-size:20px; font-weight:700; white-space:nowrap; } .prod .q small { font-size:11px; color:var(--muted); font-weight:500; margin-left:3px; }
+  .prod .s { font-size:12px; color:var(--muted); margin-top:4px; display:flex; justify-content:space-between; gap:8px; }
+  .prod.low .q { color:var(--red); } .prod.off { opacity:.55; }
+  .total { text-align:center; font-size:13px; color:var(--muted); margin:8px 0 2px; } .total b { color:var(--text); font-size:16px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:5px; }
+  .btnrow { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px; } .btnrow .btn { margin:0; padding:12px 4px; font-size:13.5px; }
+  .btn.alt { background:var(--seg); color:var(--text); }
+
   /* ---------- business ---------- */
   .bhero { background:linear-gradient(135deg,#3B2A6B,#22184A); color:#fff; border-radius:18px; padding:16px; margin-bottom:14px; }
   .bhero .t { font-size:12px; opacity:.75; } .bhero .v { font-size:30px; font-weight:700; margin:2px 0 10px; letter-spacing:-.5px; }
@@ -350,9 +368,10 @@
 <div class="app">
 <div class="top">
   <svg class="logo" viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#104A70"/><stop offset="1" stop-color="#07243A"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg)"/><text x="50" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="50" fill="#F2A541">₹</text><rect x="27" y="73" width="13" height="11" rx="2.5" fill="#fff"/><rect x="44" y="66" width="13" height="18" rx="2.5" fill="#fff"/><rect x="61" y="56" width="13" height="28" rx="2.5" fill="#F2A541"/></svg>
-  <div class="name">Hisaab<small>Every rupee, in its place.</small></div>
+  <div class="name">Hisaab<small id="topSub">Every rupee, in its place.</small></div>
   <div class="sp"></div>
   <span class="sync" id="syncBadge"></span>
+  <button class="iconbtn" id="modeBtn" aria-label="Business mode"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 13h18"/></svg></button>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="refreshBtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
 </div>
@@ -406,16 +425,18 @@
     <div id="lList"></div>
   </section>
 
-  <!-- ================= BUSINESS ================= -->
-  <section id="s-biz">
-    <h2>Business</h2>
+  <!-- ================= BUSINESS (business mode) ================= -->
+  <section id="s-bhome">
     <div id="bHero"></div>
-    <div class="seg" id="bView"><button data-v="add" class="on">➕ Add</button><button data-v="list">📜 Entries</button><button data-v="report">📊 Report</button></div>
+    <div class="tiles" id="bTiles">
+      <button data-act="Buy"><span>🛒</span>Buy stock</button><button data-act="Sell"><span>💵</span>Sell</button>
+      <button data-act="Give"><span>🤝</span>Give to party</button><button data-act="Pay"><span>💸</span>Payment</button>
+    </div>
     <div id="bAdd" class="card">
       <div class="seg type" id="bType"><button data-v="Expense" class="on">Money out</button><button data-v="Income">Money in</button></div>
       <input id="bAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0">
       <label class="flabel">Description</label>
-      <input id="bDesc" class="field" type="text" list="bDescList" placeholder="e.g. Kurti stock, Meesho payout" autocomplete="off">
+      <input id="bDesc" class="field" type="text" list="bDescList" placeholder="e.g. Courier, Meesho payout" autocomplete="off">
       <datalist id="bDescList"></datalist>
       <label class="flabel">Category</label><div class="chips" id="bCats"></div>
       <div class="row2">
@@ -425,8 +446,27 @@
       <p class="lt-note" id="bNote"></p>
       <button class="btn" id="bSave">Save</button>
     </div>
-    <div id="bList" style="display:none"></div>
-    <div id="bReport" style="display:none"></div>
+  </section>
+  <section id="s-bhist">
+    <h2>Business history</h2>
+    <div class="seg" id="bhType"><button data-v="" class="on">All</button><button data-v="money">Money</button><button data-v="stock">Stock</button></div>
+    <div id="bList"></div>
+  </section>
+  <section id="s-stock">
+    <h2>Stock</h2>
+    <div class="two"><div class="card"><div class="t">Pieces in stock</div><div class="v" id="skQty">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
+    <button class="btn" id="addProdBtn" style="margin:0 0 14px">+ Add product</button>
+    <div id="skList"></div>
+  </section>
+  <section id="s-parties">
+    <h2>Parties</h2>
+    <div class="two"><div class="card"><div class="t">They owe you</div><div class="v pos" id="ptGet">₹ 0</div></div><div class="card"><div class="t">You owe them</div><div class="v neg" id="ptPay">₹ 0</div></div></div>
+    <div class="tiles three" id="ptTiles"><button data-act="Give"><span>🤝</span>Give stock</button><button data-act="Return"><span>↩️</span>Stock back</button><button data-act="Pay"><span>💸</span>Payment</button></div>
+    <div id="ptList"></div>
+  </section>
+  <section id="s-breport">
+    <h2>Business report</h2>
+    <div id="bReport"></div>
   </section>
 
   <!-- ================= OVERVIEW ================= -->
@@ -449,11 +489,15 @@
 </main>
 
 <nav class="tabbar" id="tabbar">
-  <button data-s="add" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
-  <button data-s="history"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
-  <button data-s="loans"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Loans</button>
-  <button data-s="biz"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 13h18"/></svg>Business</button>
-  <button data-s="overview"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>Overview</button>
+  <button class="bz" data-s="bhome"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home</button>
+  <button class="bz" data-s="bhist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
+  <button class="bz" data-s="stock"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Stock</button>
+  <button class="bz" data-s="parties"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Parties</button>
+  <button class="bz" data-s="breport"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>Report</button>
+  <button class="ps on" data-s="add"><svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
+  <button class="ps" data-s="history"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
+  <button class="ps" data-s="loans"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Loans</button>
+  <button class="ps" data-s="overview"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>Overview</button>
 </nav>
 </div>
 
@@ -630,6 +674,28 @@ function applyLocal(fn, a) {
   const s = DATA.summary, amt = Number(a.amount);
   if (!DATA.biz) DATA.biz = [];
   if (fn === 'addBizTx') { const e = bizArr(a); bizEffect(e, 1); DATA.biz.push(e); }
+  if (!DATA.stock) DATA.stock = []; if (!DATA.products) DATA.products = [];
+  if (fn === 'addStockTx') {
+    const cash = a.account && (a.action !== 'Buy' || a.account);
+    if (cash) { const inc = a.action === 'Sell' || a.action === 'Receive';
+      const e = bizArr({ type: inc ? 'Income' : 'Expense', amount: a.amount, description: (ACT[a.action] || {}).verb + ' ' + (a.product || a.party || ''),
+                         category: a.action === 'Buy' ? 'Stock' : a.action === 'Sell' ? 'Sales' : a.action === 'Pay' ? 'Supplier payment' : 'Party payment', account: a.account, date: a.date });
+      e[9] = 'linked'; bizEffect(e, 1); DATA.biz.push(e); }
+    DATA.stock.push([a.date, a.action, a.party || '', a.product || '', Number(a.qty) || 0, Number(a.rate) || 0, Number(a.amount) || 0, a.account || '', a.note || '', '', '', 'pending']);
+  }
+  if (fn === 'deleteStockTx') {
+    const i = DATA.stock.findIndex(r => r[9] === a.id);
+    if (i > -1) { const r = DATA.stock[i];
+      if (r[10]) { const k = DATA.biz.findIndex(e => e[7] === r[10]); if (k > -1) { bizEffect(DATA.biz[k], -1); DATA.biz.splice(k, 1); } }
+      DATA.stock.splice(i, 1); }
+  }
+  if (fn === 'saveProduct') {
+    const i = DATA.products.findIndex(p => p[0] === a.id);
+    if (i > -1) { const old = DATA.products[i][1]; DATA.products[i] = [a.id, a.name, Number(a.buy) || 0, Number(a.sell) || 0, a.active !== false];
+      if (old !== a.name) DATA.stock.forEach(r => { if (r[3] === old) r[3] = a.name; }); }
+    else DATA.products.push([a.newId || ('P' + uid()), a.name, Number(a.buy) || 0, Number(a.sell) || 0, a.active !== false]);
+  }
+  if (fn === 'deleteProduct') { const i = DATA.products.findIndex(p => p[0] === a.id); if (i > -1) DATA.products.splice(i, 1); }
   if (fn === 'updateBizTx' || fn === 'deleteBizTx') {
     const i = DATA.biz.findIndex(e => e[7] === a.id);
     if (i > -1) { bizEffect(DATA.biz[i], -1);
@@ -1453,12 +1519,25 @@ function openBudgets() {
   };
 }
 
-/* ================= BUSINESS ================= */
-// Same accounts as personal. Money out of the business = you give the "Business" khata more; money in = it pays you back.
-const BIZ_DEF = { Expense: ['Stock', 'Shipping', 'Packaging', 'Ads', 'Returns', 'Other'], Income: ['Meesho', 'Sales', 'Other'] };
-const BIZ_ICON = { Stock: '📦', Shipping: '🚚', Packaging: '🎁', Ads: '📣', Returns: '↩️', Meesho: '🛒', Sales: '💵', Other: '🧾' };
-let BZ = { view: load('bview', 'add'), type: 'Expense', cat: '', catManual: false, y: new Date().getFullYear(), m: new Date().getMonth(), rep: 'month', newCat: false };
+/* ================= BUSINESS MODE ================= */
+// Same accounts as personal. Business money out = you give the "Business" khata more; money in = it pays you back.
+// Products + STOCK ledger: Buy (on credit → you owe the party), Sell, Give (party owes you), Return, Pay, Receive.
+const BIZ_DEF = { Expense: ['Stock', 'Shipping', 'Packaging', 'Ads', 'Returns', 'Supplier payment', 'Other'], Income: ['Meesho', 'Sales', 'Party payment', 'Other'] };
+const BIZ_ICON = { Stock: '📦', Shipping: '🚚', Packaging: '🎁', Ads: '📣', Returns: '↩️', Meesho: '🛒', Sales: '💵', Other: '🧾', 'Supplier payment': '💸', 'Party payment': '💰' };
+const ACT = {
+  Buy:     { icon: '🛒', title: 'Buy stock',          verb: 'Bought',   party: 'Bought from (supplier)' },
+  Sell:    { icon: '💵', title: 'Sell',               verb: 'Sold',     party: 'Sold to (optional)' },
+  Give:    { icon: '🤝', title: 'Give stock to party', verb: 'Gave',    party: 'Given to' },
+  Return:  { icon: '↩️', title: 'Stock back from party', verb: 'Got back', party: 'Returned by' },
+  Pay:     { icon: '💸', title: 'Pay a party',        verb: 'Paid',     party: 'Paid to' },
+  Receive: { icon: '💰', title: 'Money from a party', verb: 'Received', party: 'Received from' }
+};
+let MODE = load('mode', 'personal');
+let BZ = { type: 'Expense', cat: '', catManual: false, hist: '' };
 function bizList() { return (DATA && DATA.biz) || []; }
+function stockRows() { return (DATA && DATA.stock) || []; }
+function products() { return (DATA && DATA.products) || []; }
+function prodOf(name) { return products().filter(p => p[1] === name)[0]; }
 function bizCats(type) {
   const n = {};
   bizList().forEach(e => { if (e[2] === type && e[4]) n[e[4]] = (n[e[4]] || 0) + 1; });
@@ -1468,6 +1547,30 @@ function bizCats(type) {
 function bizIcon(c, type) { return BIZ_ICON[c] || (type === 'Income' ? '💰' : '🧾'); }
 function bizMonth(y, m) { return bizList().filter(e => { const d = parseYmd(e[1]); return d.getFullYear() === y && d.getMonth() === m; }); }
 function sumBy(list, type) { return list.filter(e => e[2] === type).reduce((a, e) => a + e[6], 0); }
+// stock per product, balance per party (+ they owe you, − you owe them), pieces with each party per product
+function stockCalc(rows) {
+  const qty = {}, party = {}, out = {};
+  (rows || stockRows()).forEach(r => {
+    const a = r[1], pt = r[2], pr = r[3], q = Number(r[4]) || 0, amt = Number(r[6]) || 0;
+    if (pr) qty[pr] = (qty[pr] || 0) + (a === 'Buy' || a === 'Return' ? q : a === 'Sell' || a === 'Give' ? -q : 0);
+    if (pt) party[pt] = (party[pt] || 0) + (a === 'Give' || a === 'Pay' ? amt : a === 'Return' || a === 'Receive' || (a === 'Buy' && !r[7]) ? -amt : 0);
+    if (pt && pr && (a === 'Give' || a === 'Return')) { const k = pt + '\u0001' + pr; out[k] = (out[k] || 0) + (a === 'Give' ? q : -q); }
+  });
+  return { qty: qty, party: party, out: out };
+}
+function partyNames() { const s = {}; stockRows().forEach(r => { if (r[2]) s[r[2]] = 1; }); return Object.keys(s).sort((a, b) => a.localeCompare(b)); }
+function qtyTxt(n) { return (Math.round(n * 100) / 100).toLocaleString('en-IN'); }
+
+/* --- mode switch (button next to ⚙️) --- */
+function setMode(m, quiet) {
+  MODE = m === 'biz' ? 'biz' : 'personal'; store('mode', MODE);
+  document.documentElement.classList.toggle('biz', MODE === 'biz');
+  $('topSub').textContent = MODE === 'biz' ? '💼 Business mode' : 'Every rupee, in its place.';
+  $('modeBtn').setAttribute('aria-label', MODE === 'biz' ? 'Back to personal' : 'Business mode');
+  $('tabbar').querySelector(MODE === 'biz' ? '[data-s="bhome"]' : '[data-s="add"]').click();
+  if (!quiet) toast(MODE === 'biz' ? '💼 Business mode' : '👤 Personal mode');
+}
+$('modeBtn').onclick = () => setMode(MODE === 'biz' ? 'personal' : 'biz');
 
 function renderBiz() {
   if (!DATA) return;
@@ -1477,52 +1580,33 @@ function renderBiz() {
   $('bHero').innerHTML = '<div class="bhero"><div class="t">' + MONTHS[n.getMonth()] + ' profit</div><div class="v">' + (prof < 0 ? '−' : '') + inr(Math.abs(prof)) + '</div>' +
     '<div class="accs"><div>Money in<b>' + inr(inn) + '</b></div><div>Money out<b>' + inr(out) + '</b></div><div>Entries<b>' + mon.length + '</b></div></div>' +
     '<div class="kh"><span>' + (kp > 0.001 ? 'You have put in more than it made · business owes you' : kp < -0.001 ? 'Business money sitting in your accounts' : 'Business and personal are square') + '</span><b>' + inr(Math.abs(kp)) + '</b></div></div>';
-  [...$('bView').children].forEach(x => x.classList.toggle('on', x.dataset.v === BZ.view));
-  $('bAdd').style.display = BZ.view === 'add' ? '' : 'none';
-  $('bList').style.display = BZ.view === 'list' ? '' : 'none';
-  $('bReport').style.display = BZ.view === 'report' ? '' : 'none';
-  renderBizAdd();
-  if (BZ.view === 'list') renderBizList();
-  if (BZ.view === 'report') renderBizReport();
+  renderBizAdd(); renderBizList(); renderStock(); renderParties(); renderBizReport();
 }
-$('bView').onclick = e => { const b = e.target.closest('button'); if (!b) return; BZ.view = b.dataset.v; store('bview', BZ.view); renderBiz(); };
 
-/* --- add --- */
+/* --- Home: money out / money in (fixed categories) --- */
 function renderBizAdd() {
   const inc = BZ.type === 'Income';
   [...$('bType').children].forEach(x => x.classList.toggle('on', x.dataset.v === BZ.type));
-  $('bType').className = 'seg type ' + (inc ? 'inc' : 'exp');
   const cats = bizCats(BZ.type);
-  if (BZ.cat && cats.indexOf(BZ.cat) < 0) cats.splice(cats.length - 1, 0, BZ.cat);
-  $('bCats').innerHTML = BZ.newCat
-    ? '<input id="bNewCat" class="field" placeholder="New category name" style="flex:1"><button class="chip on" id="bNewOk" type="button">Add</button><button class="chip" id="bNewX" type="button">✕</button>'
-    : cats.map(c => '<button type="button" class="chip' + (c === BZ.cat ? ' on' : '') + '" data-c="' + esc(c) + '">' + bizIcon(c, BZ.type) + ' ' + esc(c) + '</button>').join('') +
-      '<button type="button" class="chip add" data-new="1">+ New</button>';
-  if (BZ.newCat) { $('bNewCat').focus();
-    const ok = () => { const v = $('bNewCat').value.trim(); if (!v) return; BZ.cat = v; BZ.catManual = true; BZ.newCat = false; renderBizAdd(); };
-    $('bNewOk').onclick = ok; $('bNewCat').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
-    $('bNewX').onclick = () => { BZ.newCat = false; renderBizAdd(); }; }
+  $('bCats').innerHTML = cats.map(c => '<button type="button" class="chip' + (c === BZ.cat ? ' on' : '') + '" data-c="' + esc(c) + '">' + bizIcon(c, BZ.type) + ' ' + esc(c) + '</button>').join('');
   const sel = $('bAcc').value;
   $('bAcc').innerHTML = options(DATA.opts.accounts, sel || DATA.opts.accounts[0]);
   if (!$('bDate').value) $('bDate').value = today();
   $('bAccLbl').textContent = inc ? 'Came into' : 'Paid from';
-  const descs = {}; bizList().forEach(e => { if (e[3] && e[2] === BZ.type) descs[e[3]] = 1; });
+  const descs = {}; bizList().forEach(e => { if (e[3] && e[2] === BZ.type && e[9] !== 'linked') descs[e[3]] = 1; });
   $('bDescList').innerHTML = Object.keys(descs).slice(-60).map(d => '<option value="' + esc(d) + '">').join('');
-  $('bNote').innerHTML = inc ? 'Money comes into <b>' + esc($('bAcc').value) + '</b>. In personal Loans the <b>Business</b> khata goes down (business paid you back). Not counted as personal income.'
-                             : 'Money goes out of <b>' + esc($('bAcc').value) + '</b>. In personal Loans the <b>Business</b> khata goes up (you gave it the money). Not counted as personal expense.';
+  $('bNote').innerHTML = (inc ? 'Money comes into <b>' : 'Money goes out of <b>') + esc($('bAcc').value) + '</b>. Not counted as personal ' + (inc ? 'income' : 'expense') +
+    '. For stock use the buttons above.';
   $('bSave').textContent = inc ? 'Save money in' : 'Save money out';
 }
 $('bType').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === BZ.type) return; BZ.type = b.dataset.v; BZ.cat = ''; BZ.catManual = false; renderBizAdd(); };
-$('bCats').onclick = e => { const b = e.target.closest('.chip'); if (!b || BZ.newCat) return;
-  if (b.dataset.new) { BZ.newCat = true; renderBizAdd(); return; }
-  BZ.cat = b.dataset.c; BZ.catManual = true; renderBizAdd(); };
+$('bCats').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; BZ.cat = b.dataset.c; BZ.catManual = true; renderBizAdd(); };
 $('bAcc').onchange = renderBizAdd;
-// same description as before → same category
 $('bDesc').addEventListener('input', () => {
   if (BZ.catManual) return;
   const d = $('bDesc').value.trim().toLowerCase(); if (!d) return;
   const hit = bizList().slice().reverse().filter(e => e[2] === BZ.type && String(e[3]).toLowerCase() === d)[0];
-  if (hit && hit[4] !== BZ.cat) { BZ.cat = hit[4]; renderBizAdd(); }
+  if (hit && hit[4] !== BZ.cat && bizCats(BZ.type).indexOf(hit[4]) > -1) { BZ.cat = hit[4]; renderBizAdd(); }
 });
 $('bSave').onclick = () => {
   const a = { type: BZ.type, amount: $('bAmt').value, description: $('bDesc').value.trim(), category: BZ.cat, account: $('bAcc').value, date: $('bDate').value || today() };
@@ -1534,30 +1618,247 @@ $('bSave').onclick = () => {
   submitAdd('addBizTx', a, '💼 ' + (a.type === 'Income' ? '+' : '−') + inr(amt) + ' ' + (a.description || a.category) + ' saved');
   $('bAmt').value = ''; $('bDesc').value = ''; BZ.cat = ''; BZ.catManual = false; renderBizAdd();
 };
+$('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
+$('ptTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
 
-/* --- entries --- */
-function renderBizList() {
-  const list = bizMonth(BZ.y, BZ.m).map(e => ({ e: e, i: bizList().indexOf(e) }))
-    .sort((a, b) => (b.e[1] > a.e[1] ? 1 : b.e[1] < a.e[1] ? -1 : b.i - a.i));
-  const inn = sumBy(list.map(x => x.e), 'Income'), out = sumBy(list.map(x => x.e), 'Expense');
-  let html = '<div class="monthnav"><button id="bPrev">‹</button><b>' + MONTHS[BZ.m] + ' ' + BZ.y + '</b><button id="bNext">›</button></div>' +
-    (list.length ? '<div class="totals"><span class="pos">In ' + inr(inn) + '</span><span>·</span><span class="neg">Out ' + inr(out) + '</span><span>·</span><span>Profit ' + (inn - out < 0 ? '−' : '') + inr(Math.abs(inn - out)) + '</span></div>' : '');
-  if (!list.length) html += '<div class="empty">No business entries in ' + MONTHS[BZ.m] + '</div>';
-  let day = null;
-  list.forEach(x => {
-    const e = x.e, inc = e[2] === 'Income';
-    if (e[1] !== day) { if (day) html += '</div>'; day = e[1]; html += '<div class="day"><span>' + dayLabel(day) + '</span><span></span></div><div class="list">'; }
-    html += '<button class="item" data-bi="' + x.i + '"><div class="ic" style="background:' + (inc ? TYPE_STYLE.Income[0] : TYPE_STYLE.Expense[0]) + '">' + bizIcon(e[4], e[2]) + '</div>' +
-      '<div class="mid"><div>' + esc(e[3] || e[4]) + (e[8] === 'pending' ? ' ⏳' : '') + '</div><div class="s">' + esc(e[4]) + ' · ' + esc(e[5]) + '</div></div>' +
-      '<div class="amt" style="color:' + (inc ? 'var(--green)' : 'var(--red)') + '">' + (inc ? '+' : '−') + inr(e[6]) + '</div></button>';
-  });
-  if (day) html += '</div>';
-  $('bList').innerHTML = html;
-  $('bPrev').onclick = () => { BZ.m--; if (BZ.m < 0) { BZ.m = 11; BZ.y--; } renderBizList(); };
-  $('bNext').onclick = () => { BZ.m++; if (BZ.m > 11) { BZ.m = 0; BZ.y++; } renderBizList(); };
+/* --- one stock / party entry (Buy, Sell, Give, Return, Pay, Receive) --- */
+function openStockForm(action, pre) {
+  pre = pre || {};
+  if (action === 'Pay' && !pre.fixed) pre.payTabs = true;
+  const goods = action !== 'Pay' && action !== 'Receive';
+  const prods = products().filter(p => p[4] || p[1] === pre.product);
+  if (goods && !prods.length) { toast('Add a product first', 'warn'); return openProduct(null); }
+  const c = stockCalc(), A = ACT[action];
+  const parties = partyNames();
+  // Return: only products this party has
+  let plist = prods.map(p => p[1]);
+  if (action === 'Return' && pre.party) plist = plist.filter(n => (c.out[pre.party + '\u0001' + n] || 0) > 0);
+  const prod = pre.product && plist.indexOf(pre.product) > -1 ? pre.product : plist[0] || '';
+  const credit = pre.credit !== undefined ? pre.credit : action === 'Buy';
+  openSheet(A.icon + ' ' + A.title,
+    (pre.payTabs || (pre.fixed && (action === 'Pay' || action === 'Receive')) ? '<div class="seg type" id="sfPR"><button data-v="Pay"' + (action === 'Pay' ? ' class="on"' : '') + '>I paid a party</button><button data-v="Receive"' + (action === 'Receive' ? ' class="on"' : '') + '>A party paid me</button></div>' : '') +
+    '<div class="card">' +
+    '<label class="flabel" style="margin-top:0">' + A.party + '</label><input id="sfParty" class="field" list="sfParties" autocomplete="off" value="' + esc(pre.party || '') + '" placeholder="Name, e.g. Ketan">' +
+    '<datalist id="sfParties">' + parties.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist><div class="hint" id="sfPHint"></div>' +
+    (goods ? '<label class="flabel">Product</label><select id="sfProd" class="field">' + plist.map(n => '<option' + (n === prod ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select><div class="hint" id="sfQHint"></div>' +
+      '<div class="row2"><div><label class="flabel">Quantity</label><input id="sfQty" class="field" type="number" inputmode="decimal" placeholder="0" value="' + esc(pre.qty || '') + '"></div>' +
+      '<div><label class="flabel">Price per piece</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0"></div></div>' +
+      '<div class="total" id="sfTotal"></div>'
+      : '<input id="sfAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(pre.amount || '') + '">') +
+    (action === 'Buy' ? '<label class="flabel">Payment</label><div class="seg" id="sfCredit" style="margin-bottom:0"><button data-v="1"' + (credit ? ' class="on"' : '') + '>On credit (pay later)</button><button data-v="0"' + (!credit ? ' class="on"' : '') + '>Paid now</button></div>' : '') +
+    '<div id="sfAccBox"><label class="flabel">' + (action === 'Sell' || action === 'Receive' ? 'Money came into' : 'Paid from') + '</label><select id="sfAcc" class="field">' + options(DATA.opts.accounts, DATA.opts.accounts[0]) + '</select></div>' +
+    '<div class="row2"><div><label class="flabel">Date</label><input id="sfDate" class="field" type="date" value="' + today() + '"></div>' +
+    '<div><label class="flabel">Note</label><input id="sfNote" class="field" placeholder="optional"></div></div>' +
+    '</div><p class="lt-note" id="sfExplain"></p><button class="btn" id="sfSave">Save</button>');
+  let isCredit = credit;
+  const rateFor = () => {
+    const p = prodOf($('sfProd').value); if (!p) return '';
+    if (action === 'Buy') return p[2];
+    if (action === 'Return') { const g = stockRows().slice().reverse().filter(r => r[1] === 'Give' && r[2] === $('sfParty').value.trim() && r[3] === p[1])[0]; return g ? g[5] : p[3]; }
+    return p[3];
+  };
+  const upd = () => {
+    const party = $('sfParty').value.trim(), bal = c.party[party];
+    $('sfPHint').textContent = party && bal ? (bal > 0 ? party + ' owes you ' + inr(bal) : 'You owe ' + party + ' ' + inr(-bal)) : '';
+    let amt;
+    if (goods) {
+      const pr = $('sfProd').value, have = action === 'Return' ? (c.out[party + '\u0001' + pr] || 0) : (c.qty[pr] || 0);
+      $('sfQHint').textContent = pr ? (action === 'Return' ? (party ? party + ' has ' + qtyTxt(have) + ' pieces' : '') : 'In stock: ' + qtyTxt(have)) : '';
+      amt = (Number($('sfQty').value) || 0) * (Number($('sfRate').value) || 0);
+      $('sfTotal').innerHTML = 'Total <b>' + inr(amt) + '</b>';
+    } else amt = Number($('sfAmt').value) || 0;
+    const cash = action === 'Sell' || action === 'Pay' || action === 'Receive' || (action === 'Buy' && !isCredit);
+    $('sfAccBox').style.display = cash ? '' : 'none';
+    const pn = party || 'the party';
+    $('sfExplain').innerHTML = {
+      Buy: isCredit ? 'Stock goes up. You will owe <b>' + esc(pn) + '</b> ' + inr(amt) + ' (pay later from Parties).' : 'Stock goes up and ' + inr(amt) + ' goes out of the account now.',
+      Sell: 'Stock goes down and ' + inr(amt) + ' comes into the account.',
+      Give: 'Stock goes down. <b>' + esc(pn) + '</b> will owe you ' + inr(amt) + '.',
+      Return: 'Stock comes back. <b>' + esc(pn) + '</b> owes you ' + inr(amt) + ' less.',
+      Pay: inr(amt) + ' goes out of the account. You owe <b>' + esc(pn) + '</b> that much less.',
+      Receive: inr(amt) + ' comes into the account. <b>' + esc(pn) + '</b> owes you that much less.'
+    }[action];
+  };
+  if (goods) { $('sfRate').value = pre.rate || rateFor(); $('sfProd').onchange = () => { $('sfRate').value = rateFor(); upd(); }; $('sfQty').oninput = upd; $('sfRate').oninput = upd; }
+  else $('sfAmt').oninput = upd;
+  $('sfParty').oninput = () => {
+    if (action === 'Return') { const k = $('sfParty').value.trim(); if (partyNames().indexOf(k) > -1) return openStockForm('Return', { party: k }); }
+    upd();
+  };
+  if ($('sfCredit')) $('sfCredit').onclick = e => { const b = e.target.closest('button'); if (!b) return; isCredit = b.dataset.v === '1';
+    [...$('sfCredit').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
+  if ($('sfPR')) $('sfPR').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v !== action) openStockForm(b.dataset.v, { party: $('sfParty').value.trim(), amount: $('sfAmt').value, fixed: true }); };
+  upd();
+  $('sfSave').onclick = () => {
+    const p = { action: action, party: $('sfParty').value.trim(), date: $('sfDate').value || today(), note: $('sfNote').value.trim() };
+    const cash = action === 'Sell' || action === 'Pay' || action === 'Receive' || (action === 'Buy' && !isCredit);
+    if (cash) p.account = $('sfAcc').value;
+    if (goods) {
+      p.product = $('sfProd').value; p.qty = Number($('sfQty').value); p.rate = Number($('sfRate').value);
+      if (!p.product) return toastError(action === 'Return' ? (p.party ? p.party + ' has none of your stock' : 'Enter the party first') : 'Pick a product');
+      if (!(p.qty > 0)) return toastError('Enter the quantity');
+      if (!(p.rate >= 0) || $('sfRate').value === '') return toastError('Enter the price');
+      p.amount = Math.round(p.qty * p.rate * 100) / 100;
+      const have = action === 'Return' ? (c.out[p.party + '\u0001' + p.product] || 0) : (c.qty[p.product] || 0);
+      if ((action === 'Sell' || action === 'Give' || action === 'Return') && p.qty > have + 1e-9)
+        return toastError(action === 'Return' ? p.party + ' has only ' + qtyTxt(have) + ' pieces' : 'Only ' + qtyTxt(have) + ' in stock');
+    } else { p.amount = Number($('sfAmt').value); if (!(p.amount > 0)) return toastError('Enter an amount'); }
+    if (action !== 'Sell' && action !== 'Buy' && !p.party) return toastError('Enter the party name');
+    if (action === 'Buy' && isCredit && !p.party) return toastError('On credit: enter who you bought from');
+    if (cash && !(p.amount > 0)) return toastError('Enter an amount');
+    if (cash && (action === 'Pay' || action === 'Buy') && p.amount > balanceOf(p.account) + 0.001) return toastError('Not enough balance in ' + p.account + ' (' + inr(balanceOf(p.account)) + ')');
+    closeSheet();
+    submitAdd('addStockTx', p, A.icon + ' ' + A.verb + ' ' + (goods ? qtyTxt(p.qty) + ' × ' + p.product : inr(p.amount)) + (p.party ? (action === 'Buy' || action === 'Receive' || action === 'Return' ? ' · ' : ' · ') + p.party : ''));
+  };
 }
-$('bList').addEventListener('click', e => { const b = e.target.closest('[data-bi]'); if (b) openBizEdit(bizList()[+b.dataset.bi]); });
 
+/* --- History: money entries + stock entries, newest first --- */
+function stockLabel(r) {
+  const A = ACT[r[1]] || { icon: '•', verb: r[1] };
+  const goods = r[3] ? qtyTxt(r[4]) + ' × ' + r[3] : '';
+  return { icon: A.icon, title: A.verb + ' ' + (goods || inr(r[6])), sub: [r[2], r[1] === 'Buy' && !r[7] ? 'on credit' : r[7], r[8]].filter(Boolean).join(' · ') };
+}
+function stockColor(r) { return r[1] === 'Sell' || r[1] === 'Receive' ? 'var(--green)' : r[1] === 'Pay' || (r[1] === 'Buy' && r[7]) ? 'var(--red)' : 'var(--text2)'; }
+function renderBizList() {
+  const linked = {}; stockRows().forEach(r => { if (r[10]) linked[r[10]] = 1; });
+  let items = [];
+  if (BZ.hist !== 'stock') bizList().forEach((e, i) => { if (!linked[e[7]] && e[9] !== 'linked') items.push({ d: e[1], k: 'm', i: i }); });
+  if (BZ.hist !== 'money') stockRows().forEach((r, i) => items.push({ d: r[0], k: 's', i: i }));
+  items.sort((a, b) => b.d > a.d ? 1 : b.d < a.d ? -1 : b.i - a.i);
+  [...$('bhType').children].forEach(x => x.classList.toggle('on', x.dataset.v === BZ.hist));
+  if (!items.length) { $('bList').innerHTML = '<div class="empty">No business entries yet</div>'; return; }
+  let html = '', day = null;
+  items.slice(0, 300).forEach(x => {
+    if (x.d !== day) { if (day) html += '</div>'; day = x.d; html += '<div class="day"><span>' + dayLabel(day) + '</span><span></span></div><div class="list">'; }
+    if (x.k === 'm') {
+      const e = bizList()[x.i], inc = e[2] === 'Income';
+      html += '<button class="item" data-bi="' + x.i + '"><div class="ic" style="background:' + (inc ? TYPE_STYLE.Income[0] : TYPE_STYLE.Expense[0]) + '">' + bizIcon(e[4], e[2]) + '</div>' +
+        '<div class="mid"><div>' + esc(e[3] || e[4]) + (e[8] === 'pending' ? ' ⏳' : '') + '</div><div class="s">' + esc(e[4]) + ' · ' + esc(e[5]) + '</div></div>' +
+        '<div class="amt" style="color:' + (inc ? 'var(--green)' : 'var(--red)') + '">' + (inc ? '+' : '−') + inr(e[6]) + '</div></button>';
+    } else {
+      const r = stockRows()[x.i], L = stockLabel(r);
+      html += '<button class="item" data-si="' + x.i + '"><div class="ic" style="background:rgba(126,87,194,.15)">' + L.icon + '</div>' +
+        '<div class="mid"><div>' + esc(L.title) + (r[11] === 'pending' ? ' ⏳' : '') + '</div><div class="s">' + esc(L.sub || '—') + '</div></div>' +
+        '<div class="amt" style="color:' + stockColor(r) + '">' + inr(r[6]) + '</div></button>';
+    }
+  });
+  $('bList').innerHTML = html + '</div>';
+}
+$('bhType').onclick = e => { const b = e.target.closest('button'); if (!b) return; BZ.hist = b.dataset.v; renderBizList(); };
+$('bList').addEventListener('click', e => {
+  const m = e.target.closest('[data-bi]'); if (m) return openBizEdit(bizList()[+m.dataset.bi]);
+  const st = e.target.closest('[data-si]'); if (st) openStockEntry(stockRows()[+st.dataset.si]);
+});
+function openStockEntry(r) {
+  if (!r) return;
+  if (!r[9] || r[11] === 'pending') return toast('⏳ Saving this entry… try again in a second', 'warn');
+  const L = stockLabel(r);
+  openSheet(L.icon + ' ' + esc(ACT[r[1]].title),
+    '<div class="card"><div class="lt-amt" style="color:' + stockColor(r) + '">' + inr(r[6]) + '</div>' +
+    '<div class="lt-row"><span>What</span><b>' + esc(L.title) + '</b></div>' +
+    (r[2] ? '<div class="lt-row"><span>Party</span><b>' + esc(r[2]) + '</b></div>' : '') +
+    (r[3] ? '<div class="lt-row"><span>Price per piece</span><b>' + inr(r[5]) + '</b></div>' : '') +
+    '<div class="lt-row"><span>Money</span><b>' + (r[7] ? esc(r[7]) : r[1] === 'Buy' ? 'On credit' : 'No money moved') + '</b></div>' +
+    '<div class="lt-row"><span>Date</span><b>' + esc(fullDate(r[0])) + '</b></div>' + (r[8] ? '<div class="lt-row"><span>Note</span><b>' + esc(r[8]) + '</b></div>' : '') + '</div>' +
+    '<p class="lt-note">To change it, delete it and add it again. Deleting also undoes its stock' + (r[7] ? ', the money in ' + esc(r[7]) : '') + (r[2] ? ' and ' + esc(r[2]) + '\'s balance' : '') + '.</p>' +
+    '<button class="btn danger" id="seDel">Delete entry</button>');
+  let armed = false;
+  $('seDel').onclick = () => {
+    if (!armed) { armed = true; $('seDel').classList.add('armed'); $('seDel').textContent = 'Tap again to delete';
+      setTimeout(() => { armed = false; const b = $('seDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete entry'; } }, 3000); return; }
+    const rest = stockRows().filter(x => x !== r), c = stockCalc(rest);
+    if (r[3] && (c.qty[r[3]] || 0) < -1e-9) return toastError('Cannot delete: ' + r[3] + ' was already sold or given');
+    if (r[1] === 'Give' && (c.out[r[2] + '\u0001' + r[3]] || 0) < -1e-9) return toastError('Delete ' + r[2] + '\'s return first');
+    if ((r[1] === 'Sell' || r[1] === 'Receive') && r[7] && r[6] > balanceOf(r[7]) + 0.001) return toastError('Not enough balance in ' + r[7] + ' to undo this');
+    closeDrawer(); submitOp('deleteStockTx', { id: r[9] }, '🗑️ Entry deleted');
+  };
+}
+
+/* --- Stock: products --- */
+function renderStock() {
+  const c = stockCalc(); let pcs = 0, val = 0;
+  products().forEach(p => { const q = c.qty[p[1]] || 0; pcs += q; val += q * p[2]; });
+  $('skQty').textContent = qtyTxt(pcs); $('skVal').textContent = inr(val);
+  const list = products().slice().sort((a, b) => (b[4] - a[4]) || a[1].localeCompare(b[1]));
+  $('skList').innerHTML = list.length ? list.map(p => {
+    const q = c.qty[p[1]] || 0, withP = Object.keys(c.out).filter(k => k.split('\u0001')[1] === p[1]).reduce((t, k) => t + Math.max(0, c.out[k]), 0);
+    return '<button class="prod' + (q <= 0 ? ' low' : '') + (p[4] ? '' : ' off') + '" data-pid="' + esc(p[0]) + '"><div class="h"><b>📦 ' + esc(p[1]) + (p[4] ? '' : ' <span class="tag">Off</span>') + '</b>' +
+      '<span class="q">' + qtyTxt(q) + '<small>in stock</small></span></div>' +
+      '<div class="s"><span>Buy ' + inr(p[2]) + ' · Sell ' + inr(p[3]) + '</span><span>' + (withP ? qtyTxt(withP) + ' with parties · ' : '') + 'Value ' + inr(q * p[2]) + '</span></div></button>';
+  }).join('') : '<div class="empty">No products yet. Add your first product.</div>';
+}
+$('addProdBtn').onclick = () => openProduct(null);
+$('skList').onclick = e => { const b = e.target.closest('[data-pid]'); if (b) openProduct(products().filter(p => p[0] === b.dataset.pid)[0]); };
+function openProduct(p) {
+  const c = stockCalc(), q = p ? c.qty[p[1]] || 0 : 0;
+  const hist = p ? stockRows().map((r, i) => ({ r: r, i: i })).filter(x => x.r[3] === p[1]).reverse() : [];
+  openSheet(p ? '📦 ' + esc(p[1]) : 'New product',
+    (p ? '<div class="card"><div class="kv"><span>In stock</span><b>' + qtyTxt(q) + ' pieces</b></div><div class="kv"><span>Stock value</span><b>' + inr(q * p[2]) + '</b></div></div>' +
+      '<div class="btnrow"><button class="btn alt" data-pa="Buy">🛒 Buy</button><button class="btn alt" data-pa="Sell">💵 Sell</button><button class="btn alt" data-pa="Give">🤝 Give</button></div>' : '') +
+    '<div class="card"><label class="flabel" style="margin-top:0">Product name</label><input id="pdName" class="field" value="' + esc(p ? p[1] : '') + '" placeholder="e.g. Cotton Kurti">' +
+    '<div class="row2"><div><label class="flabel">Buy price</label><input id="pdBuy" class="field" type="number" inputmode="decimal" value="' + esc(p ? p[2] : '') + '" placeholder="₹ 0"></div>' +
+    '<div><label class="flabel">Sell price</label><input id="pdSell" class="field" type="number" inputmode="decimal" value="' + esc(p ? p[3] : '') + '" placeholder="₹ 0"></div></div>' +
+    '<div class="set-row" style="border:0;padding-bottom:0"><span>Active</span><label class="switch"><input type="checkbox" id="pdActive"' + (!p || p[4] ? ' checked' : '') + '><i></i></label></div></div>' +
+    '<button class="btn" id="pdSave">' + (p ? 'Save changes' : 'Add product') + '</button>' +
+    (p ? '<button class="btn danger" id="pdDel">Delete product</button>' : '') +
+    (hist.length ? '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="pdHist">' + hist.map(x => { const L = stockLabel(x.r);
+      return '<button class="item" data-si="' + x.i + '"><div class="ic" style="background:rgba(126,87,194,.15)">' + L.icon + '</div><div class="mid"><div>' + esc(L.title) + '</div><div class="s">' + esc(dayLabel(x.r[0])) + (L.sub ? ' · ' + esc(L.sub) : '') + '</div></div>' +
+        '<div class="amt" style="color:' + stockColor(x.r) + '">' + inr(x.r[6]) + '</div></button>'; }).join('') + '</div>' : ''));
+  if (p) $('drawer').querySelector('.btnrow').onclick = e => { const b = e.target.closest('[data-pa]'); if (b) openStockForm(b.dataset.pa, { product: p[1] }); };
+  if ($('pdHist')) $('pdHist').onclick = e => { const b = e.target.closest('[data-si]'); if (b) openStockEntry(stockRows()[+b.dataset.si]); };
+  $('pdSave').onclick = () => {
+    const a = { id: p ? p[0] : '', name: $('pdName').value.trim(), buy: Number($('pdBuy').value) || 0, sell: Number($('pdSell').value) || 0, active: $('pdActive').checked };
+    if (!a.name) return toastError('Enter the product name');
+    if (products().some(x => x[1].toLowerCase() === a.name.toLowerCase() && (!p || x[0] !== p[0]))) return toastError('"' + a.name + '" already exists');
+    if (!p) a.newId = 'P' + uid();
+    closeDrawer(); submitOp('saveProduct', a, p ? '✅ Product saved' : '📦 ' + a.name + ' added');
+  };
+  if (p) { let armed = false; $('pdDel').onclick = () => {
+    if (stockRows().some(r => r[3] === p[1])) return toastError('It has stock entries. Turn Active off instead.');
+    if (!armed) { armed = true; $('pdDel').classList.add('armed'); $('pdDel').textContent = 'Tap again to delete';
+      setTimeout(() => { armed = false; const b = $('pdDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete product'; } }, 3000); return; }
+    closeDrawer(); submitOp('deleteProduct', { id: p[0] }, '🗑️ Product deleted'); }; }
+}
+
+/* --- Parties: like loans (+ they owe you, − you owe them) --- */
+function renderParties() {
+  const c = stockCalc(), names = partyNames();
+  let get = 0, pay = 0; names.forEach(n => { const v = c.party[n] || 0; if (v > 0) get += v; else pay -= v; });
+  $('ptGet').textContent = inr(get); $('ptPay').textContent = inr(pay);
+  const list = names.slice().sort((a, b) => Math.abs(c.party[b] || 0) - Math.abs(c.party[a] || 0));
+  $('ptList').innerHTML = list.length ? list.map(n => {
+    const v = c.party[n] || 0, pcs = Object.keys(c.out).filter(k => k.split('\u0001')[0] === n).reduce((t, k) => t + Math.max(0, c.out[k]), 0);
+    const last = stockRows().filter(r => r[2] === n).map(r => r[0]).sort().pop();
+    return '<button class="loan' + (Math.abs(v) < 0.001 && !pcs ? ' settled' : '') + '" data-party="' + esc(n) + '"><div class="h"><b>' + esc(n) + '</b>' +
+      (v > 0.001 ? '<span class="badge b-rec">Owes you</span>' : v < -0.001 ? '<span class="badge b-pay">You owe</span>' : '<span class="badge b-set">Square</span>') + '</div>' +
+      '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + inr(Math.abs(v)) + '</b>' + (pcs ? ' · has ' + qtyTxt(pcs) + ' of your pieces' : '') + '</span><span>' + (last ? 'Last: ' + dayLabel(last) : '') + '</span></div></button>';
+  }).join('') : '<div class="empty">No parties yet. Buy stock on credit or give stock to someone, and they show up here.</div>';
+}
+$('ptList').onclick = e => { const b = e.target.closest('[data-party]'); if (b) openParty(b.dataset.party); };
+function openParty(n) {
+  const c = stockCalc(), v = c.party[n] || 0;
+  const goods = Object.keys(c.out).filter(k => k.split('\u0001')[0] === n && c.out[k] > 0).map(k => qtyTxt(c.out[k]) + ' × ' + k.split('\u0001')[1]);
+  const hist = stockRows().map((r, i) => ({ r: r, i: i })).filter(x => x.r[2] === n).reverse();
+  openSheet('👤 ' + esc(n),
+    '<div class="card"><div class="lt-amt" style="color:' + (v > 0 ? 'var(--green)' : v < 0 ? 'var(--red)' : 'var(--text)') + '">' + inr(Math.abs(v)) + '</div>' +
+    '<div class="lt-row"><span>' + (v > 0.001 ? n + ' owes you' : v < -0.001 ? 'You owe ' + n : 'All square') + '</span><b></b></div>' +
+    (goods.length ? '<div class="lt-row"><span>Has your stock</span><b>' + esc(goods.join(', ')) + '</b></div>' : '') + '</div>' +
+    '<div class="btnrow"><button class="btn alt" data-pa="Give">🤝 Give</button><button class="btn alt" data-pa="Return">↩️ Back</button><button class="btn alt" data-pa="Buy">🛒 Buy</button></div>' +
+    '<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn" data-pa="Receive">💰 Got money</button><button class="btn" data-pa="Pay" style="background:var(--red)">💸 Paid them</button></div>' +
+    '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="paHist">' + hist.map(x => { const L = stockLabel(x.r);
+      return '<button class="item" data-si="' + x.i + '"><div class="ic" style="background:rgba(126,87,194,.15)">' + L.icon + '</div><div class="mid"><div>' + esc(L.title) + '</div><div class="s">' + esc(dayLabel(x.r[0])) +
+        (x.r[1] === 'Buy' && !x.r[7] ? ' · on credit' : x.r[7] ? ' · ' + esc(x.r[7]) : '') + (x.r[8] ? ' · ' + esc(x.r[8]) : '') + '</div></div>' +
+        '<div class="amt" style="color:' + stockColor(x.r) + '">' + inr(x.r[6]) + '</div></button>'; }).join('') + '</div>');
+  $('drawer').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => {
+    const a = b.dataset.pa, pre = { party: n, fixed: true };
+    if (a === 'Pay' && v < 0) pre.amount = -v;
+    if (a === 'Receive' && v > 0) pre.amount = v;
+    openStockForm(a, pre);
+  });
+  $('paHist').onclick = e => { const b = e.target.closest('[data-si]'); if (b) openStockEntry(stockRows()[+b.dataset.si]); };
+}
+
+/* --- money entry edit (Home entries) --- */
 function openBizEdit(t) {
   if (!t) return;
   if (!t[7] || t[8] === 'pending') return toast('⏳ Saving this entry… try again in a second', 'warn');
@@ -1566,7 +1867,7 @@ function openBizEdit(t) {
   const draw = () => {
     const cats = bizCats(E.type); if (E.cat && cats.indexOf(E.cat) < 0) cats.unshift(E.cat);
     openSheet('Business entry',
-      '<div class="seg type ' + (E.type === 'Income' ? 'inc' : 'exp') + '" id="zType"><button data-v="Expense"' + (E.type === 'Expense' ? ' class="on"' : '') + '>Money out</button><button data-v="Income"' + (E.type === 'Income' ? ' class="on"' : '') + '>Money in</button></div>' +
+      '<div class="seg type" id="zType"><button data-v="Expense"' + (E.type === 'Expense' ? ' class="on"' : '') + '>Money out</button><button data-v="Income"' + (E.type === 'Income' ? ' class="on"' : '') + '>Money in</button></div>' +
       '<div class="card"><input id="zAmt" class="field amount" type="number" inputmode="decimal" value="' + esc(E.amt) + '">' +
       '<label class="flabel">Description</label><input id="zDesc" class="field" value="' + esc(E.desc) + '">' +
       '<label class="flabel">Category</label><select id="zCat" class="field">' + options(cats, E.cat, 'Pick…') + '</select>' +
@@ -1580,7 +1881,6 @@ function openBizEdit(t) {
       if (!(amt > 0)) return toastError('Enter an amount');
       if (!n.category) return toastError('Pick a category');
       if (!n.date) return toastError('Pick a date');
-      // balance once the old entry is taken out
       const free = balanceOf(n.account) + (t[5] === n.account ? (t[2] === 'Income' ? -t[6] : t[6]) : 0);
       if (n.type === 'Expense' ? amt > free + 0.001 : free + amt < -0.001) return toastError('Not enough balance in ' + n.account + ' (' + inr(free) + ')');
       if (t[2] === 'Income' && t[5] !== n.account && balanceOf(t[5]) - t[6] < -0.001) return toastError('Not enough balance in ' + t[5] + ' to move this money out');
@@ -1597,19 +1897,26 @@ function openBizEdit(t) {
   draw();
 }
 
-/* --- report --- */
+/* --- Report --- */
+let BZREP = 'month';
 function renderBizReport() {
-  const n = new Date(), month = BZ.rep === 'month';
+  const n = new Date(), month = BZREP === 'month';
+  const inMonth = d => { const x = parseYmd(d); return x.getFullYear() === n.getFullYear() && x.getMonth() === n.getMonth(); };
   const list = month ? bizMonth(n.getFullYear(), n.getMonth()) : bizList();
   const inn = sumBy(list, 'Income'), out = sumBy(list, 'Expense'), prof = inn - out;
+  // profit on goods: (price − buy price) × pieces sold or given, minus what came back
+  let gp = 0, sold = 0;
+  stockRows().forEach(r => { if (month && !inMonth(r[0])) return; const p = prodOf(r[3]); if (!p) return;
+    if (r[1] === 'Sell' || r[1] === 'Give') { gp += (r[5] - p[2]) * r[4]; sold += r[4]; } if (r[1] === 'Return') { gp -= (r[5] - p[2]) * r[4]; sold -= r[4]; } });
+  const c = stockCalc(); let val = 0; products().forEach(p => val += (c.qty[p[1]] || 0) * p[2]);
+  let get = 0, pay = 0; Object.keys(c.party).forEach(k => { const v = c.party[k]; if (v > 0) get += v; else pay -= v; });
   const bars = type => {
-    const c = {}; list.filter(e => e[2] === type).forEach(e => c[e[4]] = (c[e[4]] || 0) + e[6]);
-    const tot = Object.keys(c).reduce((a, k) => a + c[k], 0);
+    const cc = {}; list.filter(e => e[2] === type).forEach(e => cc[e[4]] = (cc[e[4]] || 0) + e[6]);
+    const tot = Object.keys(cc).reduce((a, k) => a + cc[k], 0);
     if (!tot) return '<div class="empty" style="padding:14px">Nothing yet</div>';
-    return Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => '<div class="brow"><b>' + bizIcon(k, type) + ' ' + esc(k) + '</b><span>' + inr(c[k]) + ' · ' + Math.round(c[k] / tot * 100) + '%</span></div>' +
-      '<div class="bar" style="margin:0 0 4px"><i style="width:' + (c[k] / tot * 100) + '%;background:' + (type === 'Income' ? 'var(--green)' : 'var(--red)') + '"></i></div>').join('');
+    return Object.keys(cc).sort((a, b) => cc[b] - cc[a]).map(k => '<div class="brow"><b>' + bizIcon(k, type) + ' ' + esc(k) + '</b><span>' + inr(cc[k]) + ' · ' + Math.round(cc[k] / tot * 100) + '%</span></div>' +
+      '<div class="bar" style="margin:0 0 4px"><i style="width:' + (cc[k] / tot * 100) + '%;background:' + (type === 'Income' ? 'var(--green)' : 'var(--red)') + '"></i></div>').join('');
   };
-  // last 6 months
   let rows = '';
   for (let i = 5; i >= 0; i--) {
     const d = new Date(n.getFullYear(), n.getMonth() - i, 1), l = bizMonth(d.getFullYear(), d.getMonth());
@@ -1619,28 +1926,30 @@ function renderBizReport() {
   }
   $('bReport').innerHTML = '<div class="seg" id="bRep"><button data-v="month"' + (month ? ' class="on"' : '') + '>This month</button><button data-v="all"' + (!month ? ' class="on"' : '') + '>All time</button></div>' +
     '<div class="two"><div class="card"><div class="t">Money in</div><div class="v pos">' + inr(inn) + '</div></div><div class="card"><div class="t">Money out</div><div class="v neg">' + inr(out) + '</div></div></div>' +
-    '<div class="card"><div class="kv"><span>Profit</span><b class="' + (prof < 0 ? 'neg' : 'pos') + '">' + (prof < 0 ? '−' : '') + inr(Math.abs(prof)) + '</b></div>' +
-    '<div class="kv"><span>Margin</span><b>' + (inn ? Math.round(prof / inn * 100) + '%' : '–') + '</b></div><div class="kv"><span>Entries</span><b>' + list.length + '</b></div></div>' +
+    '<div class="card"><div class="kv"><span>Cash profit (in − out)</span><b class="' + (prof < 0 ? 'neg' : 'pos') + '">' + (prof < 0 ? '−' : '') + inr(Math.abs(prof)) + '</b></div>' +
+    '<div class="kv"><span>Profit on goods (' + qtyTxt(sold) + ' pieces sold / given)</span><b class="' + (gp < 0 ? 'neg' : 'pos') + '">' + (gp < 0 ? '−' : '') + inr(Math.abs(gp)) + '</b></div>' +
+    '<div class="kv"><span>Stock value now</span><b>' + inr(val) + '</b></div>' +
+    '<div class="kv"><span>Parties owe you</span><b class="pos">' + inr(get) + '</b></div><div class="kv"><span>You owe parties</span><b class="neg">' + inr(pay) + '</b></div></div>' +
     '<div class="label">Where the money went</div><div class="card">' + bars('Expense') + '</div>' +
     '<div class="label">Where the money came from</div><div class="card">' + bars('Income') + '</div>' +
     '<div class="label">Month by month</div><div class="card"><table class="btbl"><tr><th>Month</th><th>In</th><th>Out</th><th>Profit</th></tr>' + rows + '</table></div>';
-  $('bRep').onclick = e => { const b = e.target.closest('button'); if (b) { BZ.rep = b.dataset.v; renderBizReport(); } };
+  $('bRep').onclick = e => { const b = e.target.closest('button'); if (b) { BZREP = b.dataset.v; renderBizReport(); } };
 }
 
-/* the Business khata from personal Loans: totals + history; entries are changed in the Business panel */
+/* the Business khata from personal Loans: totals + history; entries are changed in Business mode */
 function openBizKhata(l) {
   const h = (l.hist || []).slice().sort((a, b) => b[0] > a[0] ? 1 : b[0] < a[0] ? -1 : 0);
   openSheet('💼 Business khata',
     '<div class="card"><div class="kv"><span>Money out of business (you gave)</span><b class="neg">' + inr(loanGiven(l)) + '</b></div>' +
     '<div class="kv"><span>Money into business (paid you back)</span><b class="pos">' + inr(loanBack(l)) + '</b></div>' +
     '<div class="kv"><span>' + (l.pending < -0.001 ? 'Business money with you' : 'Business owes you') + '</span><b>' + inr(Math.abs(l.pending)) + '</b></div></div>' +
-    '<button class="btn" id="kOpen">Open Business panel</button>' +
+    '<button class="btn" id="kOpen">Open Business mode</button>' +
     '<div class="lh">History<span>' + h.length + ' entries</span></div><div class="list">' +
     h.map(x => { const inn = x[1] > 0; return '<div class="item"><div class="ic" style="background:' + (inn ? TYPE_STYLE.Income[0] : TYPE_STYLE.Expense[0]) + '">' + (inn ? '📥' : '📤') + '</div>' +
       '<div class="mid"><div>' + esc(x[3] || (inn ? 'Money in' : 'Money out')) + '</div><div class="s">' + esc(dayLabel(x[0])) + ' · ' + esc(x[2]) + '</div></div>' +
       '<div class="amt" style="color:' + (inn ? 'var(--green)' : 'var(--red)') + '">' + (inn ? '+' : '−') + inr(Math.abs(x[1])) + '</div></div>'; }).join('') + '</div>' +
-    '<p class="lt-note">Add, change or delete these from the Business panel.</p>');
-  $('kOpen').onclick = () => { closeDrawer(); BZ.view = 'list'; $('tabbar').querySelector('[data-s="biz"]').click(); renderBiz(); };
+    '<p class="lt-note">Add, change or delete these in Business mode (💼 button at the top).</p>');
+  $('kOpen').onclick = () => { closeDrawer(); setMode('biz'); $('tabbar').querySelector('[data-s="bhist"]').click(); };
 }
 
 /* ================= drawer (every panel slides in from the left) ================= */
@@ -1828,6 +2137,7 @@ if (!IN_GOOGLE && location.hash.length > 1) {
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('api') && hp.get('key')) { API = { url: hp.get('api'), key: hp.get('key') }; store('api', API); }
 }
+if (MODE === 'biz') setMode('biz', true);   // open in the mode used last time
 if (DATA) { renderAll(); hideSplash(); }   // instant paint from last session
 updateSync();
 if (!IN_GOOGLE && !API) showConnect();
