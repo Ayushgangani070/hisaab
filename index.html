@@ -58,7 +58,12 @@
   .hero { background:linear-gradient(135deg,var(--heroA),var(--heroB)); color:#fff; border-radius:18px; padding:16px; margin-bottom:14px; }
   .hero .t { font-size:12px; opacity:.75; } .hero .v { font-size:30px; font-weight:700; margin:2px 0 10px; letter-spacing:-.5px; }
   .accs { display:flex; gap:8px; } .accs div { flex:1; background:rgba(255,255,255,.1); border-radius:10px; padding:7px 9px; font-size:11px; }
-  .accs b { display:block; font-size:14px; margin-top:2px; } .neg { color:var(--red) !important; } .hero .neg { color:#FFB3B3 !important; }
+  .accs b { display:block; font-size:14px; margin-top:2px; } .accs i { display:block; font-style:normal; font-size:10.5px; opacity:.8; margin-top:2px; }
+  .hero .top2 { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; } .hero .us { text-align:right; }
+  .hero .us .v { font-size:20px; margin:2px 0 0; } .hero .us small { display:block; font-size:10.5px; opacity:.7; margin-top:1px; }
+  .hero .lk { display:flex; justify-content:space-between; align-items:center; font-size:12px; background:rgba(255,255,255,.1); border-radius:10px; padding:7px 10px; margin:-2px 0 10px; }
+  .hero .mbtn { display:block; width:100%; margin-top:10px; border:0; border-radius:10px; padding:9px; background:rgba(255,255,255,.16); color:#fff; font:inherit; font-size:13px; font-weight:600; }
+  .mt { display:flex; justify-content:space-between; padding:6px 0; font-size:14px; } .mt span { color:var(--muted); } .mt.big { font-size:16px; border-top:1px solid var(--line); margin-top:4px; padding-top:10px; } .neg { color:var(--red) !important; } .hero .neg { color:#FFB3B3 !important; }
   .pos { color:var(--green); }
   .list { background:var(--card); border-radius:16px; overflow:hidden; margin-bottom:12px; }
   .item { display:flex; align-items:center; gap:12px; padding:11px 14px; border-bottom:1px solid var(--line); background:none; border-left:0; border-right:0; border-top:0; width:100%; text-align:left; }
@@ -116,6 +121,20 @@
   .tiles.three { row-gap:8px; }
   .three3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; } .three3 .card { margin:0; padding:11px 12px; }
   .three3 .t { font-size:11.5px; color:var(--muted); } .three3 .v { font-size:18px; font-weight:700; margin-top:2px; white-space:nowrap; }
+  .pgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px; }
+  .pc { border:0; background:var(--card); border-radius:16px; padding:11px 12px; text-align:left; color:var(--text); font:inherit; }
+  .pc .n { font-size:14px; font-weight:700; margin-bottom:6px; line-height:1.25; }
+  .pc .r { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:2px; } .pc .r b { color:var(--text); font-size:13px; }
+  .pc.cb { box-shadow:inset 0 0 0 1.5px rgba(156,123,224,.55); } .pc.cb .i { font-size:11px; color:var(--muted); margin:-3px 0 5px; }
+  .pc.zero .r b { color:var(--muted); }
+  .lh .add { background:none; border:0; color:#9C7BE0; font:inherit; font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; padding:0; }
+  .chips.pick { display:flex; flex-wrap:wrap; gap:6px; } .chips.pick .chip.cbc { box-shadow:inset 0 0 0 1.5px rgba(156,123,224,.55); }
+  .stepper { display:flex; align-items:center; gap:8px; } .stepper button { width:44px; height:44px; border-radius:12px; border:0; background:var(--seg); color:var(--text); font-size:22px; }
+  .stepper input { flex:1; text-align:center; font-size:20px; font-weight:700; }
+  .brk { background:var(--seg); border-radius:12px; padding:9px 12px; margin-top:10px; font-size:13px; }
+  .brk .kv { display:flex; justify-content:space-between; padding:2px 0; } .brk .t { font-size:11.5px; color:var(--muted); margin-bottom:3px; }
+  .opts button { display:block; width:100%; text-align:left; border:0; background:var(--card); color:var(--text); border-radius:14px; padding:13px 14px; margin-bottom:8px; font:inherit; }
+  .opts button b { display:block; font-size:15px; } .opts button span { font-size:12.5px; color:var(--muted); }
   .ptbl { width:100%; border-collapse:collapse; font-size:12px; } .ptbl th { color:var(--muted); font-weight:500; font-size:10.5px; text-align:right; padding:5px 3px; }
   .ptbl td { text-align:right; padding:7px 3px; border-top:1px solid var(--line); } .ptbl th:first-child, .ptbl td:first-child { text-align:left; }
   .ptbl td:last-child { font-weight:700; } .ptbl td:first-child { max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -436,11 +455,16 @@
 
   <!-- ================= BUSINESS (business mode) ================= -->
   <section id="s-bhome">
-    <div id="bHero"></div>
-    <div class="tiles" id="bTiles">
-      <button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Sent"><span>🚚</span>Sent</button>
-      <button data-act="Used"><span>📦</span>Used</button><button data-act="Got paid"><span>💰</span>Payment</button>
+    <div class="three3"><div class="card"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
+    <div class="lh" style="margin-top:6px">Stock · tap to mark used<button class="add" id="addProdBtn" type="button">+ Product</button></div>
+    <div class="pgrid" id="skCards"></div>
+    <div class="lh">Combos<button class="add" id="addComboBtn" type="button">+ Combo</button></div>
+    <div class="pgrid" id="cbCards"></div>
+    <div class="tiles" id="bTiles" style="margin-top:12px">
+      <button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Sent"><span>🚚</span>Send</button>
+      <button data-act="Return"><span>🔄</span>Return</button><button data-act="Got paid"><span>💰</span>Payment</button>
     </div>
+    <div id="bHero"></div>
     <div id="bAdd" class="card">
       <div class="seg type" id="bType"><button data-v="Expense" class="on">Money out</button><button data-v="Income">Money in</button></div>
       <input id="bAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0">
@@ -461,20 +485,15 @@
     <div class="seg" id="bhType"><button data-v="" class="on">All</button><button data-v="money">Money</button><button data-v="stock">Stock</button></div>
     <div id="bList"></div>
   </section>
-  <section id="s-stock">
-    <h2>Stock</h2>
-    <div class="three3"><div class="card"><div class="t">With me</div><div class="v" id="skMe">0</div></div><div class="card"><div class="t">At parties</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
-    <div class="tiles three" id="skTiles">
-      <button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Sent"><span>🚚</span>Sent</button><button data-act="Used"><span>📦</span>Used</button>
-      <button data-act="Came back"><span>↩️</span>Came back</button><button data-act="Meesho return"><span>🔄</span>Meesho return</button><button data-act="Returned to supplier"><span>📤</span>To supplier</button>
-    </div>
-    <button class="btn" id="addProdBtn" style="margin:0 0 14px">+ Add product</button>
-    <div id="skList"></div>
+  <section id="s-breturns">
+    <h2>Returns</h2>
+    <div class="three3"><div class="card"><div class="t" id="rtMonL">Returns</div><div class="v" id="rtAll">0</div></div><div class="card"><div class="t">Good</div><div class="v" id="rtGood">0</div></div><div class="card"><div class="t">Damaged</div><div class="v neg" id="rtDmg">0</div></div></div>
+    <button class="btn" id="addRetBtn" style="margin:0 0 14px">+ Add return</button>
+    <div id="rtList"></div>
   </section>
   <section id="s-parties">
     <h2>Parties</h2>
     <div class="two"><div class="card"><div class="t">They owe you</div><div class="v pos" id="ptGet">₹ 0</div></div><div class="card"><div class="t">You owe them</div><div class="v neg" id="ptPay">₹ 0</div></div></div>
-    <div class="tiles" id="ptTiles"><button data-act="Sent"><span>🚚</span>Sent</button><button data-act="Used"><span>📦</span>Used</button><button data-act="Meesho return"><span>🔄</span>Return</button><button data-act="Got paid"><span>💰</span>Payment</button></div>
     <div id="ptList"></div>
   </section>
   <section id="s-breport">
@@ -504,7 +523,7 @@
 <nav class="tabbar" id="tabbar">
   <button class="bz" data-s="bhome"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home</button>
   <button class="bz" data-s="bhist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
-  <button class="bz" data-s="stock"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Stock</button>
+  <button class="bz" data-s="breturns"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Returns</button>
   <button class="bz" data-s="parties"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Parties</button>
   <button class="bz" data-s="breport"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>Report</button>
   <button class="ps on" data-s="add"><svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
@@ -698,12 +717,25 @@ function applyLocal(fn, a) {
       stockCashLocal(r, 1);
     }
   }
+  if (fn === 'saveStockGroup' || fn === 'deleteStockGroup') {
+    if (a.group) DATA.stock = DATA.stock.filter(r => r[14] !== a.group);
+    if (fn === 'saveStockGroup') {
+      const tag = (a.group ? a.group.split('|')[0] : 'G' + a.cid) + '|' + a.count + '|' + a.combo;
+      a.rows.forEach(x => { const r = stockRowLocal(x, null); r[14] = tag; r[15] = 'pending'; DATA.stock.push(r); });
+    }
+  }
+  if (fn === 'saveCombo' || fn === 'deleteCombo') {
+    if (!DATA.combos) DATA.combos = [];
+    const i = DATA.combos.findIndex(x => x[0] === a.id);
+    if (fn === 'deleteCombo') { if (i > -1) DATA.combos.splice(i, 1); }
+    else { const row = [a.id || a.newId, a.name, a.items, Number(a.price) || 0, a.active !== false]; if (i > -1) DATA.combos[i] = row; else DATA.combos.push(row); }
+  }
   if (fn === 'saveProduct') {
     const i = DATA.products.findIndex(p => p[0] === a.id);
     if (i > -1) { const old = DATA.products[i][1]; DATA.products[i] = [a.id, a.name, Number(a.buy) || 0, Number(a.sell) || 0, a.active !== false];
-      if (a.repriceAll) DATA.stock.forEach(r => { if (r[3] === old && (r[1] === 'Used' || r[1] === 'Meesho return') && r[9] === 'Own use') {
+      if (a.repriceAll) DATA.stock.forEach(r => { if (r[3] === old && (r[1] === 'Used' || r[1] === 'Return') && r[9] === 'Own use') {
         r[5] = Number(a.sell) || 0; r[6] = rnd2(r[4] * r[5]); r[11] = rnd2(r[4] * Math.max(0, r[5] - r[10])); } });
-      if (old !== a.name) DATA.stock.forEach(r => { if (r[3] === old) r[3] = a.name; }); }
+      if (old !== a.name) { DATA.stock.forEach(r => { if (r[3] === old) r[3] = a.name; }); (DATA.combos || []).forEach(cb => cb[2].forEach(x => { if (x[0] === old) x[0] = a.name; })); } }
     else DATA.products.push([a.newId || ('P' + uid()), a.name, Number(a.buy) || 0, Number(a.sell) || 0, a.active !== false]);
   }
   if (fn === 'saveFd' || fn === 'deleteFd') {
@@ -821,7 +853,7 @@ function lockedStop(acc, amt) {
 /* ================= render: shared ================= */
 function renderAll() {
   if (!DATA) return;
-  renderHero(); renderToday(); renderAddOptions(); renderHistory(); renderLoans(); renderBiz(); renderOverview(); renderAvailable(); renderYear(); renderReportOpts(); renderBills(); updateSync();
+  renderHero(); renderToday(); renderAddOptions(); renderHistory(); renderLoans(); renderBiz(); renderOverview(); renderYear(); renderReportOpts(); renderBills(); updateSync();
 }
 /* "Today" at a glance: how much you can still spend today, and the month in three numbers */
 function renderToday() {
@@ -1243,31 +1275,60 @@ $('newLoanBtn').onclick = () => {
 };
 
 /* ================= OVERVIEW ================= */
-function renderAvailable() {
-  const fds = DATA.fds || [];
-  if (!fds.length) { $('ovAvail').innerHTML = ''; return; }
-  const accs = DATA.summary.accounts;
-  const totAvail = accs.reduce((t, a) => t + Math.max(0, a.balance - lockedOf(a.name)), 0), totLock = accs.reduce((t, a) => t + lockedOf(a.name), 0);
-  $('ovAvail').innerHTML = '<div class="label" style="display:flex;justify-content:space-between"><span>🔒 Available to use</span><span>' + inr(totAvail) + '</span></div><div class="card">' +
-    accs.map(a => { const l = lockedOf(a.name), av = a.balance - l, pct = a.balance > 0 ? Math.max(0, Math.min(100, av / a.balance * 100)) : 0;
-      return '<div class="brow"><b>🏦 ' + esc(a.name) + '</b><span><b class="' + (av < 0 ? 'neg' : 'pos') + '" style="font-size:15px">' + inr(av) + '</b> usable</span></div>' +
-        '<div class="bar" style="margin:4px 0 2px"><i style="width:' + pct + '%;background:var(--green)"></i></div>' +
-        '<div class="brow" style="margin-top:2px"><span>Balance ' + inr(a.balance) + '</span><span>' + (l ? '🔒 ' + inr(l) + ' locked' : 'nothing locked') + '</span></div>'; }).join('<div style="height:10px"></div>') +
-    '<div class="kv" style="margin-top:10px"><span>Total locked (FD / min balance)</span><b>' + inr(totLock) + '</b></div></div>';
+/* match an account with the bank app: the difference is saved as a "Balance settled" entry (in or out) */
+function openMatch(acc) {
+  const accs = DATA.summary.accounts.map(a => a.name);
+  acc = acc || accs.filter(n => lockedOf(n) > 0)[0] || accs[0];
+  openSheet('⚖️ Match with bank',
+    '<div class="card"><label class="flabel" style="margin-top:0">Account</label><div class="seg" id="mAcc" style="margin-bottom:0">' +
+    accs.map(n => '<button type="button" data-v="' + esc(n) + '"' + (n === acc ? ' class="on"' : '') + '>' + esc(n) + '</button>').join('') + '</div>' +
+    '<label class="flabel">Balance in your bank app</label><input id="mBank" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0">' +
+    '<div id="mCalc" style="margin-top:10px"></div></div><p class="lt-note" id="mNote"></p><button class="btn" id="mSave">Match</button>');
+  const upd = () => {
+    const app = balanceOf(acc), l = lockedOf(acc), has = $('mBank').value !== '', bank = Number($('mBank').value) || 0, d = rnd2(bank - app);
+    $('mCalc').innerHTML = has ? '<div class="mt"><span>Bank balance</span><b>' + inr(bank) + '</b></div>' +
+      (l ? '<div class="mt"><span>🔒 Locked (FD / min balance)</span><b>− ' + inr(l) + '</b></div><div class="mt"><span>Free to use (bank)</span><b>' + inr(bank - l) + '</b></div>' : '') +
+      '<div class="mt"><span>Free to use (in Hisaab now)</span><b>' + inr(app - l) + '</b></div>' +
+      '<div class="mt big"><span>Difference</span><b class="' + (d < 0 ? 'neg' : d > 0 ? 'pos' : '') + '">' + (d > 0 ? '+' : d < 0 ? '−' : '') + inr(Math.abs(d)) + '</b></div>'
+      : '<div class="mt"><span>Balance in Hisaab</span><b>' + inr(app) + '</b></div>' + (l ? '<div class="mt"><span>🔒 Locked</span><b>' + inr(l) + '</b></div><div class="mt"><span>Free to use</span><b>' + inr(app - l) + '</b></div>' : '');
+    $('mNote').textContent = !has ? 'Enter the balance your bank app shows. Hisaab takes off the locked money and matches the rest.'
+      : Math.abs(d) < 0.01 ? 'Already matching. Nothing to save.'
+      : 'Saves a "Balance settled" entry: ' + (d > 0 ? inr(d) + ' money in (Other Income)' : inr(-d) + ' money out (Other)') + ' in ' + acc + '.';
+    $('mSave').textContent = has && Math.abs(d) >= 0.01 ? (d > 0 ? 'Add ' + inr(d) + ' money in' : 'Add ' + inr(-d) + ' money out') : 'Match';
+  };
+  $('mAcc').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; acc = b.dataset.v; [...$('mAcc').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
+  $('mBank').oninput = upd; upd();
+  $('mSave').onclick = () => {
+    if ($('mBank').value === '') return toastError('Enter the bank balance');
+    const bank = Number($('mBank').value), d = rnd2(bank - balanceOf(acc));
+    if (!(bank >= 0)) return toastError('Enter the bank balance');
+    if (Math.abs(d) < 0.01) { closeSheet(); return toast('✅ ' + acc + ' already matches'); }
+    const inc = d > 0, cats = inc ? DATA.opts.income : DATA.opts.expense;
+    const cat = cats.filter(c => /^other/i.test(c))[0] || cats[cats.length - 1];
+    closeSheet();
+    submitAdd('addTransaction', { type: inc ? 'Income' : 'Expense', amount: Math.abs(d), description: '⚖️ Balance settled · bank ' + inr(bank), category: cat, account: acc, date: today() },
+      '⚖️ ' + acc + ' matched · ' + (inc ? '+' : '−') + inr(Math.abs(d)));
+  };
 }
+$('ov').addEventListener('click', e => { if (e.target.closest('#ovMatch')) openMatch(); });
 function renderOverview() {
-  const s = DATA.summary, m = s.month;
+  const s = DATA.summary, m = s.month, lockTot = s.accounts.reduce((t, a) => t + lockedOf(a.name), 0);
+  const usable = rnd2(s.total - lockTot + s.toReceive - s.toPay);
   const used = m.budget ? Math.min(100, m.expense / m.budget * 100) : 0;
   const col = p => p >= 100 ? 'var(--red)' : p >= 80 ? '#E39A3B' : 'var(--green)';
   const cats = Object.keys(s.budgets).filter(c => s.budgets[c] > 0).map(c => ({ c: c, b: s.budgets[c], sp: s.catSpent[c] || 0 }))
     .sort((a, b) => (b.b ? b.sp / b.b : 0) - (a.b ? a.sp / a.b : 0));
   const other = Object.keys(s.catSpent).filter(c => !(s.budgets[c] > 0)).reduce((a, c) => a + s.catSpent[c], 0);
   $('ov').innerHTML =
-    '<div class="hero"><div class="t">Total balance</div><div class="v">' + inr(s.total) + '</div><div class="accs">' +
-      s.accounts.map(a => '<div>' + esc(a.name) + '<b class="' + (a.balance < 0 ? 'neg' : '') + '">' + inr(a.balance) + '</b></div>').join('') + '</div></div>' +
-    '<div id="ovAvail"></div>' +
-    '<div class="card"><div class="kv"><span>To receive</span><b class="pos">' + inr(s.toReceive) + '</b></div><div class="kv"><span>To pay</span><b class="neg">' + inr(s.toPay) + '</b></div>' +
-      '<div class="kv"><span><b>Net savings</b></span><b class="' + (s.netSavings < 0 ? 'neg' : '') + '">' + inr(s.netSavings) + '</b></div></div>' +
+    '<div class="hero"><div class="top2"><div><div class="t">Total balance</div><div class="v">' + inr(s.total) + '</div></div>' +
+      '<div class="us"><div class="t">Usable</div><div class="v' + (usable < 0 ? ' neg' : '') + '">' + (usable < 0 ? '−' : '') + inr(Math.abs(usable)) + '</div><small>after locked, to receive and to pay</small></div></div>' +
+      '<div class="accs">' + s.accounts.map(a => '<div>' + esc(a.name) + '<b class="' + (a.balance < 0 ? 'neg' : '') + '">' + inr(a.balance) + '</b></div>').join('') + '</div>' +
+      '<button class="mbtn" id="ovMatch" type="button">⚖️ Match with bank</button></div>' +
+    '<div class="card"><div class="kv"><span>Total balance</span><b>' + inr(s.total) + '</b></div>' +
+      (lockTot ? '<div class="kv"><span>🔒 Locked (FD / min balance)</span><b class="neg">− ' + inr(lockTot) + '</b></div>' : '') +
+      '<div class="kv"><span>To receive</span><b class="pos">+ ' + inr(s.toReceive) + '</b></div><div class="kv"><span>To pay</span><b class="neg">− ' + inr(s.toPay) + '</b></div>' +
+      '<div class="kv"><span><b>Usable</b></span><b class="' + (usable < 0 ? 'neg' : '') + '">' + (usable < 0 ? '−' : '') + inr(Math.abs(usable)) + '</b></div>' +
+      '<div class="kv"><span>Net savings (with locked)</span><b class="' + (s.netSavings < 0 ? 'neg' : '') + '">' + inr(s.netSavings) + '</b></div></div>' +
     '<div class="label">' + m.name + '</div>' +
     '<div class="card"><div class="kv"><span>Income</span><b class="pos">' + inr(m.income) + '</b></div><div class="kv"><span>Expense</span><b class="neg">' + inr(m.expense) + '</b></div>' +
       '<div class="kv"><span>Budget left</span><b class="' + (m.budgetLeft < 0 ? 'neg' : '') + '">' + inr(m.budgetLeft) + '</b></div><div class="kv"><span>Days left</span><b>' + m.daysLeft + '</b></div>' +
@@ -1582,14 +1643,15 @@ const BIZ_ICON = { Packaging: '🎁', Courier: '🚚', Stock: '📦', 'Supplier 
                    Shipping: '🚚', Ads: '📣', Returns: '↩️', Sales: '💵' };
 const ACT = {
   'Bought':               { icon: '🛒', title: 'Bought stock' },
-  'Sent':                 { icon: '🚚', title: 'Sent to a party' },
+  'Sent':                 { icon: '🚚', title: 'Sent to Romitbhai' },
   'Used':                 { icon: '📦', title: 'Stock used' },
   'Came back':            { icon: '↩️', title: 'Came back to me' },
-  'Meesho return':        { icon: '🔄', title: 'Meesho return' },
+  'Return':        { icon: '🔄', title: 'Return' },
   'Returned to supplier': { icon: '📤', title: 'Returned to supplier' },
   'Paid':                 { icon: '💸', title: 'Paid a party' },
   'Got paid':             { icon: '💰', title: 'Got paid' }
 };
+const MAIN_PARTY = 'Romitbhai';            // all stock goes to this party
 let MODE = load('mode', 'personal');
 let BZ = { type: 'Expense', cat: '', catManual: false, hist: '' };
 function rnd2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -1597,12 +1659,27 @@ function bizList() { return (DATA && DATA.biz) || []; }
 function stockRows() { return (DATA && DATA.stock) || []; }
 function products() { return (DATA && DATA.products) || []; }
 function prodOf(name) { return products().filter(p => p[1] === name)[0]; }
+// combos: [id, name, [[product, qty], …], price (0 = items' total), active]
+function combos() { return (DATA && DATA.combos) || []; }
+function comboOf(name) { return combos().filter(c => c[1] === name)[0]; }
+function comboTotal(cb) { return rnd2(cb[2].reduce((t, x) => t + x[1] * ((prodOf(x[0]) || [])[3] || 0), 0)); }
+function comboPrice(cb) { return cb[3] > 0 ? cb[3] : comboTotal(cb); }
+// a combo price split over its products, in proportion to their sell prices → rate per piece of each product
+function comboRates(cb, price) {
+  const tot = comboTotal(cb), pcs = cb[2].reduce((t, x) => t + x[1], 0), out = {};
+  cb[2].forEach(x => { const sell = (prodOf(x[0]) || [])[3] || 0; out[x[0]] = tot > 0 ? rnd2(sell * price / tot) : rnd2(price / (pcs || 1)); });
+  return out;
+}
+function canMake(c, pl, cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb[2].map(x => at(c, pl, x[0]) / x[1])) + 1e-9)); }
+function isGroup(v) { return /^G/.test(String(v || '')); }
+function groupInfo(tag) { const p = String(tag).split('|'); return { id: p[0], count: Number(p[1]) || 0, combo: p.slice(2).join('|') }; }
+function groupRows(tag) { return stockRows().filter(r => r[14] === tag); }
 function bizCats(type) { return BIZ_DEF[type].slice(); }
 function bizIcon(c, type) { return BIZ_ICON[c] || (type === 'Income' ? '💰' : '🧾'); }
 function bizMonth(y, m) { return bizList().filter(e => { const d = parseYmd(e[1]); return d.getFullYear() === y && d.getMonth() === m; }); }
 function sumBy(list, type) { return list.filter(e => e[2] === type).reduce((a, e) => a + e[6], 0); }
 function qtyTxt(n) { return (Math.round(n * 100) / 100).toLocaleString('en-IN'); }
-function placeName(pl) { return pl === 'Me' ? 'With me' : pl === 'Damaged' ? 'Damaged' : pl + '\'s place'; }
+function placeName(pl) { return pl === 'Me' ? 'My place' : pl === 'Damaged' ? 'Damaged' : pl + '\'s place'; }
 
 // average buy rate per product (from all Bought rows; product buy price if none)
 function avgCosts(rows) {
@@ -1625,7 +1702,7 @@ function stockCalc(rows) {
     else if (a === 'Used') { add(pl, pr, -q); if (f === 'Damaged') add('Damaged', pr, q); if (f === 'Own use') { P(pl, g - L); C(pl, L); }
       if (pl !== 'Me') { const k = c(pl, pr); if (f === 'Own use') k.own += q; else if (f === 'Damaged') k.dmg += q; else k.me += q; } }
     else if (a === 'Came back') { add(pt, pr, -q); add('Me', pr, q); c(pt, pr).back += q; }
-    else if (a === 'Meesho return') { add(pl, pr, q); if (f === 'Own use') { P(pt, -(g - L)); C(pt, -L); c(pt, pr).rtoOwn += q; } else c(pt, pr).rtoMe += q; }
+    else if (a === 'Return') { add(pl, pr, q); if (f === 'Own use') { P(pt, -(g - L)); C(pt, -L); c(pt, pr).rtoOwn += q; } else c(pt, pr).rtoMe += q; }
     else if (a === 'Returned to supplier') { add('Me', pr, -q); P(pt, g); }
     else if (a === 'Paid') P(pt, g);
     else if (a === 'Got paid') { P(pt, -(g - L)); C(pt, -L); }
@@ -1648,7 +1725,7 @@ function stockRowLocal(a, old) {
   if (a.action === 'Sent' || a.action === 'Came back') place = party;
   if (a.action === 'Used') { place = a.place || 'Me'; f = a.for || 'My order'; if (place !== 'Me') party = place;
     if (f === 'Own use') { rate = Number(a.rate); cost = old && a.keepCost && old[3] === a.product ? old[10] : rnd2(avg); amount = rnd2(q * rate); comm = rnd2(q * Math.max(0, rate - cost)); } }
-  if (a.action === 'Meesho return') { f = a.for || 'My order'; place = a.damaged ? 'Damaged' : party;
+  if (a.action === 'Return') { f = a.for || 'My order'; place = a.damaged ? 'Damaged' : party;
     if (f === 'Own use') { const last = rows.filter(r => r[1] === 'Used' && r[9] === 'Own use' && r[8] === party && r[3] === a.product).pop();
       rate = a.rate !== undefined && a.rate !== '' ? Number(a.rate) : last ? last[5] : 0; cost = last ? last[10] : rnd2(avg); amount = rnd2(q * rate); comm = rnd2(q * Math.max(0, rate - cost)); } }
   if (a.action === 'Returned to supplier') { rate = Number(a.rate); amount = rnd2(q * rate); }
@@ -1703,7 +1780,7 @@ function renderBiz() {
   $('bHero').innerHTML = '<div class="bhero"><div class="t">' + MONTHS[n.getMonth()] + ' profit</div><div class="v">' + (prof < 0 ? '−' : '') + inr(Math.abs(prof)) + '</div>' +
     '<div class="accs"><div>Money in<b>' + inr(inn) + '</b></div><div>Money out<b>' + inr(out) + '</b></div><div>Entries<b>' + mon.length + '</b></div></div>' +
     '<div class="kh"><span>' + (kp > 0.001 ? 'You have put in more than it made · business owes you' : kp < -0.001 ? 'Business money sitting in your accounts' : 'Business and personal are square') + '</span><b>' + inr(Math.abs(kp)) + '</b></div></div>';
-  renderBizAdd(); renderBizList(); renderStock(); renderParties(); renderBizReport();
+  renderBizAdd(); renderBizList(); renderStock(); renderReturns(); renderParties(); renderBizReport();
 }
 
 /* --- Home: money out / money in (fixed categories) --- */
@@ -1742,9 +1819,8 @@ $('bSave').onclick = () => {
   submitAdd('addBizTx', a, '💼 ' + (a.type === 'Income' ? '+' : '−') + inr(amt) + ' ' + (a.description || a.category) + ' saved');
   $('bAmt').value = ''; $('bDesc').value = ''; BZ.cat = ''; BZ.catManual = false; renderBizAdd();
 };
-$('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
-$('ptTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
-$('skTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
+$('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'Sent') openGoods('Sent'); else if (a === 'Return') openReturnPick(); else openStockForm(a); };
 
 /* --- one stock / party entry. pre: { party, product, place, amount, edit: row } --- */
 function openStockForm(action, pre) {
@@ -1759,7 +1835,7 @@ function openStockForm(action, pre) {
   const prodSel = '<label class="flabel">Product</label><select id="sfProd" class="field">' + prods.map(p => '<option' + (p[1] === pre.product ? ' selected' : '') + '>' + esc(p[1]) + '</option>').join('') + '</select><div class="hint" id="sfQHint"></div>';
   const partyIn = (label, ph) => '<label class="flabel" style="margin-top:0">' + label + '</label><input id="sfParty" class="field" list="sfParties" autocomplete="off" value="' + esc(pre.party || '') + '" placeholder="' + (ph || 'Name, e.g. Parth') + '">' +
     '<datalist id="sfParties">' + parties.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist><div class="hint" id="sfPHint"></div>';
-  const placeOpts = (withMe, list) => (withMe ? '<option value="Me"' + (pre.place === 'Me' || !pre.place ? ' selected' : '') + '>With me</option>' : '') +
+  const placeOpts = (withMe, list) => (withMe ? '<option value="Me"' + (pre.place === 'Me' || !pre.place ? ' selected' : '') + '>My place</option>' : '') +
     list.map(n => '<option value="' + esc(n) + '"' + (pre.place === n ? ' selected' : '') + '>' + esc(n) + '\'s place</option>').join('');
   const seg = (id, opts, on) => '<div class="seg" id="' + id + '" style="margin-bottom:0">' + opts.map(o => '<button type="button" data-v="' + esc(o[0]) + '"' + (o[0] === on ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>').join('') + '</div>';
   const qtyRate = rateLabel => '<div class="row2"><div><label class="flabel">Quantity</label><input id="sfQty" class="field" type="number" inputmode="decimal" placeholder="0" value="' + esc(pre.qty || '') + '"></div>' +
@@ -1774,7 +1850,7 @@ function openStockForm(action, pre) {
   if (action === 'Used') body = '<label class="flabel" style="margin-top:0">Where</label><select id="sfPlace" class="field">' + placeOpts(true, E ? parties : partiesWithStock(c)) + '</select>' + prodSel + qtyRate('') +
     '<label class="flabel">Used for</label>' + seg('sfFor', [['My order', 'My orders'], ['Own use', 'Their own use'], ['Damaged', 'Damaged']], pre.for || 'My order') +
     '<div id="sfOwnBox"><label class="flabel">Price per piece</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(E ? pre.rate : '') + '"><div class="total" id="sfTotal"></div></div>';
-  if (action === 'Meesho return') body = '<label class="flabel" style="margin-top:0">Came back to</label><select id="sfParty" class="field">' + placeOpts(false, parties) + '</select>' + prodSel + qtyRate('') +
+  if (action === 'Return') body = '<label class="flabel" style="margin-top:0">Came back to</label><select id="sfParty" class="field">' + placeOpts(false, parties) + '</select>' + prodSel + qtyRate('') +
     '<label class="flabel">Whose order was it?</label>' + seg('sfFor', [['My order', 'My order'], ['Own use', 'Their own order']], pre.for || 'My order') +
     '<div id="sfOwnBox"><label class="flabel">Price per piece (what they were charged)</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(E ? pre.rate : '') + '"><div class="total" id="sfTotal"></div></div>' +
     '<label class="chk"><input type="checkbox" id="sfDmg"' + (E && E[8] === 'Damaged' ? ' checked' : '') + '> Came back damaged (not back in stock)</label>';
@@ -1798,7 +1874,7 @@ function openStockForm(action, pre) {
     const pr = v('sfProd'), p = prodOf(pr) || [0, 0, 0, 0];
     if (action === 'Bought') return lastRate(r => r[1] === 'Bought' && r[2] === v('sfParty').trim() && r[3] === pr, p[2]);
     if (action === 'Returned to supplier') return lastRate(r => r[1] === 'Bought' && r[2] === v('sfParty').trim() && r[3] === pr, rnd2(avg[pr] || p[2]));
-    if (action === 'Meesho return') return lastRate(r => r[1] === 'Used' && r[9] === 'Own use' && r[8] === v('sfParty') && r[3] === pr, p[3]);
+    if (action === 'Return') return lastRate(r => r[1] === 'Used' && r[9] === 'Own use' && r[8] === v('sfParty') && r[3] === pr, p[3]);
     return p[3];
   };
   const upd = () => {
@@ -1807,13 +1883,13 @@ function openStockForm(action, pre) {
     if ($('sfPHint')) $('sfPHint').textContent = party && bal ? (bal > 0 ? party + ' owes you ' + inr(bal) : 'You owe ' + party + ' ' + inr(-bal)) : '';
     // stock hint
     let have = null, what = '';
-    if (action === 'Sent' || action === 'Returned to supplier') { have = at(c, 'Me', pr); what = 'With you: '; }
+    if (action === 'Sent' || action === 'Returned to supplier') { have = at(c, 'Me', pr); what = 'My place: '; }
     if (action === 'Came back') { have = at(c, party, pr); what = party + ' has: '; }
-    if (action === 'Used') { have = at(c, party || 'Me', pr); what = (party === 'Me' ? 'With you: ' : party + ' has: '); }
-    if (action === 'Meesho return') { const k = c.cnt[party + '\u0001' + pr] || { me: 0, own: 0, rtoMe: 0, rtoOwn: 0 };
+    if (action === 'Used') { have = at(c, party || 'Me', pr); what = (party === 'Me' ? 'My place: ' : party + ' has: '); }
+    if (action === 'Return') { const k = c.cnt[party + '\u0001' + pr] || { me: 0, own: 0, rtoMe: 0, rtoOwn: 0 };
       have = segVal('sfFor') === 'Own use' ? k.own - k.rtoOwn : k.me - k.rtoMe; what = segVal('sfFor') === 'Own use' ? 'Their own use so far: ' : 'Used for your orders so far: '; }
     if ($('sfQHint')) $('sfQHint').textContent = have === null ? '' : what + qtyTxt(have);
-    const own = (action === 'Used' || action === 'Meesho return') && segVal('sfFor') === 'Own use';
+    const own = (action === 'Used' || action === 'Return') && segVal('sfFor') === 'Own use';
     if ($('sfOwnBox')) $('sfOwnBox').style.display = own ? '' : 'none';
     if (action === 'Used') { const ownBtn = $('sfFor').querySelector('[data-v="Own use"]'); ownBtn.style.display = party === 'Me' ? 'none' : '';
       if (party === 'Me' && segVal('sfFor') === 'Own use') { [...$('sfFor').children].forEach(x => x.classList.toggle('on', x.dataset.v === 'My order')); return upd(); } }
@@ -1835,12 +1911,12 @@ function openStockForm(action, pre) {
     const pn = party || 'the party', pl = action === 'Bought' ? v('sfPlace') : '';
     const cost = rnd2(avg[pr] || 0), commTxt = own && rate > cost ? ' Your commission: ' + inr(q * (rate - cost)) + ' (personal).' : '';
     $('sfExplain').innerHTML = {
-      'Bought': 'Stock goes up ' + (pl && pl !== 'Me' && pl !== '__new' ? 'at <b>' + esc(pl) + '\'s place</b>' : 'with you') + '. ' + (credit ? 'You will owe <b>' + esc(pn) + '</b> ' + inr(amt) + '.' : inr(amt) + ' goes out of the account now.'),
+      'Bought': 'Stock goes up ' + (pl && pl !== 'Me' && pl !== '__new' ? 'at <b>' + esc(pl) + '\'s place</b>' : 'at your place') + '. ' + (credit ? 'You will owe <b>' + esc(pn) + '</b> ' + inr(amt) + '.' : inr(amt) + ' goes out of the account now.'),
       'Sent': 'Moves ' + qtyTxt(q) + ' pieces from you to <b>' + esc(pn) + '\'s place</b>. No money.',
       'Came back': 'Moves ' + qtyTxt(q) + ' pieces from <b>' + esc(pn) + '\'s place</b> back to you.',
       'Used': segVal('sfFor') === 'Own use' ? '<b>' + esc(pn) + '</b> owes you ' + inr(amt) + ' (cost ' + inr(q * Math.min(rate, cost)) + ' to business).' + commTxt
              : segVal('sfFor') === 'Damaged' ? 'Stock goes down and is counted as damaged.' : 'Only the stock goes down. No money.',
-      'Meesho return': ($('sfDmg') && $('sfDmg').checked ? 'Counted as damaged, not back in stock.' : qtyTxt(q) + ' pieces back at <b>' + esc(pn) + '\'s place</b>.') +
+      'Return': ($('sfDmg') && $('sfDmg').checked ? 'Counted as damaged, not back in stock.' : qtyTxt(q) + ' pieces back at <b>' + esc(pn) + '\'s place</b>.') +
              (own ? ' ' + esc(pn) + ' owes you ' + inr(amt) + ' less.' : ''),
       'Returned to supplier': 'Stock with you goes down. You owe <b>' + esc(pn) + '</b> ' + inr(amt) + ' less.',
       'Paid': inr(amt) + ' goes out of the account. You owe <b>' + esc(pn) + '</b> that much less.',
@@ -1871,7 +1947,7 @@ function openStockForm(action, pre) {
       if (v('sfRate') === '') return toastError('Enter the price'); if (!p.account && !p.party) return toastError('On credit: enter who you bought from'); }
     if (action === 'Returned to supplier') { p.rate = Number(v('sfRate')); if (v('sfRate') === '') return toastError('Enter the price'); }
     if (action === 'Used' && p.for === 'Own use') { p.rate = Number(v('sfRate')); if (v('sfRate') === '') return toastError('Enter the price'); if (E) p.keepCost = true; }
-    if (action === 'Meesho return') { p.for = segVal('sfFor'); p.damaged = $('sfDmg').checked; if (p.for === 'Own use') p.rate = Number(v('sfRate')); }
+    if (action === 'Return') { p.for = segVal('sfFor'); p.damaged = $('sfDmg').checked; if (p.for === 'Own use') p.rate = Number(v('sfRate')); }
     if (money) { p.amount = Number(v('sfAmt')); p.account = v('sfAcc'); if (!(p.amount > 0)) return toastError('Enter an amount');
       if (action === 'Got paid' && $('sfCommBox').style.display !== 'none') p.commission = Number(v('sfComm')) || 0; }
     if (action !== 'Used' && action !== 'Bought' && !p.party) return toastError('Enter the party name');
@@ -1890,7 +1966,7 @@ function openStockForm(action, pre) {
 }
 function ledgerProblem(rows) {
   const c = stockCalc(rows);
-  for (const pl in c.loc) for (const pr in c.loc[pl]) if (c.loc[pl][pr] < -1e-9) return 'Not enough ' + pr + (pl === 'Me' ? ' with you' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-c.loc[pl][pr]) + ')';
+  for (const pl in c.loc) for (const pr in c.loc[pl]) if (c.loc[pl][pr] < -1e-9) return 'Not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-c.loc[pl][pr]) + ')';
   for (const k in c.cnt) { const x = c.cnt[k], pt = k.split('\u0001')[0], pr = k.split('\u0001')[1];
     if (x.rtoMe > x.me + 1e-9) return 'Only ' + qtyTxt(x.me) + ' ' + pr + ' were used for your orders at ' + pt + '\'s place';
     if (x.rtoOwn > x.own + 1e-9) return pt + ' used only ' + qtyTxt(x.own) + ' ' + pr + ' for own use'; }
@@ -1900,16 +1976,18 @@ function ledgerProblem(rows) {
 
 /* --- History: money entries + stock entries, newest first --- */
 function stockLabel(r) {
-  const A = ACT[r[1]] || { icon: '•', title: r[1] }, goods = r[3] ? qtyTxt(r[4]) + ' × ' + r[3] : '';
+  const A = ACT[r[1]] || { icon: '•', title: r[1] }, G = isGroup(r[14]) ? groupInfo(r[14]) : null;
+  const goods = G ? qtyTxt(G.count) + ' × ' + G.combo : r[3] ? qtyTxt(r[4]) + ' × ' + r[3] : '';
   const t = { 'Bought': 'Bought ' + goods, 'Sent': 'Sent ' + goods, 'Came back': goods + ' came back', 'Returned to supplier': 'Returned ' + goods,
     'Used': goods + (r[9] === 'Own use' ? ' · their own use' : r[9] === 'Damaged' ? ' · damaged' : ' · my orders'),
-    'Meesho return': 'Return ' + goods + (r[9] === 'Own use' ? ' · their order' : '') + (r[8] === 'Damaged' ? ' · damaged' : ''),
+    'Return': 'Return ' + goods + (r[9] === 'Own use' ? ' · their order' : '') + (r[8] === 'Damaged' ? ' · damaged' : ''),
     'Paid': 'Paid ' + inr(r[6]), 'Got paid': 'Got ' + inr(r[6]) }[r[1]] || r[1];
   const where = r[1] === 'Used' ? placeName(r[8]) : r[1] === 'Bought' && r[8] && r[8] !== 'Me' ? 'to ' + r[8] + '\'s place' : '';
   return { icon: A.icon, title: t, sub: [r[1] === 'Used' ? '' : r[2], where, r[1] === 'Bought' && !r[7] ? 'on credit' : r[7], r[8] === 'Damaged' && r[1] === 'Used' ? '' : '', r[12]].filter(Boolean).join(' · ') };
 }
 function stockAmt(r) {
-  if (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[1] === 'Paid' || r[1] === 'Got paid' || r[9] === 'Own use') return inr(r[1] === 'Used' || r[1] === 'Meesho return' || r[1] === 'Got paid' ? r[6] - r[11] : r[6]);
+  if (isGroup(r[14])) { const g = groupRows(r[14]); if (r[9] === 'Own use') return inr(g.reduce((t, x) => t + x[6] - x[11], 0)); return qtyTxt(groupInfo(r[14]).count) + ' combo' + (groupInfo(r[14]).count === 1 ? '' : 's'); }
+  if (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[1] === 'Paid' || r[1] === 'Got paid' || r[9] === 'Own use') return inr(r[1] === 'Used' || r[1] === 'Return' || r[1] === 'Got paid' ? r[6] - r[11] : r[6]);
   return qtyTxt(r[4]) + ' pcs';
 }
 function stockColor(r) { return r[1] === 'Got paid' ? 'var(--green)' : r[1] === 'Paid' || (r[1] === 'Bought' && r[7]) ? 'var(--red)' : 'var(--text2)'; }
@@ -1923,7 +2001,8 @@ function renderBizList() {
   const linked = {}; stockRows().forEach(r => { if (r[14]) linked[r[14]] = 1; });
   let items = [];
   if (BZ.hist !== 'stock') bizList().forEach((e, i) => { if (!linked[e[7]] && e[9] !== 'linked') items.push({ d: e[1], k: 'm', i: i }); });
-  if (BZ.hist !== 'money') stockRows().forEach((r, i) => items.push({ d: r[0], k: 's', i: i }));
+  const seenG = {};
+  if (BZ.hist !== 'money') stockRows().forEach((r, i) => { if (isGroup(r[14])) { if (seenG[r[14]]) return; seenG[r[14]] = 1; } items.push({ d: r[0], k: 's', i: i }); });
   items.sort((a, b) => b.d > a.d ? 1 : b.d < a.d ? -1 : b.i - a.i);
   [...$('bhType').children].forEach(x => x.classList.toggle('on', x.dataset.v === BZ.hist));
   if (!items.length) { $('bList').innerHTML = '<div class="empty">No business entries yet</div>'; return; }
@@ -1946,6 +2025,7 @@ $('bList').addEventListener('click', e => {
 });
 function openStockEntry(r) {
   if (!r) return;
+  if (isGroup(r[14])) return openGroupEntry(r[14]);
   if (!r[13] || r[15] === 'pending') return toast('⏳ Saving this entry… try again in a second', 'warn');
   const L = stockLabel(r), own = r[9] === 'Own use';
   openSheet(L.icon + ' ' + esc(ACT[r[1]].title),
@@ -1957,7 +2037,7 @@ function openStockEntry(r) {
     (r[1] === 'Bought' || r[1] === 'Paid' || r[1] === 'Got paid' ? '<div class="lt-row"><span>Money</span><b>' + (r[7] ? esc(r[7]) : 'On credit') + '</b></div>' : '') +
     '<div class="lt-row"><span>Date</span><b>' + esc(fullDate(r[0])) + '</b></div>' + (r[12] ? '<div class="lt-row"><span>Note</span><b>' + esc(r[12]) + '</b></div>' : '') + '</div>' +
     '<button class="btn" id="seEdit">Edit</button><button class="btn danger" id="seDel">Delete entry</button>');
-  $('seEdit').onclick = () => openStockForm(r[1], { edit: r });
+  $('seEdit').onclick = () => ['Sent', 'Used', 'Return'].indexOf(r[1]) > -1 ? openGoods(r[1], { edit: r }) : openStockForm(r[1], { edit: r });
   let armed = false;
   $('seDel').onclick = () => {
     if (!armed) { armed = true; $('seDel').classList.add('armed'); $('seDel').textContent = 'Tap again to delete';
@@ -1968,31 +2048,216 @@ function openStockEntry(r) {
   };
 }
 
-/* --- Stock: products by place --- */
+/* --- Home: stock cards (tap = used) and combo cards --- */
 function renderStock() {
   const c = stockCalc(), avg = avgCosts(); let me = 0, atp = 0, val = 0;
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
   $('skMe').textContent = qtyTxt(me); $('skAt').textContent = qtyTxt(atp); $('skVal').textContent = inr(val);
-  const list = products().slice().sort((a, b) => (b[4] - a[4]) || a[1].localeCompare(b[1]));
-  $('skList').innerHTML = list.length ? list.map(p => {
-    const m = at(c, 'Me', p[1]), where = partyNames().map(n => [n, at(c, n, p[1])]).filter(x => x[1]), d = at(c, 'Damaged', p[1]);
-    const tot = m + where.reduce((t, x) => t + x[1], 0);
-    return '<button class="prod' + (tot <= 0 ? ' low' : '') + (p[4] ? '' : ' off') + '" data-pid="' + esc(p[0]) + '"><div class="h"><b>📦 ' + esc(p[1]) + (p[4] ? '' : ' <span class="tag">Off</span>') + '</b>' +
-      '<span class="q">' + qtyTxt(tot) + '<small>total</small></span></div>' +
-      '<div class="s"><span>With me <b style="color:var(--text)">' + qtyTxt(m) + '</b>' + where.map(x => ' · ' + esc(x[0]) + ' <b style="color:var(--text)">' + qtyTxt(x[1]) + '</b>').join('') + (d ? ' · damaged ' + qtyTxt(d) : '') + '</span></div>' +
-      '<div class="s"><span>Avg buy ' + inr(avg[p[1]] || 0) + ' · Sell ' + inr(p[3]) + '</span><span>Value ' + inr(tot * (avg[p[1]] || 0)) + '</span></div></button>';
-  }).join('') : '<div class="empty">No products yet. Add your first product.</div>';
+  $('skAtL').textContent = 'At ' + MAIN_PARTY;
+  const list = products().filter(p => p[4]).sort((a, b) => a[1].localeCompare(b[1]));
+  $('skCards').innerHTML = list.length ? list.map(p => { const m = at(c, 'Me', p[1]), r = at(c, MAIN_PARTY, p[1]);
+    return '<button class="pc' + (m + r <= 0 ? ' zero' : '') + '" data-item="' + esc(p[1]) + '"><div class="n">' + esc(p[1]) + '</div>' +
+      '<div class="r"><span>My place</span><b>' + qtyTxt(m) + '</b></div><div class="r"><span>' + esc(MAIN_PARTY) + '</span><b>' + qtyTxt(r) + '</b></div></button>'; }).join('')
+    : '<div class="empty" style="grid-column:1/-1">Add your first product</div>';
+  const cbs = combos().filter(x => x[4]);
+  $('cbCards').innerHTML = cbs.length ? cbs.map(cb => '<button class="pc cb" data-item="' + esc(cb[1]) + '"><div class="n">' + esc(cb[1]) + '</div>' +
+      '<div class="i">' + esc(cb[2].map(x => x[1] + ' ' + x[0]).join(' + ')) + ' · ' + inr(comboPrice(cb)) + '</div>' +
+      '<div class="r"><span>Can make · My place</span><b>' + canMake(c, 'Me', cb) + '</b></div><div class="r"><span>' + esc(MAIN_PARTY) + '</span><b>' + canMake(c, MAIN_PARTY, cb) + '</b></div></button>').join('')
+    : '<div class="empty" style="grid-column:1/-1">No combos yet</div>';
 }
 $('addProdBtn').onclick = () => openProduct(null);
-$('skList').onclick = e => { const b = e.target.closest('[data-pid]'); if (b) openProduct(products().filter(p => p[0] === b.dataset.pid)[0]); };
+$('addComboBtn').onclick = () => openCombo(null);
+$('skCards').onclick = $('cbCards').onclick = e => { const b = e.target.closest('[data-item]'); if (b) openGoods('Used', { item: b.dataset.item }); };
+
+/* --- Send / Used / Return for a product or a combo. pre: { item, edit: row or group tag } --- */
+function openGoods(action, pre) {
+  pre = pre || {};
+  const editRow = pre.edit && typeof pre.edit !== 'string' ? pre.edit : null, editTag = typeof pre.edit === 'string' ? pre.edit : '';
+  const old = editRow ? [editRow] : editTag ? groupRows(editTag) : [];
+  const G = editTag ? groupInfo(editTag) : null, first = old[0];
+  const rows = stockRows().filter(r => old.indexOf(r) < 0), c = stockCalc(rows), avg = avgCosts(rows);
+  let item = pre.item || (G ? G.combo : first ? first[3] : '');
+  const party = first ? (action === 'Used' ? (first[8] === 'Me' ? MAIN_PARTY : first[8]) : first[2]) : MAIN_PARTY;
+  const st = { place: first ? first[8] : '', for: first ? first[9] || 'My order' : 'My order', dmg: first ? first[8] === 'Damaged' : false,
+               qty: G ? G.count : first ? first[4] : '', touchedRate: !!old.length };
+  const items = products().filter(p => p[4] || p[1] === item).map(p => ['p', p[1]]).concat(combos().filter(cb => cb[4] || cb[1] === item).map(cb => ['c', cb[1]]));
+  if (!items.length) { toast('Add a product first', 'warn'); return openProduct(null); }
+  if (!item) item = items[0][1];
+  if (action === 'Used' && !st.place) st.place = useAt(item) || party;
+  const title = { Sent: '🚚 Send to ' + party, Used: '📦 Used', Return: '🔄 Return' }[action];
+  openSheet((old.length ? 'Edit · ' : '') + title,
+    '<div class="card"><label class="flabel" style="margin-top:0">Product or combo</label><div class="chips pick" id="gItem"></div>' +
+    (action === 'Used' ? '<label class="flabel">Where</label><div class="seg" id="gPlace" style="margin-bottom:0"></div>' +
+      '<label class="flabel">Used for</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button><button type="button" data-v="Damaged">Damaged</button></div>' : '') +
+    (action === 'Return' ? '<div class="hint" style="margin-top:8px">Comes back to ' + esc(party) + '.</div><label class="flabel">Whose order was it?</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button></div>' : '') +
+    '<label class="flabel" id="gQtyL">Quantity</label><div class="stepper"><button type="button" id="gMinus">−</button><input id="gQty" class="field" type="number" inputmode="decimal" placeholder="0"><button type="button" id="gPlus">+</button></div><div class="hint" id="gHint"></div>' +
+    '<div id="gOwn"><label class="flabel" id="gRateL">Price</label><input id="gRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0"></div>' +
+    (action === 'Return' ? '<label class="chk"><input type="checkbox" id="gDmg"' + (st.dmg ? ' checked' : '') + '> Came back damaged (not back in stock)</label>' : '') +
+    '<div id="gBrk"></div>' +
+    '<div class="row2"><div><label class="flabel">Date</label><input id="gDate" class="field" type="date" value="' + esc(first ? first[0] : today()) + '"></div>' +
+    '<div><label class="flabel">Note</label><input id="gNote" class="field" placeholder="optional" value="' + esc(first ? first[12] : '') + '"></div></div></div>' +
+    '<p class="lt-note" id="gExplain"></p><button class="btn" id="gSave">' + (old.length ? 'Save changes' : 'Save') + '</button>' +
+    (action === 'Used' && !old.length ? '<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn alt" id="gSend">🚚 Send more</button><button class="btn alt" id="gEditItem">✏️ Edit</button></div>' : ''));
+  if (old.length) $('gQty').value = st.qty;
+  if (old.length && first[9] === 'Own use') $('gRate').value = G ? rnd2(old.reduce((t, r) => t + r[6], 0) / (G.count || 1)) : first[5];
+  const isCombo = () => !!comboOf(item);
+  function useAt(it) { // where to mark used by default: where there is stock
+    const cb = comboOf(it); const has = pl => cb ? canMake(c, pl, cb) > 0 : at(c, pl, it) > 0;
+    return has(party) ? party : has('Me') ? 'Me' : party; }
+  const forVal = () => { const b = $('gFor') && $('gFor').querySelector('.on'); return b ? b.dataset.v : 'My order'; };
+  const own = () => forVal() === 'Own use' && (action !== 'Used' || st.place !== 'Me');
+  const defRate = () => {
+    const cb = comboOf(item);
+    if (cb) { if (action === 'Return') { const l = rows.filter(r => isGroup(r[14]) && groupInfo(r[14]).combo === item && r[1] === 'Used' && r[9] === 'Own use').pop();
+        if (l) { const g = rows.filter(r => r[14] === l[14]); return rnd2(g.reduce((t, r) => t + r[6], 0) / (groupInfo(l[14]).count || 1)); } }
+      return comboPrice(cb); }
+    const p = prodOf(item) || [0, 0, 0, 0];
+    if (action === 'Return') { const l = rows.filter(r => r[1] === 'Used' && r[9] === 'Own use' && r[8] === party && r[3] === item).pop(); if (l) return l[5]; }
+    return p[3];
+  };
+  // the stock entries this form makes, one per product
+  const build = () => {
+    const q = Number($('gQty').value) || 0, rate = Number($('gRate').value) || 0, cb = comboOf(item);
+    const base = { action: action, date: $('gDate').value || today(), note: $('gNote').value.trim() };
+    if (action === 'Sent') base.party = party;
+    if (action === 'Used') { base.place = st.place; base.party = st.place === 'Me' ? '' : st.place; base.for = forVal(); if (base.for === 'Own use' && st.place === 'Me') base.for = 'My order'; }
+    if (action === 'Return') { base.party = party; base.for = forVal(); base.damaged = $('gDmg').checked; }
+    const ownNow = base.for === 'Own use';
+    if (!cb) return [Object.assign({}, base, { product: item, qty: q }, ownNow ? { rate: rate } : {}, editRow && action === 'Used' && ownNow ? { keepCost: true } : {})];
+    const rates = comboRates(cb, rate);
+    return cb[2].map(x => Object.assign({}, base, { product: x[0], qty: rnd2(x[1] * q) }, ownNow ? { rate: rates[x[0]] } : {}));
+  };
+  const upd = () => {
+    const cb = comboOf(item);
+    $('gItem').innerHTML = items.map(x => '<button type="button" class="chip' + (x[0] === 'c' ? ' cbc' : '') + (x[1] === item ? ' on' : '') + '" data-v="' + esc(x[1]) + '">' + (x[0] === 'c' ? '🧩 ' : '') + esc(x[1]) + '</button>').join('');
+    if ($('gPlace')) $('gPlace').innerHTML = [[party, party], ['Me', 'My place']].map(o => '<button type="button" data-v="' + esc(o[0]) + '"' + (o[0] === st.place ? ' class="on"' : '') + '>' + esc(o[1]) + '</button>').join('');
+    if ($('gFor')) { [...$('gFor').children].forEach(x => x.classList.toggle('on', x.dataset.v === st.for)); const ob = $('gFor').querySelector('[data-v="Own use"]'); if (ob) ob.style.display = action === 'Used' && st.place === 'Me' ? 'none' : ''; }
+    $('gQtyL').textContent = cb ? 'How many combos' : 'Quantity';
+    $('gOwn').style.display = own() ? '' : 'none';
+    $('gRateL').textContent = cb ? 'Price per combo (what he pays)' : 'Price per piece (what he pays)';
+    if (!st.touchedRate) $('gRate').value = defRate();
+    const q = Number($('gQty').value) || 0, pl = action === 'Sent' ? 'Me' : action === 'Used' ? st.place : party;
+    const have = cb ? canMake(c, pl, cb) : at(c, pl, item), plName = pl === 'Me' ? 'My place' : pl;
+    $('gHint').textContent = action === 'Return' ? '' : plName + ' has ' + qtyTxt(have) + (cb ? ' combos' : '');
+    const list = build();
+    $('gBrk').innerHTML = cb && q > 0 ? '<div class="brk"><div class="t">This ' + { Sent: 'sends', Used: 'marks used', Return: 'brings back' }[action] + '</div>' +
+      list.map(x => '<div class="kv"><span>' + esc(x.product) + '</span><b>' + qtyTxt(x.qty) + (x.rate !== undefined ? ' × ' + inr(x.rate) : '') + '</b></div>').join('') + '</div>' : '';
+    const amt = rnd2(list.reduce((t, x) => t + (x.rate || 0) * x.qty, 0)), cost = rnd2(list.reduce((t, x) => t + (avg[x.product] || 0) * x.qty, 0));
+    $('gExplain').innerHTML = action === 'Sent' ? 'Moves stock from your place to <b>' + esc(party) + '</b>. No money.'
+      : action === 'Used' ? (own() ? '<b>' + esc(party) + '</b> owes you ' + inr(amt) + ' (cost ' + inr(Math.min(amt, cost)) + ' to business).' + (amt > cost ? ' Your commission: ' + inr(amt - cost) + ' (personal).' : '')
+        : forVal() === 'Damaged' ? 'Stock goes down and is counted as damaged.' : 'Only the stock goes down. No money.')
+      : ($('gDmg').checked ? 'Counted as damaged, not back in stock.' : 'Back in stock at <b>' + esc(party) + '</b>.') + (own() ? ' ' + esc(party) + ' owes you ' + inr(amt) + ' less, and your commission goes down too.' : ' No money.');
+  };
+  $('gItem').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; item = b.dataset.v; st.touchedRate = false; if (action === 'Used' && !old.length) st.place = useAt(item); upd(); };
+  if ($('gPlace')) $('gPlace').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.place = b.dataset.v; if (st.place === 'Me' && st.for === 'Own use') st.for = 'My order'; upd(); };
+  if ($('gFor')) $('gFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.for = b.dataset.v; st.touchedRate = st.touchedRate && !!old.length; upd(); };
+  $('gMinus').onclick = () => { $('gQty').value = Math.max(0, (Number($('gQty').value) || 0) - 1) || ''; upd(); };
+  $('gPlus').onclick = () => { $('gQty').value = (Number($('gQty').value) || 0) + 1; upd(); };
+  $('gQty').oninput = upd; $('gRate').oninput = () => { st.touchedRate = true; upd(); };
+  if ($('gDmg')) $('gDmg').onchange = upd;
+  if ($('gSend')) $('gSend').onclick = () => openGoods('Sent', { item: item });
+  if ($('gEditItem')) $('gEditItem').onclick = () => { const cb = comboOf(item); if (cb) openCombo(cb); else openProduct(prodOf(item)); };
+  upd();
+  $('gSave').onclick = () => {
+    const q = Number($('gQty').value) || 0, cb = comboOf(item);
+    if (!(q > 0)) return toastError(cb ? 'Enter how many combos' : 'Enter the quantity');
+    if (own() && $('gRate').value === '') return toastError('Enter the price');
+    const list = build();
+    const next = rows.concat(list.map(x => stockRowLocal(x, null)));
+    const err = ledgerProblem(next); if (err) return toastError(err);
+    closeSheet();
+    const A = ACT[action], what = qtyTxt(q) + ' × ' + item;
+    if (cb) submitOp('saveStockGroup', { combo: item, count: q, rows: list, group: editTag || '' }, A.icon + ' ' + (old.length ? 'Updated' : A.title + ' · ' + what));
+    else if (editTag) submitOp('saveStockGroup', { combo: G.combo, count: q, rows: list, group: editTag }, A.icon + ' Updated');
+    else { const p = list[0]; if (editRow) p.id = editRow[13]; submitOp(editRow ? 'updateStockTx' : 'addStockTx', p, A.icon + ' ' + (editRow ? 'Updated' : A.title + ' · ' + what)); }
+  };
+}
+
+/* --- a combo entry (several rows) --- */
+function openGroupEntry(tag) {
+  const g = groupRows(tag), G = groupInfo(tag), r = g[0];
+  if (!r) return;
+  if (g.some(x => !x[13] || x[15] === 'pending')) return toast('⏳ Saving this entry… try again in a second', 'warn');
+  const A = ACT[r[1]] || { icon: '•', title: r[1] }, own = r[9] === 'Own use', amt = rnd2(g.reduce((t, x) => t + x[6], 0));
+  openSheet(A.icon + ' ' + esc(A.title) + ' · combo',
+    '<div class="card"><div class="lt-amt">' + qtyTxt(G.count) + ' × ' + esc(G.combo) + '</div>' +
+    g.map(x => '<div class="lt-row"><span>' + esc(x[3]) + '</span><b>' + qtyTxt(x[4]) + (own ? ' × ' + inr(x[5]) : '') + '</b></div>').join('') +
+    (own ? '<div class="lt-row"><span>' + esc(r[1] === 'Used' ? r[8] : r[2]) + (r[1] === 'Used' ? ' owes you' : ' owes you less') + '</span><b>' + inr(amt) + '</b></div>' : '') +
+    (r[1] !== 'Sent' ? '<div class="lt-row"><span>' + (r[1] === 'Used' ? 'Used for' : 'Whose order') + '</span><b>' + esc(r[9] === 'Own use' ? 'His own use' : r[9] || 'My order') + (r[8] === 'Damaged' ? ' · damaged' : '') + '</b></div>' : '') +
+    '<div class="lt-row"><span>Date</span><b>' + esc(fullDate(r[0])) + '</b></div>' + (r[12] ? '<div class="lt-row"><span>Note</span><b>' + esc(r[12]) + '</b></div>' : '') + '</div>' +
+    (comboOf(G.combo) ? '<button class="btn" id="geEdit">Edit</button>' : '<p class="lt-note">The combo "' + esc(G.combo) + '" was deleted, so this entry can only be deleted.</p>') +
+    '<button class="btn danger" id="geDel">Delete entry</button>');
+  if ($('geEdit')) $('geEdit').onclick = () => openGoods(r[1], { edit: tag });
+  let armed = false;
+  $('geDel').onclick = () => {
+    if (!armed) { armed = true; $('geDel').classList.add('armed'); $('geDel').textContent = 'Tap again to delete';
+      setTimeout(() => { armed = false; const b = $('geDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete entry'; } }, 3000); return; }
+    const err = ledgerProblem(stockRows().filter(x => g.indexOf(x) < 0)); if (err) return toastError('Cannot delete: ' + err);
+    closeDrawer(); submitOp('deleteStockGroup', { group: tag }, '🗑️ Entry deleted');
+  };
+}
+
+/* --- Returns page --- */
+const RET_ACTS = ['Return', 'Came back', 'Returned to supplier'];
+function openReturnPick() {
+  openSheet('🔄 Add return', '<div class="opts" id="rtPick">' +
+    '<button data-v="Return"><b>🔄 Return</b><span>A parcel came back to ' + esc(MAIN_PARTY) + '</span></button>' +
+    '<button data-v="Came back"><b>↩️ ' + esc(MAIN_PARTY) + ' → my place</b><span>He sent stock back to you</span></button>' +
+    '<button data-v="Returned to supplier"><b>📤 To supplier</b><span>You sent stock back to the seller</span></button></div>');
+  $('rtPick').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
+    if (v === 'Return') openGoods('Return'); else openStockForm(v, v === 'Came back' ? { party: MAIN_PARTY } : {}); };
+}
+$('addRetBtn').onclick = openReturnPick;
+function renderReturns() {
+  const n = new Date(), ym = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0');
+  let all = 0, good = 0, dmg = 0;
+  stockRows().forEach(r => { if (r[1] === 'Return' && r[0].slice(0, 7) === ym) { all += r[4]; if (r[8] === 'Damaged') dmg += r[4]; else good += r[4]; } });
+  $('rtMonL').textContent = MONTHS[n.getMonth()] + ' returns';
+  $('rtAll').textContent = qtyTxt(all); $('rtGood').textContent = qtyTxt(good); $('rtDmg').textContent = qtyTxt(dmg);
+  const seen = {}, items = [];
+  stockRows().forEach((r, i) => { if (RET_ACTS.indexOf(r[1]) < 0) return; if (isGroup(r[14])) { if (seen[r[14]]) return; seen[r[14]] = 1; } items.push({ r: r, i: i }); });
+  items.sort((a, b) => b.r[0] > a.r[0] ? 1 : b.r[0] < a.r[0] ? -1 : b.i - a.i);
+  $('rtList').innerHTML = items.length ? '<div class="list">' + items.slice(0, 200).map(x => stockItem(x.r, x.i, true)).join('') + '</div>'
+    : '<div class="empty">No returns yet</div>';
+}
+$('rtList').onclick = e => { const b = e.target.closest('[data-si]'); if (b) openStockEntry(stockRows()[+b.dataset.si]); };
+
+/* --- combo: name, products in one combo, price --- */
+function openCombo(cb) {
+  const prods = products().filter(p => p[4] || (cb && cb[2].some(x => x[0] === p[1])));
+  if (!prods.length) { toast('Add a product first', 'warn'); return openProduct(null); }
+  const qOf = n => { const x = cb && cb[2].filter(y => y[0] === n)[0]; return x ? x[1] : ''; };
+  openSheet(cb ? '🧩 ' + esc(cb[1]) : '🧩 New combo',
+    '<div class="card"><label class="flabel" style="margin-top:0">Combo name</label><input id="cbName" class="field" value="' + esc(cb ? cb[1] : '') + '" placeholder="e.g. White Marble + Bhungli">' +
+    '<label class="flabel">Pieces of each product in one combo</label><div id="cbItems">' +
+    prods.map(p => '<div class="kv" style="align-items:center;padding:4px 0"><span>' + esc(p[1]) + '</span><input class="field" data-p="' + esc(p[1]) + '" type="number" inputmode="decimal" placeholder="0" value="' + esc(qOf(p[1])) + '" style="width:80px;text-align:center;margin:0"></div>').join('') + '</div>' +
+    '<label class="flabel">Sell price (when he uses it himself)</label><input id="cbPrice" class="field" type="number" inputmode="decimal" value="' + esc(cb && cb[3] ? cb[3] : '') + '"><div class="hint" id="cbHint"></div>' +
+    '<div class="set-row" style="border:0;padding-bottom:0"><span>Active</span><label class="switch"><input type="checkbox" id="cbActive"' + (!cb || cb[4] ? ' checked' : '') + '><i></i></label></div></div>' +
+    '<button class="btn" id="cbSave">' + (cb ? 'Save changes' : 'Add combo') + '</button>' + (cb ? '<button class="btn danger" id="cbDel">Delete combo</button>' : ''));
+  const read = () => [...$('cbItems').querySelectorAll('input')].map(i => [i.dataset.p, Number(i.value) || 0]).filter(x => x[1] > 0);
+  const hint = () => { const t = rnd2(read().reduce((s, x) => s + x[1] * ((prodOf(x[0]) || [])[3] || 0), 0)); $('cbPrice').placeholder = '₹ ' + t; $('cbHint').textContent = 'Leave empty to use the products\' total (' + inr(t) + ').'; };
+  $('cbItems').oninput = hint; hint();
+  $('cbSave').onclick = () => {
+    const a = { id: cb ? cb[0] : '', name: $('cbName').value.trim(), items: read(), price: $('cbPrice').value === '' ? '' : Number($('cbPrice').value), active: $('cbActive').checked };
+    if (!a.name) return toastError('Enter the combo name');
+    if (!a.items.length) return toastError('Add at least one product');
+    if (combos().some(x => x[1].toLowerCase() === a.name.toLowerCase() && (!cb || x[0] !== cb[0])) || products().some(p => p[1].toLowerCase() === a.name.toLowerCase())) return toastError('"' + a.name + '" already exists');
+    if (!cb) a.newId = 'C' + uid();
+    closeDrawer(); submitOp('saveCombo', a, cb ? '✅ Combo saved' : '🧩 ' + a.name + ' added');
+  };
+  if (cb) { let armed = false; $('cbDel').onclick = () => {
+    if (!armed) { armed = true; $('cbDel').classList.add('armed'); $('cbDel').textContent = 'Tap again to delete';
+      setTimeout(() => { armed = false; const b = $('cbDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete combo'; } }, 3000); return; }
+    closeDrawer(); submitOp('deleteCombo', { id: cb[0] }, '🗑️ Combo deleted'); }; }
+}
 function openProduct(p) {
   const c = stockCalc(), avg = avgCosts();
   const hist = p ? stockRows().map((r, i) => ({ r: r, i: i })).filter(x => x.r[3] === p[1]).reverse() : [];
-  const places = p ? [['With me', at(c, 'Me', p[1])]].concat(partyNames().map(n => [n + '\'s place', at(c, n, p[1])]).filter(x => x[1])).concat(at(c, 'Damaged', p[1]) ? [['Damaged', at(c, 'Damaged', p[1])]] : []) : [];
+  const places = p ? [['My place', at(c, 'Me', p[1])]].concat(partyNames().map(n => [n + '\'s place', at(c, n, p[1])]).filter(x => x[1])).concat(at(c, 'Damaged', p[1]) ? [['Damaged', at(c, 'Damaged', p[1])]] : []) : [];
   openSheet(p ? '📦 ' + esc(p[1]) : 'New product',
     (p ? '<div class="card">' + places.map(x => '<div class="kv"><span>' + esc(x[0]) + '</span><b>' + qtyTxt(x[1]) + ' pcs</b></div>').join('') +
       '<div class="kv"><span>Average buy rate</span><b>' + inr(avg[p[1]] || 0) + '</b></div></div>' +
-      '<div class="btnrow"><button class="btn alt" data-pa="Bought">🛒 Bought</button><button class="btn alt" data-pa="Sent">🚚 Sent</button><button class="btn alt" data-pa="Used">📦 Used</button></div>' : '') +
+      '' : '') +
     '<div class="card"><label class="flabel" style="margin-top:0">Product name</label><input id="pdName" class="field" value="' + esc(p ? p[1] : '') + '" placeholder="e.g. White Marble">' +
     '<div class="row2"><div><label class="flabel">Buy price</label><input id="pdBuy" class="field" type="number" inputmode="decimal" value="' + esc(p ? p[2] : '') + '" placeholder="₹ 0"></div>' +
     '<div><label class="flabel">Sell price</label><input id="pdSell" class="field" type="number" inputmode="decimal" value="' + esc(p ? p[3] : '') + '" placeholder="₹ 0"></div></div>' +
@@ -2001,7 +2266,6 @@ function openProduct(p) {
     '<button class="btn" id="pdSave">' + (p ? 'Save changes' : 'Add product') + '</button>' +
     (p ? '<button class="btn danger" id="pdDel">Delete product</button>' : '') +
     (hist.length ? '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="pdHist">' + hist.map(x => stockItem(x.r, x.i, true)).join('') + '</div>' : ''));
-  if (p) $('drawer').querySelector('.btnrow').onclick = e => { const b = e.target.closest('[data-pa]'); if (b) openStockForm(b.dataset.pa, { product: p[1] }); };
   if ($('pdHist')) $('pdHist').onclick = e => { const b = e.target.closest('[data-si]'); if (b) openStockEntry(stockRows()[+b.dataset.si]); };
   $('pdSave').onclick = () => {
     const a = { id: p ? p[0] : '', name: $('pdName').value.trim(), buy: Number($('pdBuy').value) || 0, sell: Number($('pdSell').value) || 0, active: $('pdActive').checked };
@@ -2009,7 +2273,7 @@ function openProduct(p) {
     if (/^(me|damaged)$/i.test(a.name)) return toastError('Pick another name');
     if (products().some(x => x[1].toLowerCase() === a.name.toLowerCase() && (!p || x[0] !== p[0]))) return toastError('"' + a.name + '" already exists');
     if (!p) a.newId = 'P' + uid();
-    const owns = p ? stockRows().filter(r => r[3] === p[1] && (r[1] === 'Used' || r[1] === 'Meesho return') && r[9] === 'Own use') : [];
+    const owns = p ? stockRows().filter(r => r[3] === p[1] && (r[1] === 'Used' || r[1] === 'Return') && r[9] === 'Own use') : [];
     if (p && a.sell !== p[3] && owns.length) return askReprice(p, a, owns);
     closeDrawer(); submitOp('saveProduct', a, p ? '✅ Product saved' : '📦 ' + a.name + ' added');
   };
@@ -2058,21 +2322,23 @@ $('ptList').onclick = e => { if (e.target.closest('[data-me]')) { const l = DATA
   const b = e.target.closest('[data-party]'); if (b) openParty(b.dataset.party); };
 function openParty(n) {
   const c = stockCalc(), v = c.party[n] || 0;
-  const prods = Object.keys(c.cnt).filter(k => k.split('\u0001')[0] === n).map(k => k.split('\u0001')[1]);
-  Object.keys(c.loc[n] || {}).forEach(pr => { if (prods.indexOf(pr) < 0) prods.push(pr); });
-  const pcs = Object.keys(c.loc[n] || {}).reduce((t, pr) => t + Math.max(0, c.loc[n][pr]), 0);
-  const hist = stockRows().map((r, i) => ({ r: r, i: i })).filter(x => x.r[2] === n || x.r[8] === n).reverse();
-  const tbl = prods.length ? '<div class="card" style="padding:8px 12px"><table class="ptbl"><tr><th>Product</th><th>Got</th><th>My orders</th><th>Own use</th><th>Returns</th><th>Back</th><th>Now</th></tr>' +
-    prods.map(pr => { const k = c.cnt[n + '\u0001' + pr] || { got: 0, me: 0, own: 0, dmg: 0, back: 0, rtoMe: 0, rtoOwn: 0 };
-      return '<tr><td>' + esc(pr) + '</td><td>' + qtyTxt(k.got) + '</td><td>' + qtyTxt(k.me) + '</td><td>' + qtyTxt(k.own) + '</td><td>' + qtyTxt(k.rtoMe + k.rtoOwn) + '</td><td>' + qtyTxt(k.back) + '</td><td>' + qtyTxt(at(c, n, pr)) + '</td></tr>'; }).join('') +
-    '</table></div>' : '';
+  const stock = Object.keys(c.loc[n] || {}).filter(pr => Math.abs(c.loc[n][pr]) > 1e-9).sort();
+  const pcs = stock.reduce((t, pr) => t + Math.max(0, c.loc[n][pr]), 0);
+  const supplier = stockRows().some(r => (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[1] === 'Paid') && r[2] === n);
+  const holder = pcs > 0 || stockRows().some(r => (r[1] === 'Sent' && r[2] === n) || (r[1] === 'Used' && r[8] === n) || (r[1] === 'Got paid' && r[2] === n));
+  const seen = {}, hist = [];
+  stockRows().forEach((r, i) => { if (!(r[2] === n || r[8] === n)) return; if (isGroup(r[14])) { if (seen[r[14]]) return; seen[r[14]] = 1; } hist.push({ r: r, i: i }); });
+  hist.reverse();
+  const btns = [];
+  if (holder || v > 0.001) btns.push('<button class="btn" data-pa="Got paid">💰 Got paid</button>');
+  if (supplier || v < -0.001) btns.push('<button class="btn" data-pa="Paid" style="background:var(--red)">💸 Pay</button>');
   openSheet('👤 ' + esc(n),
     '<div class="card"><div class="lt-amt" style="color:' + (v > 0 ? 'var(--green)' : v < 0 ? 'var(--red)' : 'var(--text)') + '">' + inr(Math.abs(v)) + '</div>' +
-    '<div class="lt-row"><span>' + (v > 0.001 ? n + ' owes you' : v < -0.001 ? 'You owe ' + n : 'All square') + '</span><b></b></div>' +
-    '<div class="lt-row"><span>At ' + esc(n) + '\'s place now</span><b>' + qtyTxt(pcs) + ' pcs</b></div></div>' + tbl +
-    '<div class="btnrow"><button class="btn alt" data-pa="Sent">🚚 Send</button><button class="btn alt" data-pa="Used">📦 Used</button><button class="btn alt" data-pa="Meesho return">🔄 Return</button></div>' +
-    '<div class="btnrow"><button class="btn alt" data-pa="Came back">↩️ Back</button><button class="btn alt" data-pa="Bought">🛒 Bought</button><button class="btn alt" data-pa="Returned to supplier">📤 To supplier</button></div>' +
-    '<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn" data-pa="Got paid">💰 Got paid</button><button class="btn" data-pa="Paid" style="background:var(--red)">💸 Paid them</button></div>' +
+    '<div class="lt-row"><span>' + (v > 0.001 ? esc(n) + ' owes you' : v < -0.001 ? 'You owe ' + esc(n) : 'All square') + '</span><b></b></div>' +
+    (holder ? '<div class="lt-row"><span>Stock with ' + esc(n) + '</span><b>' + qtyTxt(pcs) + ' pcs</b></div>' : '') + '</div>' +
+    (stock.length ? '<div class="label">Stock with ' + esc(n) + '</div><div class="card" style="padding:6px 14px">' +
+      stock.map(pr => '<div class="kv"><span>' + esc(pr) + '</span><b>' + qtyTxt(c.loc[n][pr]) + '</b></div>').join('') + '</div>' : '') +
+    (btns.length ? '<div class="btnrow" style="grid-template-columns:' + (btns.length > 1 ? '1fr 1fr' : '1fr') + '">' + btns.join('') + '</div>' : '') +
     '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="paHist">' + hist.map(x => stockItem(x.r, x.i, true)).join('') + '</div>');
   $('drawer').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => {
     const a = b.dataset.pa, pre = { party: n, place: n };
@@ -2131,9 +2397,9 @@ function renderBizReport() {
   const inn = sumBy(list, 'Income'), out = sumBy(list, 'Expense'), prof = inn - out;
   const c = stockCalc(), avg = avgCosts(); let val = 0, me = 0, own = 0, dmg = 0;
   products().forEach(p => { let q = at(c, 'Me', p[1]); partyNames().forEach(x => q += at(c, x, p[1])); val += q * (avg[p[1]] || 0); });
-  stockRows().forEach(r => { if (month && !inMonth(r[0])) return; const sg = r[1] === 'Used' ? 1 : r[1] === 'Meesho return' ? -1 : 0; if (!sg) return;
-    if (r[9] === 'Own use') own += sg * r[4]; else if (r[9] === 'Damaged' || (r[1] === 'Meesho return' && r[8] === 'Damaged')) dmg += r[4]; else me += sg * r[4];
-    if (r[1] === 'Meesho return' && r[8] === 'Damaged') { if (r[9] === 'Own use') own += r[4]; else me += r[4]; } });
+  stockRows().forEach(r => { if (month && !inMonth(r[0])) return; const sg = r[1] === 'Used' ? 1 : r[1] === 'Return' ? -1 : 0; if (!sg) return;
+    if (r[9] === 'Own use') own += sg * r[4]; else if (r[9] === 'Damaged' || (r[1] === 'Return' && r[8] === 'Damaged')) dmg += r[4]; else me += sg * r[4];
+    if (r[1] === 'Return' && r[8] === 'Damaged') { if (r[9] === 'Own use') own += r[4]; else me += r[4]; } });
   let get = 0, pay = 0; Object.keys(c.party).forEach(k => { const v = c.party[k]; if (v > 0) get += v; else pay -= v; });
   const bars = type => {
     const cc = {}; list.filter(e => e[2] === type).forEach(e => cc[e[4]] = (cc[e[4]] || 0) + e[6]);
