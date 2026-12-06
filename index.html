@@ -121,6 +121,16 @@
   .tiles.three { row-gap:8px; }
   .three3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; } .three3 .card { margin:0; padding:11px 12px; }
   .three3 .t { font-size:11.5px; color:var(--muted); } .three3 .v { font-size:18px; font-weight:700; margin-top:2px; white-space:nowrap; }
+  .slist { background:var(--card); border-radius:16px; padding:2px 0; margin-bottom:4px; }
+  .srow { display:flex; align-items:center; gap:8px; width:100%; border:0; background:none; color:var(--text); font:inherit; text-align:left; padding:12px 14px; border-top:1px solid var(--line); }
+  .srow:first-child { border-top:0; } .srow .nm { flex:1; font-size:14.5px; font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tg { min-width:38px; text-align:center; border-radius:8px; padding:3px 8px; font-size:13px; font-weight:700; }
+  .tg.me { background:rgba(76,196,135,.16); color:#4CC487; } .tg.rb { background:rgba(156,123,224,.18); color:#B49BEA; } .tg.z { opacity:.45; }
+  .three3 .card.me { box-shadow:inset 0 0 0 1.5px rgba(76,196,135,.45); } .three3 .card.me .v { color:#4CC487; }
+  .three3 .card.rb { box-shadow:inset 0 0 0 1.5px rgba(156,123,224,.5); } .three3 .card.rb .v { color:#B49BEA; }
+  .acts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .acts button { border:0; background:var(--card); color:var(--text); border-radius:16px; padding:16px 6px 12px; font:inherit; font-size:13px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .acts button span { font-size:26px; }
   .pgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px; }
   .pc { border:0; background:var(--card); border-radius:16px; padding:11px 12px; text-align:left; color:var(--text); font:inherit; }
   .pc .n { font-size:14px; font-weight:700; margin-bottom:6px; line-height:1.25; }
@@ -148,7 +158,7 @@
   .prod.low .q { color:var(--red); } .prod.off { opacity:.55; }
   .total { text-align:center; font-size:13px; color:var(--muted); margin:8px 0 2px; } .total b { color:var(--text); font-size:16px; }
   .hint { font-size:12px; color:var(--muted); margin-top:5px; }
-  .btnrow { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px; } .btnrow .btn { margin:0; padding:12px 4px; font-size:13.5px; }
+  .btnrow { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; } .btnrow .btn { margin:0; padding:12px 4px; font-size:13.5px; }
   .btn.alt { background:var(--seg); color:var(--text); }
 
   /* ---------- business ---------- */
@@ -323,6 +333,29 @@
   html.standalone #toast { top:calc(12px + var(--top)); }
   html.standalone .backdrop { background:rgba(10,20,30,.4); }
   #toast.show { transform:none; } #toast.ok { background:var(--green); } #toast.err { background:var(--red); } #toast.warn { background:#D9822B; }
+
+  /* ---------- computer / tablet: menu on the left, wider pages, forms as a centred window ---------- */
+  button, .chip, .srow, .item, label.chk { cursor:pointer; }
+  @media (min-width: 860px) {
+    .app { display:grid; grid-template-columns:230px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+    .top { grid-column:1 / -1; padding-left:22px; padding-right:22px; }
+    main { grid-column:2; grid-row:2; padding:24px 32px 40px !important; }
+    main section { max-width:780px; }
+    .tabbar { grid-column:1; grid-row:2; flex-direction:column; justify-content:flex-start; gap:4px; padding:18px 12px;
+              border-top:0; border-right:1px solid var(--line); backdrop-filter:none; -webkit-backdrop-filter:none; overflow-y:auto; }
+    .tabbar button { flex:none; flex-direction:row; justify-content:flex-start; gap:12px; font-size:14px; font-weight:600; padding:11px 14px; border-radius:12px; }
+    .tabbar button:hover { background:var(--press); }
+    .tabbar button.on { background:var(--seg); }
+    .tabbar svg { width:21px; height:21px; }
+    .drawer { left:50%; top:5vh; bottom:auto; max-height:90vh; width:min(560px, 92vw); border-radius:18px; padding:0 22px 26px;
+              transform:translate(-50%, 24px); opacity:0; pointer-events:none; transition:transform .22s ease, opacity .22s ease; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+    .drawer.on { transform:translate(-50%, 0); opacity:1; pointer-events:auto; }
+    .dhead, html.site .dhead, html.standalone .dhead { margin:0 -22px 16px; padding:14px 22px; border-radius:18px 18px 0 0; }
+    .backdrop, html.site .backdrop, html.standalone .backdrop { background:rgba(5,12,18,.55); }
+    .hero .v { font-size:36px; }
+    .btn:hover, .tiles button:hover, .srow:hover, .item:hover, .acts button:hover, .pc:hover, .loan:hover { filter:brightness(1.08); }
+  }
+  @media (min-width: 1280px) { main section { max-width:900px; } }
 </style>
 </head>
 <body>
@@ -455,16 +488,19 @@
 
   <!-- ================= BUSINESS (business mode) ================= -->
   <section id="s-bhome">
-    <div class="three3"><div class="card"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
-    <div class="lh" style="margin-top:6px">Stock · tap to mark used<button class="add" id="addProdBtn" type="button">+ Product</button></div>
-    <div class="pgrid" id="skCards"></div>
+    <div class="three3"><div class="card me"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card rb"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
+    <div class="lh" style="margin-top:6px">Stock<button class="add" id="addProdBtn" type="button">+ Product</button></div>
+    <div class="slist" id="skCards"></div>
     <div class="lh">Combos<button class="add" id="addComboBtn" type="button">+ Combo</button></div>
-    <div class="pgrid" id="cbCards"></div>
-    <div class="tiles" id="bTiles" style="margin-top:12px">
-      <button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Sent"><span>🚚</span>Send</button>
-      <button data-act="Return"><span>🔄</span>Return</button><button data-act="Got paid"><span>💰</span>Payment</button>
-    </div>
+    <div class="slist" id="cbCards"></div>
+    <button class="btn" id="bBuyBtn">🛒 Bought stock</button>
+  </section>
+  <section id="s-bmoney">
+    <h2>Money</h2>
     <div id="bHero"></div>
+    <div class="tiles" id="bTiles" style="grid-template-columns:1fr 1fr">
+      <button data-act="Got paid"><span>💰</span>Got paid</button><button data-act="Paid"><span>💸</span>Paid a party</button>
+    </div>
     <div id="bAdd" class="card">
       <div class="seg type" id="bType"><button data-v="Expense" class="on">Money out</button><button data-v="Income">Money in</button></div>
       <input id="bAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0">
@@ -522,6 +558,7 @@
 
 <nav class="tabbar" id="tabbar">
   <button class="bz" data-s="bhome"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home</button>
+  <button class="bz" data-s="bmoney"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg>Money</button>
   <button class="bz" data-s="bhist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
   <button class="bz" data-s="breturns"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Returns</button>
   <button class="bz" data-s="parties"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Parties</button>
@@ -1796,7 +1833,7 @@ function renderBizAdd() {
   const descs = {}; bizList().forEach(e => { if (e[3] && e[2] === BZ.type && e[9] !== 'linked') descs[e[3]] = 1; });
   $('bDescList').innerHTML = Object.keys(descs).slice(-60).map(d => '<option value="' + esc(d) + '">').join('');
   $('bNote').innerHTML = (inc ? 'Money comes into <b>' : 'Money goes out of <b>') + esc($('bAcc').value) + '</b>. Not counted as personal ' + (inc ? 'income' : 'expense') +
-    '. For stock use the buttons above.';
+    '.';
   $('bSave').textContent = inc ? 'Save money in' : 'Save money out';
 }
 $('bType').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.v === BZ.type) return; BZ.type = b.dataset.v; BZ.cat = ''; BZ.catManual = false; renderBizAdd(); };
@@ -1819,8 +1856,8 @@ $('bSave').onclick = () => {
   submitAdd('addBizTx', a, '💼 ' + (a.type === 'Income' ? '+' : '−') + inr(amt) + ' ' + (a.description || a.category) + ' saved');
   $('bAmt').value = ''; $('bDesc').value = ''; BZ.cat = ''; BZ.catManual = false; renderBizAdd();
 };
-$('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'Sent') openGoods('Sent'); else if (a === 'Return') openReturnPick(); else openStockForm(a); };
+$('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (b) openStockForm(b.dataset.act); };
+$('bBuyBtn').onclick = () => openStockForm('Bought');
 
 /* --- one stock / party entry. pre: { party, product, place, amount, edit: row } --- */
 function openStockForm(action, pre) {
@@ -1983,14 +2020,20 @@ function stockLabel(r) {
     'Return': 'Return ' + goods + (r[9] === 'Own use' ? ' · their order' : '') + (r[8] === 'Damaged' ? ' · damaged' : ''),
     'Paid': 'Paid ' + inr(r[6]), 'Got paid': 'Got ' + inr(r[6]) }[r[1]] || r[1];
   const where = r[1] === 'Used' ? placeName(r[8]) : r[1] === 'Bought' && r[8] && r[8] !== 'Me' ? 'to ' + r[8] + '\'s place' : '';
-  return { icon: A.icon, title: t, sub: [r[1] === 'Used' ? '' : r[2], where, r[1] === 'Bought' && !r[7] ? 'on credit' : r[7], r[8] === 'Damaged' && r[1] === 'Used' ? '' : '', r[12]].filter(Boolean).join(' · ') };
+  return { icon: A.icon, title: t, sub: [stockMoney(r), r[1] === 'Used' ? '' : r[2], where, r[1] === 'Bought' && !r[7] ? 'on credit' : r[7], r[8] === 'Damaged' && r[1] === 'Used' ? '' : '', r[12]].filter(Boolean).join(' · ') };
+}
+function stockMoney(r) {   // money of a goods row, for the subtitle ('' if none)
+  if (isGroup(r[14])) { const g = groupRows(r[14]); return r[9] === 'Own use' ? inr(g.reduce((t, x) => t + x[6], 0)) : ''; }
+  if (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[9] === 'Own use') return inr(r[6]);
+  return '';
 }
 function stockAmt(r) {
-  if (isGroup(r[14])) { const g = groupRows(r[14]); if (r[9] === 'Own use') return inr(g.reduce((t, x) => t + x[6] - x[11], 0)); return qtyTxt(groupInfo(r[14]).count) + ' combo' + (groupInfo(r[14]).count === 1 ? '' : 's'); }
+  if (isGroup(r[14])) { const n = groupInfo(r[14]).count; return qtyTxt(n) + ' combo' + (n === 1 ? '' : 's'); }
+  if (r[3]) return qtyTxt(r[4]) + ' pcs';
   if (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[1] === 'Paid' || r[1] === 'Got paid' || r[9] === 'Own use') return inr(r[1] === 'Used' || r[1] === 'Return' || r[1] === 'Got paid' ? r[6] - r[11] : r[6]);
   return qtyTxt(r[4]) + ' pcs';
 }
-function stockColor(r) { return r[1] === 'Got paid' ? 'var(--green)' : r[1] === 'Paid' || (r[1] === 'Bought' && r[7]) ? 'var(--red)' : 'var(--text2)'; }
+function stockColor(r) { if (r[3] || isGroup(r[14])) return 'var(--text2)'; return r[1] === 'Got paid' ? 'var(--green)' : r[1] === 'Paid' || (r[1] === 'Bought' && r[7]) ? 'var(--red)' : 'var(--text2)'; }
 function stockItem(r, i, withDay) {
   const L = stockLabel(r);
   return '<button class="item" data-si="' + i + '"><div class="ic" style="background:rgba(126,87,194,.15)">' + L.icon + '</div>' +
@@ -2054,20 +2097,30 @@ function renderStock() {
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
   $('skMe').textContent = qtyTxt(me); $('skAt').textContent = qtyTxt(atp); $('skVal').textContent = inr(val);
   $('skAtL').textContent = 'At ' + MAIN_PARTY;
+  const tg = (cls, v) => '<span class="tg ' + cls + (v <= 0 ? ' z' : '') + '">' + qtyTxt(v) + '</span>';
   const list = products().filter(p => p[4]).sort((a, b) => a[1].localeCompare(b[1]));
-  $('skCards').innerHTML = list.length ? list.map(p => { const m = at(c, 'Me', p[1]), r = at(c, MAIN_PARTY, p[1]);
-    return '<button class="pc' + (m + r <= 0 ? ' zero' : '') + '" data-item="' + esc(p[1]) + '"><div class="n">' + esc(p[1]) + '</div>' +
-      '<div class="r"><span>My place</span><b>' + qtyTxt(m) + '</b></div><div class="r"><span>' + esc(MAIN_PARTY) + '</span><b>' + qtyTxt(r) + '</b></div></button>'; }).join('')
-    : '<div class="empty" style="grid-column:1/-1">Add your first product</div>';
+  $('skCards').innerHTML = list.length ? list.map(p => '<button class="srow" data-item="' + esc(p[1]) + '"><span class="nm">' + esc(p[1]) + '</span>' +
+      tg('me', at(c, 'Me', p[1])) + tg('rb', at(c, MAIN_PARTY, p[1])) + '</button>').join('')
+    : '<div class="empty">Add your first product</div>';
   const cbs = combos().filter(x => x[4]);
-  $('cbCards').innerHTML = cbs.length ? cbs.map(cb => '<button class="pc cb" data-item="' + esc(cb[1]) + '"><div class="n">' + esc(cb[1]) + '</div>' +
-      '<div class="i">' + esc(cb[2].map(x => x[1] + ' ' + x[0]).join(' + ')) + ' · ' + inr(comboPrice(cb)) + '</div>' +
-      '<div class="r"><span>Can make · My place</span><b>' + canMake(c, 'Me', cb) + '</b></div><div class="r"><span>' + esc(MAIN_PARTY) + '</span><b>' + canMake(c, MAIN_PARTY, cb) + '</b></div></button>').join('')
-    : '<div class="empty" style="grid-column:1/-1">No combos yet</div>';
+  $('cbCards').innerHTML = cbs.length ? cbs.map(cb => '<button class="srow" data-item="' + esc(cb[1]) + '"><span class="nm">🧩 ' + esc(cb[1]) + '</span></button>').join('')
+    : '<div class="empty">No combos yet</div>';
 }
 $('addProdBtn').onclick = () => openProduct(null);
 $('addComboBtn').onclick = () => openCombo(null);
-$('skCards').onclick = $('cbCards').onclick = e => { const b = e.target.closest('[data-item]'); if (b) openGoods('Used', { item: b.dataset.item }); };
+$('skCards').onclick = $('cbCards').onclick = e => { const b = e.target.closest('[data-item]'); if (b) openItem(b.dataset.item); };
+// tap on a product or combo: three actions
+function openItem(name) {
+  const cb = comboOf(name), c = stockCalc();
+  const counts = cb ? '' : '<div class="card" style="display:flex;gap:8px;align-items:center"><span style="flex:1;color:var(--muted);font-size:13px">My place <span class="tg me">' + qtyTxt(at(c, 'Me', name)) + '</span></span>' +
+    '<span style="color:var(--muted);font-size:13px">' + esc(MAIN_PARTY) + ' <span class="tg rb">' + qtyTxt(at(c, MAIN_PARTY, name)) + '</span></span></div>';
+  openSheet((cb ? '🧩 ' : '📦 ') + esc(name), counts +
+    '<div class="acts" id="itActs"><button data-v="used"><span>📦</span>Used</button><button data-v="edit"><span>✏️</span>Edit</button><button data-v="send"><span>🚚</span>Send more</button></div>');
+  $('itActs').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return;
+    if (b.dataset.v === 'used') openGoods('Used', { item: name, fixed: true });
+    else if (b.dataset.v === 'send') openGoods('Sent', { item: name, fixed: true });
+    else if (cb) openCombo(cb); else openProduct(prodOf(name)); };
+}
 
 /* --- Send / Used / Return for a product or a combo. pre: { item, edit: row or group tag } --- */
 function openGoods(action, pre) {
@@ -2083,12 +2136,15 @@ function openGoods(action, pre) {
   const items = products().filter(p => p[4] || p[1] === item).map(p => ['p', p[1]]).concat(combos().filter(cb => cb[4] || cb[1] === item).map(cb => ['c', cb[1]]));
   if (!items.length) { toast('Add a product first', 'warn'); return openProduct(null); }
   if (!item) item = items[0][1];
-  if (action === 'Used' && !st.place) st.place = useAt(item) || party;
-  const title = { Sent: '🚚 Send to ' + party, Used: '📦 Used', Return: '🔄 Return' }[action];
+  if (action === 'Used' && !st.place) st.place = party;
+  const fixed = !!(pre.fixed || old.length);
+  const title = { Sent: '🚚 Send', Used: '📦 Used', Return: '🔄 Return' }[action] + (fixed ? ' · ' + item : '');
   openSheet((old.length ? 'Edit · ' : '') + title,
-    '<div class="card"><label class="flabel" style="margin-top:0">Product or combo</label><div class="chips pick" id="gItem"></div>' +
-    (action === 'Used' ? '<label class="flabel">Where</label><div class="seg" id="gPlace" style="margin-bottom:0"></div>' +
-      '<label class="flabel">Used for</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button><button type="button" data-v="Damaged">Damaged</button></div>' : '') +
+    '<div class="card">' + (fixed ? '<div id="gItem" style="display:none"></div>' : '<label class="flabel" style="margin-top:0">Product or combo</label><div class="chips pick" id="gItem"></div>') +
+    (action === 'Sent' ? '<div class="hint" style="margin-top:' + (fixed ? '0' : '8px') + '">Goes from your place to ' + esc(party) + '.</div>' : '') +
+    (action === 'Used' ? '<div class="hint" style="margin-top:' + (fixed ? '0' : '8px') + '">Used at ' + esc(st.place === 'Me' ? 'your place' : st.place) + '.</div>' +
+      '<label class="flabel">Used for</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button>' +
+      (st.for === 'Damaged' ? '<button type="button" data-v="Damaged">Damaged</button>' : '') + '</div>' : '') +
     (action === 'Return' ? '<div class="hint" style="margin-top:8px">Comes back to ' + esc(party) + '.</div><label class="flabel">Whose order was it?</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button></div>' : '') +
     '<label class="flabel" id="gQtyL">Quantity</label><div class="stepper"><button type="button" id="gMinus">−</button><input id="gQty" class="field" type="number" inputmode="decimal" placeholder="0"><button type="button" id="gPlus">+</button></div><div class="hint" id="gHint"></div>' +
     '<div id="gOwn"><label class="flabel" id="gRateL">Price</label><input id="gRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0"></div>' +
@@ -2096,8 +2152,7 @@ function openGoods(action, pre) {
     '<div id="gBrk"></div>' +
     '<div class="row2"><div><label class="flabel">Date</label><input id="gDate" class="field" type="date" value="' + esc(first ? first[0] : today()) + '"></div>' +
     '<div><label class="flabel">Note</label><input id="gNote" class="field" placeholder="optional" value="' + esc(first ? first[12] : '') + '"></div></div></div>' +
-    '<p class="lt-note" id="gExplain"></p><button class="btn" id="gSave">' + (old.length ? 'Save changes' : 'Save') + '</button>' +
-    (action === 'Used' && !old.length ? '<div class="btnrow" style="grid-template-columns:1fr 1fr"><button class="btn alt" id="gSend">🚚 Send more</button><button class="btn alt" id="gEditItem">✏️ Edit</button></div>' : ''));
+    '<p class="lt-note" id="gExplain"></p><button class="btn" id="gSave">' + (old.length ? 'Save changes' : 'Save') + '</button>');
   if (old.length) $('gQty').value = st.qty;
   if (old.length && first[9] === 'Own use') $('gRate').value = G ? rnd2(old.reduce((t, r) => t + r[6], 0) / (G.count || 1)) : first[5];
   const isCombo = () => !!comboOf(item);
@@ -2148,15 +2203,13 @@ function openGoods(action, pre) {
         : forVal() === 'Damaged' ? 'Stock goes down and is counted as damaged.' : 'Only the stock goes down. No money.')
       : ($('gDmg').checked ? 'Counted as damaged, not back in stock.' : 'Back in stock at <b>' + esc(party) + '</b>.') + (own() ? ' ' + esc(party) + ' owes you ' + inr(amt) + ' less, and your commission goes down too.' : ' No money.');
   };
-  $('gItem').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; item = b.dataset.v; st.touchedRate = false; if (action === 'Used' && !old.length) st.place = useAt(item); upd(); };
+  $('gItem').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; item = b.dataset.v; st.touchedRate = false; upd(); };
   if ($('gPlace')) $('gPlace').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.place = b.dataset.v; if (st.place === 'Me' && st.for === 'Own use') st.for = 'My order'; upd(); };
   if ($('gFor')) $('gFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.for = b.dataset.v; st.touchedRate = st.touchedRate && !!old.length; upd(); };
   $('gMinus').onclick = () => { $('gQty').value = Math.max(0, (Number($('gQty').value) || 0) - 1) || ''; upd(); };
   $('gPlus').onclick = () => { $('gQty').value = (Number($('gQty').value) || 0) + 1; upd(); };
   $('gQty').oninput = upd; $('gRate').oninput = () => { st.touchedRate = true; upd(); };
   if ($('gDmg')) $('gDmg').onchange = upd;
-  if ($('gSend')) $('gSend').onclick = () => openGoods('Sent', { item: item });
-  if ($('gEditItem')) $('gEditItem').onclick = () => { const cb = comboOf(item); if (cb) openCombo(cb); else openProduct(prodOf(item)); };
   upd();
   $('gSave').onclick = () => {
     const q = Number($('gQty').value) || 0, cb = comboOf(item);
