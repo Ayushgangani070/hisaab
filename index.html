@@ -335,14 +335,18 @@
   #toast.show { transform:none; } #toast.ok { background:var(--green); } #toast.err { background:var(--red); } #toast.warn { background:#D9822B; }
 
   /* ---------- party panel (Romitbhai's own login) ---------- */
-  html.party .tabbar, html.party #modeBtn { display:none !important; }
-  html.party main section { display:none !important; } html.party main section#s-party { display:block !important; }
+  html.party #modeBtn, html.party .tabbar .bz, html.party .tabbar .ps { display:none !important; }
+  html:not(.party) .tabbar .py { display:none !important; }
+  html.party main section:not(.pys) { display:none !important; }
+  .reqb { display:flex; align-items:center; gap:10px; width:100%; border:0; border-radius:14px; padding:12px 14px; margin:0 0 12px; font:inherit; font-size:14px; font-weight:600;
+          background:rgba(242,165,65,.16); color:#F2A541; text-align:left; }
+  .rq { background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:10px; } .rq b { display:block; font-size:14px; } .rq small { color:var(--muted); }
+  .rq .btnrow { grid-template-columns:1fr 1fr; margin:10px 0 0; } .tagq { font-size:11px; color:#F2A541; }
   html.party .top { border-bottom-color:#7E57C2 !important; }
-  #s-party .ent { display:flex; align-items:center; gap:10px; width:100%; border:0; background:none; color:var(--text); font:inherit; text-align:left; padding:11px 14px; border-top:1px solid var(--line); }
-  #s-party .ent:first-child { border-top:0; } #s-party .ent .ic { font-size:20px; } #s-party .ent .tx { flex:1; min-width:0; }
-  #s-party .ent .tx b { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #s-party .ent .tx small { color:var(--muted); font-size:12px; }
-  #s-party .ent .am { font-weight:700; font-size:14px; white-space:nowrap; }
-  @media (min-width: 860px) { html.party .app { grid-template-columns:minmax(0,1fr); } html.party main { grid-column:1; } }
+  .pys .ent { display:flex; align-items:center; gap:10px; width:100%; border:0; background:none; color:var(--text); font:inherit; text-align:left; padding:11px 14px; border-top:1px solid var(--line); }
+  .pys .ent:first-child { border-top:0; } .pys .ent .ic { font-size:20px; } .pys .ent .tx { flex:1; min-width:0; }
+  .pys .ent .tx b { display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pys .ent .tx small { color:var(--muted); font-size:12px; }
+  .pys .ent .am { font-weight:700; font-size:14px; white-space:nowrap; }
 
   /* ---------- computer / tablet: menu on the left, wider pages, forms as a centred window ---------- */
   button, .chip, .srow, .item, label.chk { cursor:pointer; }
@@ -498,6 +502,7 @@
 
   <!-- ================= BUSINESS (business mode) ================= -->
   <section id="s-bhome">
+    <button class="reqb" id="reqBanner" hidden></button>
     <div class="three3"><div class="card me"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card rb"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
     <div class="lh" style="margin-top:6px">Stock<button class="add" id="addProdBtn" type="button">+ Product</button></div>
     <div class="slist" id="skCards"></div>
@@ -531,14 +536,17 @@
     <div class="seg" id="bhType"><button data-v="" class="on">All</button><button data-v="money">Money</button><button data-v="stock">Stock</button></div>
     <div id="bList"></div>
   </section>
-  <section id="s-party">
+  <section id="s-pstock" class="pys">
     <h2 id="pyHello">Hello</h2>
     <div class="three3" style="grid-template-columns:1fr 1fr"><div class="card rb"><div class="t">Stock with you</div><div class="v" id="pyPcs">0</div></div><div class="card"><div class="t">You owe</div><div class="v" id="pyOwe">₹ 0</div></div></div>
-    <div class="lh" style="margin-top:6px">Your stock · tap to add used or return</div>
-    <div class="slist" id="pyStock"></div>
-    <div class="lh">Combos</div>
+    <div class="lh" style="margin-top:6px">Combos · tap to add used or return</div>
     <div class="slist" id="pyCombos"></div>
-    <div class="lh">History<span id="pyCount"></span></div>
+    <div class="lh">Products</div>
+    <div class="slist" id="pyStock"></div>
+  </section>
+  <section id="s-phist" class="pys">
+    <h2>History</h2>
+    <p class="lt-note" style="margin-top:-4px">You can delete your own entries for 2 days. After that, tap the entry to send a delete request.</p>
     <div class="slist" id="pyList"></div>
   </section>
   <section id="s-breturns">
@@ -578,6 +586,8 @@
 
 <nav class="tabbar" id="tabbar">
   <button class="bz" data-s="bhome"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home</button>
+  <button class="py" data-s="pstock"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Stock</button>
+  <button class="py" data-s="phist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>History</button>
   <button class="bz" data-s="bmoney"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg>Money</button>
   <button class="bz" data-s="bhist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
   <button class="bz" data-s="breturns"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Returns</button>
@@ -780,6 +790,10 @@ function applyLocal(fn, a) {
       const tag = (a.group ? a.group.split('|')[0] : 'G' + a.cid) + '|' + a.count + '|' + a.combo;
       a.rows.forEach(x => { const r = stockRowLocal(x, null); r[14] = tag; r[15] = 'pending'; DATA.stock.push(r); });
     }
+  }
+  if (fn === 'resolveRequest') {
+    DATA.requests = (DATA.requests || []).filter(x => x.id !== a.id);
+    if (a.approve && a.entry) DATA.stock = DATA.stock.filter(r => isGroup(a.entry) ? r[14] !== a.entry : r[13] !== a.entry);
   }
   if (fn === 'saveCombo' || fn === 'deleteCombo') {
     if (!DATA.combos) DATA.combos = [];
@@ -2134,7 +2148,28 @@ function openStockEntry(r) {
 }
 
 /* --- Home: stock cards (tap = used) and combo cards --- */
+function renderRequests() {
+  const q = (DATA && DATA.requests) || [], b = $('reqBanner');
+  b.hidden = !q.length;
+  b.innerHTML = '🔔 <span style="flex:1">' + q.length + ' delete request' + (q.length === 1 ? '' : 's') + ' from ' + esc(q.map(x => x.party).filter((x, i, a) => a.indexOf(x) === i).join(', ')) + '</span>›';
+}
+$('reqBanner').onclick = openRequests;
+function openRequests() {
+  const q = (DATA && DATA.requests) || [];
+  if (!q.length) return closeDrawer();
+  openSheet('🔔 Delete requests', q.map(r => '<div class="rq"><b>' + esc(r.what) + '</b><small>' + esc([r.party, 'asked ' + dayLabel(r.date), r.reason ? '“' + r.reason + '”' : ''].filter(Boolean).join(' · ')) + '</small>' +
+    '<div class="btnrow"><button class="btn danger" data-rq="' + esc(r.id) + '" data-ok="1">Accept · delete</button><button class="btn alt" data-rq="' + esc(r.id) + '" data-ok="">Reject</button></div></div>').join('') +
+    '<p class="lt-note">Accept deletes the entry from the stock book. Reject keeps it.</p>');
+  $('drawer').querySelectorAll('[data-rq]').forEach(b => b.onclick = () => {
+    const r = q.filter(x => x.id === b.dataset.rq)[0], ok = !!b.dataset.ok;
+    if (ok) { const gone = stockRows().filter(x => isGroup(r.entry) ? x[14] === r.entry : x[13] === r.entry);
+      const err = ledgerProblem(stockRows().filter(x => gone.indexOf(x) < 0)); if (err) return toastError('Cannot delete: ' + err); }
+    submitOp('resolveRequest', { id: r.id, approve: ok, entry: r.entry }, ok ? '🗑️ Request accepted · entry deleted' : '✋ Request rejected');
+    openRequests();
+  });
+}
 function renderStock() {
+  renderRequests();
   const c = stockCalc(), avg = avgCosts(); let me = 0, atp = 0, val = 0;
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
   $('skMe').textContent = qtyTxt(me); $('skAt').textContent = qtyTxt(atp); $('skVal').textContent = inr(val);
@@ -2424,19 +2459,18 @@ function openParty(n) {
   const seen = {}, hist = [];
   stockRows().forEach((r, i) => { if (!(r[2] === n || r[8] === n)) return; if (isGroup(r[14])) { if (seen[r[14]]) return; seen[r[14]] = 1; } hist.push({ r: r, i: i }); });
   hist.reverse();
-  const btns = [];
-  if (holder || v > 0.001) btns.push('<button class="btn" data-pa="Got paid">💰 Got paid</button>');
-  if (supplier || v < -0.001) btns.push('<button class="btn" data-pa="Paid" style="background:var(--red)">💸 Pay</button>');
+  const btns = ['<button class="btn" data-pa="Got paid">💰 Got paid</button>', '<button class="btn" data-pa="Paid" style="background:var(--red)">💸 Pay</button>', '<button class="btn alt" data-pa="Loan">🤝 Loan</button>'];
   openSheet('👤 ' + esc(n),
     '<div class="card"><div class="lt-amt" style="color:' + (v > 0 ? 'var(--green)' : v < 0 ? 'var(--red)' : 'var(--text)') + '">' + inr(Math.abs(v)) + '</div>' +
     '<div class="lt-row"><span>' + (v > 0.001 ? esc(n) + ' owes you' : v < -0.001 ? 'You owe ' + esc(n) : 'All square') + '</span><b></b></div>' +
     (holder ? '<div class="lt-row"><span>Stock with ' + esc(n) + '</span><b>' + qtyTxt(pcs) + ' pcs</b></div>' : '') + '</div>' +
     (stock.length ? '<div class="label">Stock with ' + esc(n) + '</div><div class="card" style="padding:6px 14px">' +
       stock.map(pr => '<div class="kv"><span>' + esc(pr) + '</span><b>' + qtyTxt(c.loc[n][pr]) + '</b></div>').join('') + '</div>' : '') +
-    (btns.length ? '<div class="btnrow" style="grid-template-columns:' + (btns.length > 1 ? '1fr 1fr' : '1fr') + '">' + btns.join('') + '</div>' : '') +
+    '<div class="btnrow">' + btns.join('') + '</div>' +
     '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="paHist">' + hist.map(x => stockItem(x.r, x.i, true)).join('') + '</div>');
   $('drawer').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => {
     const a = b.dataset.pa, pre = { party: n, place: n };
+    if (a === 'Loan') return openLoan({ party: n });
     if (a === 'Paid' && v < 0) pre.amount = rnd2(-v);
     if (a === 'Got paid' && v + (c.comm[n] || 0) > 0) pre.amount = rnd2(Math.max(0, v) + Math.max(0, c.comm[n] || 0));
     openStockForm(a, pre);
@@ -2749,6 +2783,7 @@ function partyCall(fn, arg) {
 }
 function enterParty(d) {
   document.documentElement.classList.add('party');
+  if (!document.querySelector('main section.pys.on')) document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.s === 'pstock') b.click(); });
   DATA = null; $('topSub').textContent = (API.party || 'Party') + ' · stock panel';
   if (d) { PD = d; store('pdata', PD); }
   if (PD) renderParty();
@@ -2767,10 +2802,9 @@ function renderParty() {
   $('pyHello').textContent = 'Hello, ' + n;
   $('pyPcs').textContent = qtyTxt(pcs); $('pyOwe').textContent = inr(Math.max(0, PD.owes));
   const tg = v => '<span class="tg rb' + (v <= 0 ? ' z' : '') + '">' + qtyTxt(v) + '</span>';
-  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow" data-py="' + esc(p[0]) + '"><span class="nm">' + esc(p[0]) + '</span>' + tg(PD.stock[p[0]] || 0) + '</button>').join('') : '<div class="empty">No products yet</div>';
+  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow" data-py="' + esc(p[0]) + '"><span class="nm">📦 ' + esc(p[0]) + '</span>' + tg(PD.stock[p[0]] || 0) + '</button>').join('') : '<div class="empty">No products yet</div>';
   const cbs = pyItems().filter(x => x.combo);
   $('pyCombos').innerHTML = cbs.length ? cbs.map(c => '<button class="srow" data-py="' + esc(c.name) + '"><span class="nm">🧩 ' + esc(c.name) + '</span>' + tg(pyCan(c)) + '</button>').join('') : '<div class="empty">No combos</div>';
-  $('pyCount').textContent = PD.entries.length + ' entries';
   const lab = e => {
     const what = qtyTxt(e.qty) + ' × ' + e.item;
     if (e.a === 'Used') return { ic: '📦', t: what + (e.for === 'Own use' ? ' · my own use' : ' · order parcel'), am: qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs') };
@@ -2781,7 +2815,8 @@ function renderParty() {
   };
   $('pyList').innerHTML = PD.entries.length ? PD.entries.map((e, i) => { const L = lab(e);
     return '<button class="ent" data-pe="' + i + '"><span class="ic">' + L.ic + '</span><span class="tx"><b>' + esc(L.t) + '</b><small>' +
-      esc([dayLabel(e.d), e.for === 'Own use' && e.amt ? inr(e.amt) : '', e.note, e.mine ? '' : 'added by owner'].filter(Boolean).join(' · ')) + '</small></span><span class="am">' + esc(L.am) + '</span></button>'; }).join('')
+      esc([dayLabel(e.d), e.for === 'Own use' && e.amt ? inr(e.amt) : '', e.note, e.mine ? '' : 'added by owner'].filter(Boolean).join(' · ')) +
+      (e.asked ? ' <span class="tagq">· ⏳ delete requested</span>' : '') + '</small></span><span class="am">' + esc(L.am) + '</span></button>'; }).join('')
     : '<div class="empty">No entries yet</div>';
 }
 $('pyStock').onclick = $('pyCombos').onclick = e => { const b = e.target.closest('[data-py]'); if (b) openPyItem(b.dataset.py); };
@@ -2823,15 +2858,26 @@ function openPyForm(action, it) {
   };
 }
 $('pyList').onclick = e => { const b = e.target.closest('[data-pe]'); if (!b) return; const en = PD.entries[+b.dataset.pe]; if (!en) return;
-  if (!en.mine) return toast('Added by the owner. Ask him to change it.', 'warn');
-  openSheet('Entry', '<div class="card"><div class="lt-row"><span>What</span><b>' + esc(b.querySelector('b').textContent) + '</b></div><div class="lt-row"><span>Date</span><b>' + esc(fullDate(en.d)) + '</b></div>' +
-    (en.note ? '<div class="lt-row"><span>Note</span><b>' + esc(en.note) + '</b></div>' : '') + '</div><button class="btn danger" id="pyDel">Delete entry</button>');
-  let armed = false;
-  $('pyDel').onclick = () => {
-    if (!armed) { armed = true; $('pyDel').classList.add('armed'); $('pyDel').textContent = 'Tap again to delete'; setTimeout(() => { armed = false; const x = $('pyDel'); if (x) { x.classList.remove('armed'); x.textContent = 'Delete entry'; } }, 3000); return; }
-    $('pyDel').disabled = true;
-    partyCall('partyDelete', { id: en.id, cid: uid() }).then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('🗑️ Entry deleted'); })
-      .catch(err => { $('pyDel').disabled = false; toastError(isNetErr(err) ? 'No internet' : err); });
+  if (en.a === 'Got paid') return;
+  const head = '<div class="card"><div class="lt-row"><span>What</span><b>' + esc(b.querySelector('b').textContent) + '</b></div><div class="lt-row"><span>Date</span><b>' + esc(fullDate(en.d)) + '</b></div>' +
+    (en.note ? '<div class="lt-row"><span>Note</span><b>' + esc(en.note) + '</b></div>' : '') + '<div class="lt-row"><span>Added by</span><b>' + (en.mine ? 'You' : 'Owner') + '</b></div></div>';
+  if (en.asked) return openSheet('Entry', head + '<p class="lt-note">⏳ Delete request sent. Waiting for the owner.</p>');
+  if (en.canDel) {
+    openSheet('Entry', head + '<button class="btn danger" id="pyDel">Delete entry</button>');
+    let armed = false;
+    $('pyDel').onclick = () => {
+      if (!armed) { armed = true; $('pyDel').classList.add('armed'); $('pyDel').textContent = 'Tap again to delete'; setTimeout(() => { armed = false; const x = $('pyDel'); if (x) { x.classList.remove('armed'); x.textContent = 'Delete entry'; } }, 3000); return; }
+      $('pyDel').disabled = true;
+      partyCall('partyDelete', { id: en.id, cid: uid() }).then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('🗑️ Entry deleted'); })
+        .catch(err => { $('pyDel').disabled = false; toastError(isNetErr(err) ? 'No internet' : err); });
+    };
+    return;
+  }
+  openSheet('Entry', head + '<p class="lt-note">' + (en.mine ? 'This entry is older than 2 days.' : 'The owner added this entry.') + ' To delete it, send a request. It is deleted only when the owner accepts.</p>' +
+    '<div class="card"><label class="flabel" style="margin-top:0">Why delete? (optional)</label><input id="pyWhy" class="field" placeholder="e.g. Wrong quantity"></div><button class="btn" id="pyAsk">Send delete request</button>');
+  $('pyAsk').onclick = () => { $('pyAsk').disabled = true;
+    partyCall('partyRequest', { id: en.id, reason: $('pyWhy').value.trim(), cid: uid() }).then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Request sent to the owner'); })
+      .catch(err => { $('pyAsk').disabled = false; toastError(isNetErr(err) ? 'No internet' : err); });
   };
 };
 function openPartySettings() {
