@@ -32,6 +32,8 @@
   ::-webkit-scrollbar { display:none; width:0; height:0; }
   button { font:inherit; color:inherit; cursor:pointer; }
   input, select { font-size:16px; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
 
   /* ---------- top bar ---------- */
   .top { flex:none; position:relative; z-index:20; background:var(--topbg); color:var(--toptext);
@@ -118,7 +120,8 @@
   .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:0 0 12px; } .tiles.three { grid-template-columns:repeat(3,1fr); }
   .tiles button { border:0; background:var(--card); border-radius:14px; padding:10px 4px 9px; font-size:11.5px; color:var(--text2); display:flex; flex-direction:column; align-items:center; gap:4px; }
   .tiles button span { font-size:22px; }
-  .tiles.three { row-gap:8px; }
+  .tiles.three { row-gap:8px; } .tiles button b.mvl { font-weight:500; font-size:11.5px; line-height:1.25; text-align:center; }
+  .stm .hd { display:flex; justify-content:space-between; align-items:center; font-weight:700; margin-bottom:4px; } .stm .kv.end { border-top:1px solid var(--line); margin-top:4px; padding-top:8px; }
   .three3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; } .three3 .card { margin:0; padding:11px 12px; }
   .three3 .t { font-size:11.5px; color:var(--muted); } .three3 .v { font-size:18px; font-weight:700; margin-top:2px; white-space:nowrap; }
   .slist { background:var(--card); border-radius:16px; padding:2px 0; margin-bottom:4px; }
@@ -206,6 +209,7 @@
   .loan { display:block; width:100%; text-align:left; border:0; background:var(--card); border-radius:16px; padding:14px; margin-bottom:10px; }
   .loan .h { display:flex; justify-content:space-between; align-items:center; }
   .badge { font-size:11px; padding:3px 8px; border-radius:20px; font-weight:500; }
+  .b-pend { background:rgba(242,165,65,.16); color:#E8A040; }
   .b-rec { background:rgba(46,158,91,.14); color:var(--green); } .b-pay { background:rgba(214,69,69,.13); color:var(--red); } .b-set { background:var(--seg); color:var(--muted); }
   .bar { height:7px; background:var(--track); border-radius:5px; overflow:hidden; margin:10px 0 6px; } .bar i { display:block; height:100%; border-radius:5px; }
   .loan .f { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
@@ -323,6 +327,7 @@
   #toast { position:fixed; top:calc(24px + var(--top)); right:12px; max-width:calc(100% - 24px); z-index:60; padding:11px 14px; border-radius:12px;
            font-size:13.5px; font-weight:500; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,.22); transform:translateX(130%); transition:transform .25s ease; }
   :root[data-theme=dark] .btn:not(.ghost):not(.danger) { background:#F2A541; color:#10212E; }
+  :root[data-theme=dark] .btn.alt { background:var(--seg); color:var(--text); }
   html.site .top, html.standalone .top { padding-top:calc(10px + var(--top)); }
   html.site .dhead { padding-top:calc(14px + var(--top)); }
   html.site #toast { top:calc(12px + var(--top)); }
@@ -338,6 +343,42 @@
   html.party #modeBtn, html.party .tabbar .bz, html.party .tabbar .ps { display:none !important; }
   html:not(.party) .tabbar .py { display:none !important; }
   html.party main section:not(.pys) { display:none !important; }
+  /* business + party: purple accent everywhere */
+  html.biz, html.party, html.biz[data-theme], html.party[data-theme] { --accent:#9C7BE0; --heroA:#4B3392; --heroB:#2A1C57; }
+  html.biz .dhead, html.party .dhead { border-bottom-color:#7E57C2 !important; }
+  html.biz .seg button.on, html.party .seg button.on { color:#B49BEA; }
+  html.party[data-theme] .tabbar button.on, html.biz[data-theme] .tabbar button.on { color:#9C7BE0; }
+  html.biz .btn:not(.ghost):not(.danger):not(.alt), html.party .btn:not(.ghost):not(.danger):not(.alt) { background:#7E57C2; color:#fff; }
+  html.biz .chip.on, html.party .chip.on { background:#7E57C2; border-color:#7E57C2; color:#fff; }
+  html.party .tabbar button.on { color:#9C7BE0; }
+  .reqb[hidden] { display:none !important; }
+  .dayb { border-radius:14px; padding:11px 14px; margin:0 0 12px; font-size:14px; }
+  .dayb b { display:block; font-size:14.5px; } .dayb small { display:block; font-size:12px; opacity:.85; margin-top:2px; }
+  .dayb.warn { background:rgba(242,165,65,.15); color:#E8A040; } .dayb.ok { background:rgba(76,196,135,.14); color:#4CC487; } .dayb.none { background:var(--seg); color:var(--muted); }
+  .dayb .row { display:flex; align-items:center; gap:10px; margin-top:9px; }
+  .dayb .row .btn { margin:0; padding:9px 14px; width:auto; font-size:13.5px; } .dayb .row a { color:inherit; font-size:12.5px; text-decoration:underline; cursor:pointer; }
+  /* many items at once (send / bought / return / parcels) */
+  .bl { background:var(--card); border-radius:16px; padding:2px 0; margin-bottom:10px; }
+  .bl .sub { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; padding:10px 14px 2px; }
+  .blr { display:flex; align-items:center; gap:8px; padding:8px 12px 8px 14px; border-top:1px solid var(--line); }
+  .bl .sub + .blr { border-top:0; } .blr.on { background:rgba(126,87,194,.10); }
+  .blr .nm { flex:1; min-width:0; font-size:14px; font-weight:600; line-height:1.25; } .blr .nm small { display:block; color:var(--muted); font-size:11.5px; font-weight:400; }
+  .mini { display:flex; align-items:center; gap:4px; flex:none; }
+  .mini button { width:34px; height:34px; border-radius:10px; border:0; background:var(--seg); color:var(--text); font-size:19px; line-height:1; }
+  .mini input, .blr .rt { width:50px; text-align:center; font-weight:700; font-size:16px; padding:6px 2px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--text); }
+  .blr .rt { width:62px; font-weight:500; font-size:14px; }
+  .blr .qn { width:72px; text-align:center; font-weight:700; font-size:17px; padding:8px 4px; border-radius:10px; border:1.5px solid var(--line); background:var(--field); color:var(--text); }
+  .blr .qn:focus { border-color:#7E57C2; outline:none; }
+  .bsum { font-size:13px; color:var(--muted); margin:2px 2px 0; } .bsum b { color:var(--text); }
+  .hcols { display:flex; justify-content:flex-end; gap:8px; padding:0 14px 5px; font-size:10.5px; color:var(--muted); }
+  .hcols span { min-width:38px; text-align:center; }
+  .hero .hi { display:flex; justify-content:space-between; font-size:12px; opacity:.8; margin-bottom:8px; }
+  .sec { cursor:pointer; white-space:nowrap; } .sec .m { letter-spacing:1px; } .sec .r { display:none; } .sec.show .m { display:none; } .sec.show .r { display:inline; }
+  .sec::after { content:' 👁'; font-size:.85em; opacity:.7; } .sec.show::after { content:''; }
+  .ownc { background:var(--card); border-radius:16px; padding:12px 14px; margin:0 0 12px; }
+  .ownc .hd { font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.4px; margin-bottom:6px; }
+  .ownc .kv { display:flex; justify-content:space-between; padding:4px 0; font-size:14px; } .ownc .kv span { color:var(--muted); }
+  .ownc .kv.big { border-top:1px solid var(--line); margin-top:4px; padding-top:9px; font-size:16px; } .ownc .kv.big span { color:var(--text); font-weight:700; }
   .reqb { display:flex; align-items:center; gap:10px; width:100%; border:0; border-radius:14px; padding:12px 14px; margin:0 0 12px; font:inherit; font-size:14px; font-weight:600;
           background:rgba(242,165,65,.16); color:#F2A541; text-align:left; }
   .rq { background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:10px; } .rq b { display:block; font-size:14px; } .rq small { color:var(--muted); }
@@ -454,8 +495,10 @@
 <main>
   <!-- ================= ADD ================= -->
   <section id="s-add" class="on">
-    <div class="hero"><div class="t">Total balance</div><div class="v" id="heroTotal">₹ …</div><div class="accs" id="heroAccs"></div></div>
-    <div id="todayCard"></div>
+    <div class="hero"><div class="hi"><b id="heroHi">Hello</b><span id="heroDate"></span></div>
+      <div class="top2"><div><div class="t">Total balance</div><div class="v" id="heroTotal">₹ …</div></div><div class="us"><div class="t">Usable</div><div class="v" id="heroUse">₹ …</div></div></div>
+      <div class="accs" id="heroAccs"></div></div>
+    <div id="todayCard" hidden></div>
     <div id="billsDue"></div>
     <div class="card">
       <div class="seg type" id="addType">
@@ -503,12 +546,15 @@
   <!-- ================= BUSINESS (business mode) ================= -->
   <section id="s-bhome">
     <button class="reqb" id="reqBanner" hidden></button>
+    <div id="rbDay"></div>
     <div class="three3"><div class="card me"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card rb"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
-    <div class="lh" style="margin-top:6px">Stock<button class="add" id="addProdBtn" type="button">+ Product</button></div>
-    <div class="slist" id="skCards"></div>
-    <div class="lh">Combos<button class="add" id="addComboBtn" type="button">+ Combo</button></div>
+    <div class="tiles three" id="hmActs"><button data-act="Sent"><span>🚚</span>Send to Romitbhai</button><button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Return"><span>🔄</span>Return</button></div>
+    <div class="lh" style="margin-top:6px">Combos<button class="add" id="addComboBtn" type="button">+ Combo</button></div>
+    <div class="hcols"><span>Mine</span><span>Romit</span></div>
     <div class="slist" id="cbCards"></div>
-    <button class="btn" id="bBuyBtn">🛒 Bought stock</button>
+    <div class="lh">Products<button class="add" id="addProdBtn" type="button">+ Product</button></div>
+    <div class="hcols"><span>Mine</span><span>Romit</span></div>
+    <div class="slist" id="skCards"></div>
   </section>
   <section id="s-bmoney">
     <h2>Money</h2>
@@ -533,20 +579,32 @@
   </section>
   <section id="s-bhist">
     <h2>Business history</h2>
-    <div class="seg" id="bhType"><button data-v="" class="on">All</button><button data-v="money">Money</button><button data-v="stock">Stock</button></div>
+    <div class="seg" id="bhType"><button data-v="" class="on">All</button><button data-v="money">Money</button><button data-v="stock">Stock</button><button data-v="ret">Returns</button></div>
     <div id="bList"></div>
   </section>
-  <section id="s-pstock" class="pys">
+  <section id="s-pover" class="pys">
     <h2 id="pyHello">Hello</h2>
-    <div class="three3" style="grid-template-columns:1fr 1fr"><div class="card rb"><div class="t">Stock with you</div><div class="v" id="pyPcs">0</div></div><div class="card"><div class="t">You owe</div><div class="v" id="pyOwe">₹ 0</div></div></div>
-    <div class="lh" style="margin-top:6px">Combos · tap to add used or return</div>
+    <div id="pyDay"></div>
+    <div class="three3" id="pyHold" style="grid-template-columns:1fr 1fr"><div class="card rb"><div class="t">Stock with you</div><div class="v" id="pyPcs">0</div></div><div class="card"><div class="t">You owe</div><div class="v" id="pyOwe">₹ 0</div></div></div>
+    <div class="three3" id="pySup" style="grid-template-columns:1fr 1fr"><div class="card me"><div class="t">You'll get</div><div class="v" id="pyGet">₹ 0</div></div><div class="card"><div class="t">Paid to you</div><div class="v" id="pyPaid">₹ 0</div></div></div>
+    <div class="tiles" id="pySupActs" style="grid-template-columns:1fr 1fr"><button data-v="supply"><span>🚚</span>Stock sent</button><button data-v="paidfor"><span>🧾</span>Paid for you</button></div>
+    <div id="pyView"></div>
+    <div class="tiles" id="pyMoveActs"><button data-v="Sent"><span>🚚</span><b class="mvl">Send to</b></button><button data-v="Came back"><span>↩️</span><b class="mvl">Bring back</b></button><button data-v="Return"><span>🔄</span><b class="mvl">Our returns</b></button></div>
+    <div id="pyWait"></div>
+    <div class="ownc" id="pyOwn"></div>
+    <div class="slist" id="pyStmtW" style="display:none"><button class="srow" id="pyStmt"><span class="nm">📊 Monthly statement</span><span class="chev">›</span></button></div>
+  </section>
+  <section id="s-pstock" class="pys">
+    <div class="tiles" id="pyActs2" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Add parcels</button><button data-v="Return"><span>🔄</span>Own return</button></div>
+    <div class="lh" style="margin-top:2px" id="pyCbH">Combos · tap one for a single entry</div>
     <div class="slist" id="pyCombos"></div>
     <div class="lh">Products</div>
     <div class="slist" id="pyStock"></div>
   </section>
   <section id="s-phist" class="pys">
     <h2>History</h2>
-    <p class="lt-note" style="margin-top:-4px">You can delete your own entries for 2 days. After that, tap the entry to send a delete request.</p>
+    <div id="pyReqs"></div>
+    <p class="lt-note" id="pyDelNote" style="margin-top:-4px">You can delete your own entries for 2 days. After that, tap the entry to send a delete request.</p>
     <div class="slist" id="pyList"></div>
   </section>
   <section id="s-breturns">
@@ -558,6 +616,7 @@
   <section id="s-parties">
     <h2>Parties</h2>
     <div class="two"><div class="card"><div class="t">They owe you</div><div class="v pos" id="ptGet">₹ 0</div></div><div class="card"><div class="t">You owe them</div><div class="v neg" id="ptPay">₹ 0</div></div></div>
+    <button class="btn alt" id="ptStmt" style="margin:0 0 12px">📊 Statements · month by month</button>
     <div id="ptList"></div>
   </section>
   <section id="s-breport">
@@ -586,11 +645,11 @@
 
 <nav class="tabbar" id="tabbar">
   <button class="bz" data-s="bhome"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home</button>
+  <button class="py" data-s="pover"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</button>
   <button class="py" data-s="pstock"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Stock</button>
   <button class="py" data-s="phist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>History</button>
   <button class="bz" data-s="bmoney"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg>Money</button>
   <button class="bz" data-s="bhist"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>History</button>
-  <button class="bz" data-s="breturns"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Returns</button>
   <button class="bz" data-s="parties"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>Parties</button>
   <button class="bz" data-s="breport"><svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M12 3v9l7.8 4.5"/><circle cx="12" cy="12" r="9"/></svg>Report</button>
   <button class="ps on" data-s="add"><svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
@@ -674,7 +733,7 @@ function setData(d) {
 function refresh(silent) {
   if (QUEUE.length) { processQueue(); return; }
   $('refreshBtn').classList.add('spin');
-  server('getData').then(d => { $('refreshBtn').classList.remove('spin'); if (!QUEUE.length && !syncing) setData(d); })
+  server('getData', silent ? {} : { fresh: true }).then(d => { $('refreshBtn').classList.remove('spin'); if (!QUEUE.length && !syncing) setData(d); })
     .catch(e => { $('refreshBtn').classList.remove('spin'); hideSplash();
       if (!IN_GOOGLE && /wrong key|not connected/i.test(errMsg(e))) return showConnect();
       if (!silent || !DATA) toastError(isNetErr(e) ? 'No internet' : e); });
@@ -794,6 +853,7 @@ function applyLocal(fn, a) {
   if (fn === 'resolveRequest') {
     DATA.requests = (DATA.requests || []).filter(x => x.id !== a.id);
     if (a.approve && a.entry) DATA.stock = DATA.stock.filter(r => isGroup(a.entry) ? r[14] !== a.entry : r[13] !== a.entry);
+    if (a.approve && a.rows && a.rows.length) a.rows.forEach(x => { const r = x.slice(); r[13] = 'L' + uid(); r[15] = 'pending'; DATA.stock.push(r); });
   }
   if (fn === 'saveCombo' || fn === 'deleteCombo') {
     if (!DATA.combos) DATA.combos = [];
@@ -929,12 +989,14 @@ function renderAll() {
 /* "Today" at a glance: how much you can still spend today, and the month in three numbers */
 function renderToday() {
   const n = new Date(), hr = n.getHours(), hi = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-  $('todayCard').innerHTML = '<div class="tdy"><div class="thd"><b>' + hi + ' 👋</b><span>' + n.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' }) + '</span></div></div>';
+  $('heroHi').textContent = hi + ' 👋'; $('heroDate').textContent = n.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
 }
 $('todayCard').onclick = e => { const b = e.target.closest('[data-go]'); if (b) $('tabbar').querySelector('[data-s="' + b.dataset.go + '"]').click(); };
 function renderHero() {
   const s = DATA.summary;
   $('heroTotal').textContent = inr(s.total);
+  const use = rnd2(s.total - s.accounts.reduce((t, a) => t + lockedOf(a.name), 0) + s.toReceive - s.toPay);
+  $('heroUse').textContent = (use < 0 ? '−' : '') + inr(Math.abs(use)); $('heroUse').classList.toggle('neg', use < 0);
   $('heroAccs').innerHTML = s.accounts.map(a => '<div>' + esc(a.name) + '<b class="' + (a.balance < 0 ? 'neg' : '') + '">' + inr(a.balance) + '</b></div>').join('');
 }
 function options(list, sel, blank) {
@@ -1643,6 +1705,10 @@ function openSettings() {
       (DATA.fds || []).map(f => '<button class="set-row" data-fd="' + esc(f[0]) + '"><span>🔒 ' + esc(f[3]) + ' · ' + esc(f[1]) + '<div class="s">' + inr(f[2]) +
         (f[4] ? ' · matures ' + esc(fullDate(f[4])) : '') + '</div></span><span class="chev">›</span></button>').join('') +
       '<button class="set-row" id="sAddFd"><span style="color:var(--accent);font-weight:600">+ Add locked money</span></button></div>' +
+    '<div class="label">Party logins</div><div class="card" style="padding:2px 14px">' +
+      (DATA.logins || []).map(l => '<button class="set-row" data-lg="' + esc(l[0]) + '"><span>🔑 ' + esc(l[1]) + (l[4] ? '' : '<span class="tag">Off</span>') + '<div class="s">' + esc(l[2]) + ' · ' +
+        (l[3].map(f => FEAT()[f]).join(', ') || 'view only') + '</div></span><span class="chev">›</span></button>').join('') +
+      '<button class="set-row" id="sAddLg"><span style="color:var(--accent);font-weight:600">+ Give a party its own panel</span></button></div>' +
     (IN_GOOGLE ? '' : '<div class="label">Account</div><div class="card" style="padding:2px 14px"><button class="set-row" id="sConn"><span>👤 ' +
       (API && API.user ? 'Signed in as ' + esc(API.user) : 'Connected with key') + '<div class="s">' +
       esc(API ? API.url.replace(/^https:\/\/script\.google\.com\/macros\/s\/(.{6}).*/, 'script.google.com/…$1…') : '') +
@@ -1652,12 +1718,44 @@ function openSettings() {
   $('sBud').onclick = openBudgets;
   $('sAddBill').onclick = () => openBillEdit(null);
   $('sAddFd').onclick = () => openFd(null);
+  $('sAddLg').onclick = () => openLogin(null);
+  $('drawer').querySelectorAll('[data-lg]').forEach(el => el.onclick = () => openLogin((DATA.logins || []).filter(l => l[0] === el.dataset.lg)[0]));
   $('drawer').querySelectorAll('[data-fd]').forEach(el => el.onclick = () => openFd((DATA.fds || []).filter(f => f[0] === el.dataset.fd)[0]));
   if ($('sConn')) { let armed = false; $('sConn').onclick = () => {
     if (!armed) { armed = true; $('sConn').querySelector('.chev').textContent = 'Tap again';
       setTimeout(() => { armed = false; const c = $('sConn') && $('sConn').querySelector('.chev'); if (c) c.textContent = 'Sign out'; }, 3000); return; }
     signOut(); }; }
   $('drawer').querySelectorAll('[data-bill]').forEach(el => el.onclick = () => openBillEdit(bills.filter(b => b.id === el.dataset.bill)[0]));
+}
+const FEAT = () => ({ used: 'Add parcels', return: 'Own returns (their own orders only)', supply: 'Stock sent (needs your OK)', paidfor: 'Paid for you (needs your OK)',
+  move: 'Send to and bring back from ' + MAIN_PARTY + ' (needs your OK)', ourret: 'Our returns at ' + MAIN_PARTY + ' (needs your OK)', view: 'See stock at both places and today\'s orders' });
+// a party's own panel: who, username, password, which features
+function openLogin(l) {
+  const names = partyNames().filter(n => n !== PERSONAL); if (names.indexOf(MAIN_PARTY) < 0) names.push(MAIN_PARTY);
+  openDrawer(l ? 'Party login · ' + esc(l[1]) : 'Give a party its own panel',
+    '<div class="card"><label class="flabel" style="margin-top:0">Party</label><input id="lgParty" class="field" list="lgNames" autocomplete="off" value="' + esc(l ? l[1] : '') + '" placeholder="e.g. Ketan">' +
+    '<datalist id="lgNames">' + names.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
+    '<label class="flabel">Username</label><input id="lgUser" class="field" autocomplete="off" autocapitalize="none" value="' + esc(l ? l[2] : '') + '" placeholder="e.g. ketan">' +
+    '<label class="flabel">' + (l ? 'New password (leave empty to keep)' : 'Password') + '</label><input id="lgPass" class="field" type="text" autocomplete="off" placeholder="at least 6 characters">' +
+    '<div class="hint">A new password signs the party out on every phone.</div></div>' +
+    '<div class="label">What they can do</div><div class="card" style="padding:4px 14px">' +
+    Object.keys(FEAT()).map(f => '<label class="chk" style="margin:10px 0"><input type="checkbox" data-ft="' + f + '"' + (l ? (l[3].indexOf(f) > -1 ? ' checked' : '') : '') + '> ' + FEAT()[f] + '</label>').join('') +
+    '<div class="hint" style="margin-bottom:8px">Everyone with a panel sees their own entries, requests, monthly statement and what they owe or will get. \"See stock\" also shows your stock and today\'s orders at ' + esc(MAIN_PARTY) + '. Nobody sees your personal side or other parties\' money.</div></div>' +
+    '<div class="card"><div class="set-row" style="border:0;padding:4px 0"><span>Login on</span><label class="switch"><input type="checkbox" id="lgOn"' + (!l || l[4] ? ' checked' : '') + '><i></i></label></div></div>' +
+    '<button class="btn" id="lgSave">' + (l ? 'Save changes' : 'Create login') + '</button>' + (l ? '<button class="btn danger" id="lgDel">Delete login</button>' : ''), true);
+  const call = (fn, arg, msg) => { const b = $('lgSave'); b.disabled = true;
+    apiPost(API.url, { key: API.key, fn: fn, arg: Object.assign(arg, { cid: uid() }) }).then(d => { setData(d); toast(msg); openSettings(); })
+      .catch(e => { b.disabled = false; toastError(isNetErr(e) ? 'Needs internet' : e); }); };
+  $('lgSave').onclick = () => {
+    const a = { id: l ? l[0] : '', newId: l ? '' : 'L' + uid(), party: $('lgParty').value.trim(), user: $('lgUser').value.trim(), pass: $('lgPass').value,
+      feats: [...document.querySelectorAll('[data-ft]')].filter(x => x.checked).map(x => x.dataset.ft), active: $('lgOn').checked };
+    if (!a.party) return toastError('Pick the party'); if (!/^[a-z0-9._-]{3,30}$/i.test(a.user)) return toastError('Username: 3–30 letters or numbers, no spaces');
+    if ((!l || a.pass) && a.pass.length < 6) return toastError('Password: at least 6 characters');
+    call('saveLogin', a, l ? '🔑 Login saved' : '🔑 Login created · share the username and password with ' + a.party);
+  };
+  if (l) { let armed = false; $('lgDel').onclick = () => {
+    if (!armed) { armed = true; $('lgDel').classList.add('armed'); $('lgDel').textContent = 'Tap again to delete'; setTimeout(() => { armed = false; const b = $('lgDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete login'; } }, 3000); return; }
+    call('deleteLogin', { id: l[0] }, '🗑️ Login deleted'); }; }
 }
 function openFd(f) {
   openDrawer(f ? 'Locked money' : 'Add locked money',
@@ -1724,6 +1822,7 @@ const ACT = {
   'Got paid':             { icon: '💰', title: 'Got paid' }
 };
 const MAIN_PARTY = 'Romitbhai';            // all stock goes to this party
+const PERSONAL = 'Personal';               // stock bought with your own money → Business khata
 let MODE = load('mode', 'personal');
 let BZ = { type: 'Expense', cat: '', catManual: false, hist: '' };
 function rnd2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -1743,6 +1842,30 @@ function comboRates(cb, price) {
   return out;
 }
 function canMake(c, pl, cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb[2].map(x => at(c, pl, x[0]) / x[1])) + 1e-9)); }
+// commission stays hidden (₹ ••••) until tapped
+function secret(v) { return '<span class="sec" title="Tap to show"><span class="m">₹ ••••</span><span class="r">' + inr(v) + '</span></span>'; }
+document.addEventListener('click', e => { const x = e.target.closest('.sec'); if (!x) return; e.stopPropagation(); e.preventDefault(); x.classList.toggle('show'); }, true);
+// today's parcels line: { today, total, items: {name: n}, last, time, none }
+function dayItems(d) { return Object.keys(d.items || {}).map(k => qtyTxt(d.items[k]) + ' ' + k).join(' · '); }
+function dayTime(d) { return d.time ? new Date(d.time).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : ''; }
+function lastTxt(d) { return d.last ? 'Last entry: ' + dayLabel(d.last) : 'No entries yet'; }
+function ownTxt(cb, pcs) {
+  const a = []; if (cb) a.push(qtyTxt(cb) + ' combo' + (cb === 1 ? '' : 's')); if (pcs) a.push(qtyTxt(pcs) + ' pcs');
+  return a.join(' + ') || '0';
+}
+// a party's own use (from the stock book): combos / pieces used for himself, amount, paid
+function ownUse(n) {
+  const o = { combos: 0, pcs: 0, amount: 0, paid: 0 }, seen = {};
+  stockRows().forEach(r => {
+    if (r[1] === 'Got paid' && r[2] === n) { o.paid += r[6]; return; }
+    const sign = r[1] === 'Used' && r[8] === n ? 1 : r[1] === 'Return' && r[2] === n ? -1 : 0;
+    if (!sign || r[9] !== 'Own use') return;
+    o.amount += sign * r[6];
+    if (isGroup(r[14])) { if (!seen[r[14]]) { seen[r[14]] = 1; o.combos += sign * groupInfo(r[14]).count; } } else o.pcs += sign * r[4];
+  });
+  o.amount = rnd2(o.amount); o.paid = rnd2(o.paid);
+  return o;
+}
 function isGroup(v) { return /^G/.test(String(v || '')); }
 function groupInfo(tag) { const p = String(tag).split('|'); return { id: p[0], count: Number(p[1]) || 0, combo: p.slice(2).join('|') }; }
 function groupRows(tag) { return stockRows().filter(r => r[14] === tag); }
@@ -1912,7 +2035,8 @@ function openLoan(pre) {
     closeSheet(); submitOp(E ? 'updateStockTx' : 'addStockTx', a, '🤝 ' + (E ? 'Updated' : 'Loan from ' + a.party + ' · ' + inr(a.amount)));
   };
 }
-$('bBuyBtn').onclick = () => openStockForm('Bought');
+$('hmActs').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'Return') openReturnPick(); else openBatch(a); };
 
 /* --- one stock / party entry. pre: { party, product, place, amount, edit: row } --- */
 function openStockForm(action, pre) {
@@ -1936,7 +2060,7 @@ function openStockForm(action, pre) {
   let body = '';
   if (action === 'Bought') body = partyIn('Bought from (supplier)', 'Name, e.g. Ketan') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>' +
     '<label class="flabel">Delivered to</label><select id="sfPlace" class="field">' + placeOpts(true, parties) + '<option value="__new">Someone else…</option></select>' +
-    '<label class="flabel">Payment</label>' + seg('sfCredit', [['1', 'On credit (pay later)'], ['0', 'Paid now']], E ? (E[7] ? '0' : '1') : '1') + accSel('Paid from');
+    '<div' + (E && E[7] ? '' : ' style="display:none"') + '><label class="flabel">Payment</label>' + seg('sfCredit', [['1', 'On credit (pay later)'], ['0', 'Paid now']], E ? (E[7] ? '0' : '1') : '1') + '</div>' + accSel('Paid from');
   if (action === 'Sent') body = partyIn('Sent to') + prodSel + qtyRate('');
   if (action === 'Came back') body = '<label class="flabel" style="margin-top:0">From</label><select id="sfParty" class="field">' + placeOpts(false, E ? parties : partiesWithStock(c)) + '</select>' + prodSel + qtyRate('');
   if (action === 'Used') body = '<label class="flabel" style="margin-top:0">Where</label><select id="sfPlace" class="field">' + placeOpts(true, E ? parties : partiesWithStock(c)) + '</select>' + prodSel + qtyRate('') +
@@ -1996,12 +2120,12 @@ function openStockForm(action, pre) {
       $('sfCommBox').style.display = pend > 0.001 ? '' : 'none';
       if (!$('sfComm').dataset.touched) $('sfComm').value = E && !upd.done ? pre.commission : auto;
       const cm = rnd2(Math.min(Math.max(0, Number($('sfComm').value) || 0), amt, pend));
-      $('sfSplit').innerHTML = amt > 0 ? '<div class="split"><div>To business<b>' + inr(amt - cm) + '</b></div><div>Your commission (personal)<b>' + inr(cm) + '</b></div></div>' : '';
+      $('sfSplit').innerHTML = amt > 0 ? '<div class="split"><div>To business<b>' + inr(amt - cm) + '</b></div><div>Your commission (personal)<b>' + secret(cm) + '</b></div></div>' : '';
       split = cm;
     }
     upd.done = true;
     const pn = party || 'the party', pl = action === 'Bought' ? v('sfPlace') : '';
-    const cost = rnd2(avg[pr] || 0), commTxt = own && rate > cost ? ' Your commission: ' + inr(q * (rate - cost)) + ' (personal).' : '';
+    const cost = rnd2(avg[pr] || 0), commTxt = own && rate > cost ? ' Your commission: ' + secret(q * (rate - cost)) + ' (personal).' : '';
     $('sfExplain').innerHTML = {
       'Bought': 'Stock goes up ' + (pl && pl !== 'Me' && pl !== '__new' ? 'at <b>' + esc(pl) + '\'s place</b>' : 'at your place') + '. ' + (credit ? 'You will owe <b>' + esc(pn) + '</b> ' + inr(amt) + '.' : inr(amt) + ' goes out of the account now.'),
       'Sent': 'Moves ' + qtyTxt(q) + ' pieces from you to <b>' + esc(pn) + '\'s place</b>. No money.',
@@ -2012,7 +2136,7 @@ function openStockForm(action, pre) {
              (own ? ' ' + esc(pn) + ' owes you ' + inr(amt) + ' less.' : ''),
       'Returned to supplier': 'Stock with you goes down. You owe <b>' + esc(pn) + '</b> ' + inr(amt) + ' less.',
       'Paid': inr(amt) + ' goes out of the account. You owe <b>' + esc(pn) + '</b> that much less.',
-      'Got paid': inr(amt) + ' comes into the account.' + (split ? ' ' + inr(split) + ' of it is your commission → personal income.' : '')
+      'Got paid': inr(amt) + ' comes into the account.' + (split ? ' ' + secret(split) + ' of it is your commission → personal income.' : '')
     }[action];
   };
   if ($('sfProd')) $('sfProd').onchange = () => { if ($('sfRate') && !E) $('sfRate').value = defaultRate(); upd(); };
@@ -2058,6 +2182,10 @@ function openStockForm(action, pre) {
 }
 function ledgerProblem(rows) {
   const c = stockCalc(rows);
+  const days = rows.map(r => String(r[0] || '').slice(0, 10)).filter((d, i, a) => d && a.indexOf(d) === i).sort();
+  for (const d of days.slice(0, -1)) { const cd = stockCalc(rows.filter(r => String(r[0] || '').slice(0, 10) <= d));
+    for (const pl in cd.loc) for (const pr in cd.loc[pl]) if (cd.loc[pl][pr] < -1e-9)
+      return 'On ' + fullDate(d) + ' there was not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-cd.loc[pl][pr]) + '). Check the date.'; }
   for (const pl in c.loc) for (const pr in c.loc[pl]) if (c.loc[pl][pr] < -1e-9) return 'Not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-c.loc[pl][pr]) + ')';
   for (const k in c.cnt) { const x = c.cnt[k], pt = k.split('\u0001')[0], pr = k.split('\u0001')[1];
     if (x.rtoMe > x.me + 1e-9) return 'Only ' + qtyTxt(x.me) + ' ' + pr + ' were used for your orders at ' + pt + '\'s place';
@@ -2075,7 +2203,14 @@ function stockLabel(r) {
     'Return': 'Return ' + goods + (r[9] === 'Own use' ? ' · their order' : '') + (r[8] === 'Damaged' ? ' · damaged' : ''),
     'Paid': 'Paid ' + inr(r[6]), 'Got paid': 'Got ' + inr(r[6]), 'Loan': 'Loan from ' + r[2] }[r[1]] || r[1];
   const where = r[1] === 'Used' ? placeName(r[8]) : r[1] === 'Bought' && r[8] && r[8] !== 'Me' ? 'to ' + r[8] + '\'s place' : '';
-  return { icon: A.icon, title: t, sub: [/^R/.test(r[13] || '') ? 'by ' + MAIN_PARTY : '', stockMoney(r), r[1] === 'Used' || r[1] === 'Loan' ? '' : r[2], where, r[1] === 'Bought' && !r[7] ? 'on credit' : r[7], r[8] === 'Damaged' && r[1] === 'Used' ? '' : '', r[12]].filter(Boolean).join(' · ') };
+  return { icon: A.icon, title: t, sub: [byTxt(r), stockMoney(r), r[1] === 'Used' || r[1] === 'Loan' ? '' : r[2], where, r[1] === 'Bought' && !r[7] ? 'on credit' : r[7], r[8] === 'Damaged' && r[1] === 'Used' ? '' : '', r[12]].filter(Boolean).join(' · ') };
+}
+// who added it: a party panel (their own entry, or a request you accepted); '' = you
+function byTxt(r) {
+  const mb = (DATA && DATA.madeBy) || {}, id = isGroup(r[14]) ? r[14] : r[13];
+  if (mb[id]) return 'by ' + mb[id];
+  if (/^R/.test(r[13] || '')) return 'by ' + (r[8] && r[8] !== 'Me' && r[8] !== 'Damaged' ? r[8] : r[2]);
+  return '';
 }
 function stockMoney(r) {   // money of a goods row, for the subtitle ('' if none)
   if (isGroup(r[14])) { const g = groupRows(r[14]); return r[9] === 'Own use' ? inr(g.reduce((t, x) => t + x[6], 0)) : ''; }
@@ -2099,9 +2234,9 @@ function stockItem(r, i, withDay) {
 function renderBizList() {
   const linked = {}; stockRows().forEach(r => { if (r[14]) linked[r[14]] = 1; });
   let items = [];
-  if (BZ.hist !== 'stock') bizList().forEach((e, i) => { if (!linked[e[7]] && e[9] !== 'linked') items.push({ d: e[1], k: 'm', i: i }); });
+  if (BZ.hist !== 'stock' && BZ.hist !== 'ret') bizList().forEach((e, i) => { if (!linked[e[7]] && e[9] !== 'linked') items.push({ d: e[1], k: 'm', i: i }); });
   const seenG = {};
-  if (BZ.hist !== 'money') stockRows().forEach((r, i) => { if (isGroup(r[14])) { if (seenG[r[14]]) return; seenG[r[14]] = 1; } items.push({ d: r[0], k: 's', i: i }); });
+  if (BZ.hist !== 'money') stockRows().forEach((r, i) => { if (BZ.hist === 'ret' && RET_ACTS.indexOf(r[1]) < 0) return; if (isGroup(r[14])) { if (seenG[r[14]]) return; seenG[r[14]] = 1; } items.push({ d: r[0], k: 's', i: i }); });
   items.sort((a, b) => b.d > a.d ? 1 : b.d < a.d ? -1 : b.i - a.i);
   [...$('bhType').children].forEach(x => x.classList.toggle('on', x.dataset.v === BZ.hist));
   if (!items.length) { $('bList').innerHTML = '<div class="empty">No business entries yet</div>'; return; }
@@ -2151,25 +2286,75 @@ function openStockEntry(r) {
 function renderRequests() {
   const q = (DATA && DATA.requests) || [], b = $('reqBanner');
   b.hidden = !q.length;
-  b.innerHTML = '🔔 <span style="flex:1">' + q.length + ' delete request' + (q.length === 1 ? '' : 's') + ' from ' + esc(q.map(x => x.party).filter((x, i, a) => a.indexOf(x) === i).join(', ')) + '</span>›';
+  b.innerHTML = '🔔 <span style="flex:1">' + q.length + ' request' + (q.length === 1 ? '' : 's') + ' from ' + esc(q.map(x => x.party).filter((x, i, a) => a.indexOf(x) === i).join(', ')) + '</span>›';
 }
 $('reqBanner').onclick = openRequests;
+const MOVE_TXT = { Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
+// the STOCK rows a request will make (to check it and show the stock after), same as the server builds them
+function reqRows(r) {
+  const d = r.data || {}, out = [], row = (a, pt, pr, q, rate, place, f) => [d.date, a, pt, pr, q, rate || 0, rnd2(q * (rate || 0)), '', place, f || '', 0, 0, '', 'x', ''];
+  if (r.type === 'supply') (d.items || []).forEach(x => out.push(row('Bought', r.party, x[0], Number(x[1]), Number(x[2]), 'Me')));
+  if (r.type === 'move') (d.items || []).forEach(x => { const cb = comboOf(x[0]), list = cb ? cb[2].map(y => [y[0], y[1] * x[1]]) : [[x[0], Number(x[1])]];
+    list.forEach(y => out.push(row(d.action, d.to, y[0], y[1], 0, d.action === 'Return' && d.damaged ? 'Damaged' : d.to, d.action === 'Return' ? 'My order' : ''))); });
+  if (r.type === 'paidfor') out.push([d.date, 'Loan', r.party, '', '', 0, Number(d.amount), '', '', '', 0, 0, d.note || '', 'x', '']);
+  return out;
+}
+function reqHead(r) {
+  if (r.type === 'move') { const m = MOVE_TXT[r.data.action] || ['📦', r.data.action]; return m[0] + ' ' + esc(r.party) + ' · ' + m[1] + ' ' + esc(r.data.to); }
+  return r.type === 'supply' ? '🚚 ' + esc(r.party) + ' · stock sent' : r.type === 'paidfor' ? '🧾 ' + esc(r.party) + ' · paid for you' : '🗑️ ' + esc(r.party) + ' · delete request';
+}
+function reqBody(r) {
+  const d = r.data || {};
+  if (r.type === 'supply') return (d.items || []).map(x => '<div class="kv"><span>' + esc(x[0]) + '</span><b>' + qtyTxt(x[1]) + ' × ' + inr(x[2]) + '</b></div>').join('') +
+    '<div class="kv"><span>Total · ' + esc(dayLabel(d.date)) + '</span><b>' + inr(d.total || 0) + '</b></div>';
+  if (r.type === 'paidfor') return '<div class="kv"><span>' + esc(d.note || '') + ' · ' + esc(dayLabel(d.date)) + '</span><b>' + inr(d.amount) + '</b></div>';
+  if (r.type === 'move') return (d.items || []).map(x => '<div class="kv"><span>' + (comboOf(x[0]) ? '🧩 ' : '') + esc(x[0]) + '</span><b>' + qtyTxt(x[1]) + (comboOf(x[0]) ? ' combo' + (x[1] === 1 ? '' : 's') : ' pcs') + '</b></div>').join('') +
+    '<div class="kv"><span>Date</span><b>' + esc(dayLabel(d.date)) + '</b></div>' + (d.damaged ? '<div class="kv"><span>Came back damaged</span><b>Yes</b></div>' : '') +
+    (d.note ? '<div class="kv"><span>Note</span><b>' + esc(d.note) + '</b></div>' : '');
+  return '<small>' + esc(r.what) + (r.reason ? ' · “' + esc(r.reason) + '”' : '') + '</small>';
+}
 function openRequests() {
   const q = (DATA && DATA.requests) || [];
   if (!q.length) return closeDrawer();
-  openSheet('🔔 Delete requests', q.map(r => '<div class="rq"><b>' + esc(r.what) + '</b><small>' + esc([r.party, 'asked ' + dayLabel(r.date), r.reason ? '“' + r.reason + '”' : ''].filter(Boolean).join(' · ')) + '</small>' +
-    '<div class="btnrow"><button class="btn danger" data-rq="' + esc(r.id) + '" data-ok="1">Accept · delete</button><button class="btn alt" data-rq="' + esc(r.id) + '" data-ok="">Reject</button></div></div>').join('') +
-    '<p class="lt-note">Accept deletes the entry from the stock book. Reject keeps it.</p>');
+  const ok = r => r.type === 'supply' ? 'Accept · add stock' : r.type === 'paidfor' ? 'Accept · I owe this' : r.type === 'move' ? 'Accept' : 'Accept · delete';
+  openSheet('🔔 Requests', q.map(r => '<div class="rq"><b>' + reqHead(r) + '</b><div style="margin-top:6px">' + reqBody(r) + '</div>' +
+    '<input class="field" data-ans="' + esc(r.id) + '" placeholder="Reason if you reject (optional)" style="margin-top:8px">' +
+    '<div class="btnrow"><button class="btn" data-rq="' + esc(r.id) + '" data-ok="1">' + ok(r) + '</button><button class="btn alt" data-rq="' + esc(r.id) + '" data-ok="">Reject</button></div></div>').join('') +
+    '<p class="lt-note">Every answer asks you to confirm first. The party sees your answer in their panel.</p>');
   $('drawer').querySelectorAll('[data-rq]').forEach(b => b.onclick = () => {
-    const r = q.filter(x => x.id === b.dataset.rq)[0], ok = !!b.dataset.ok;
-    if (ok) { const gone = stockRows().filter(x => isGroup(r.entry) ? x[14] === r.entry : x[13] === r.entry);
-      const err = ledgerProblem(stockRows().filter(x => gone.indexOf(x) < 0)); if (err) return toastError('Cannot delete: ' + err); }
-    submitOp('resolveRequest', { id: r.id, approve: ok, entry: r.entry }, ok ? '🗑️ Request accepted · entry deleted' : '✋ Request rejected');
-    openRequests();
+    const r = q.filter(x => x.id === b.dataset.rq)[0], yes = !!b.dataset.ok, ans = (($('drawer').querySelector('[data-ans="' + r.id + '"]') || {}).value || '').trim();
+    confirmRequest(r, yes, ans);
   });
+}
+// every accept / reject: show what will happen, then Confirm
+function confirmRequest(r, yes, ans) {
+  let rows = [], err = '';
+  if (yes && r.type === 'delete') { const gone = stockRows().filter(x => isGroup(r.entry) ? x[14] === r.entry : x[13] === r.entry);
+    err = ledgerProblem(stockRows().filter(x => gone.indexOf(x) < 0)); }
+  if (yes && r.type !== 'delete') { rows = reqRows(r); err = ledgerProblem(stockRows().concat(rows)); }
+  let after = '';
+  if (yes && r.type === 'move' && !err) {
+    const c = stockCalc(stockRows().concat(rows)), hub = r.data.to;
+    after = '<div class="label">Stock after</div><div class="card" style="padding:6px 14px">' + (r.data.items || []).map(x => { const cb = comboOf(x[0]);
+      return '<div class="kv"><span>' + esc(x[0]) + '</span><b>My place ' + qtyTxt(cb ? canMake(c, 'Me', cb) : at(c, 'Me', x[0])) + ' · ' + esc(hub) + ' ' + qtyTxt(cb ? canMake(c, hub, cb) : at(c, hub, x[0])) + '</b></div>'; }).join('') + '</div>';
+  }
+  openSheet(yes ? 'Confirm accept' : 'Confirm reject',
+    '<div class="card"><div class="kv"><span>From</span><b>' + esc(r.party) + '</b></div><div class="kv"><span>Request</span><b>' + reqHead(r).replace(/^\S+ /, '') + '</b></div>' + reqBody(r) +
+    (ans ? '<div class="kv"><span>Your answer</span><b>' + esc(ans) + '</b></div>' : '') + '</div>' + after +
+    (err ? '<p class="lt-note" style="color:var(--red)">Cannot accept: ' + esc(err) + '</p>' : '') +
+    '<div class="btnrow"><button class="btn alt" id="rqBack">Cancel</button>' + (err ? '' : '<button class="btn' + (yes ? '' : ' danger') + '" id="rqGo">' + 'Confirm</button>') + '</div>');
+  $('rqBack').onclick = openRequests;
+  if ($('rqGo')) $('rqGo').onclick = () => {
+    submitOp('resolveRequest', { id: r.id, approve: yes, entry: r.type === 'delete' ? r.entry : '', rows: yes && r.type === 'move' ? rows : [], answer: ans }, yes ? '✓ Accepted' : '✋ Rejected');
+    openRequests();
+  };
 }
 function renderStock() {
   renderRequests();
+  const d = (DATA.partyDays || {})[MAIN_PARTY];
+  $('rbDay').innerHTML = !d ? '' : d.total ? '<div class="dayb ok"><b>✅ ' + esc(MAIN_PARTY) + ' today: ' + qtyTxt(d.total) + ' parcels' + (dayTime(d) ? ' · ' + dayTime(d) : '') + '</b><small>' + esc(dayItems(d)) + '</small></div>'
+    : d.none ? '<div class="dayb none"><b>' + esc(MAIN_PARTY) + ': no parcels today</b><small>He marked that nothing went out today</small></div>'
+    : '<div class="dayb warn"><b>🕒 ' + esc(MAIN_PARTY) + ': no parcels added today</b><small>' + esc(lastTxt(d)) + '</small></div>';
   const c = stockCalc(), avg = avgCosts(); let me = 0, atp = 0, val = 0;
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
   $('skMe').textContent = qtyTxt(me); $('skAt').textContent = qtyTxt(atp); $('skVal').textContent = inr(val);
@@ -2180,7 +2365,8 @@ function renderStock() {
       tg('me', at(c, 'Me', p[1])) + tg('rb', at(c, MAIN_PARTY, p[1])) + '</button>').join('')
     : '<div class="empty">Add your first product</div>';
   const cbs = combos().filter(x => x[4]);
-  $('cbCards').innerHTML = cbs.length ? cbs.map(cb => '<button class="srow" data-item="' + esc(cb[1]) + '"><span class="nm">🧩 ' + esc(cb[1]) + '</span></button>').join('')
+  $('cbCards').innerHTML = cbs.length ? cbs.map(cb => '<button class="srow" data-item="' + esc(cb[1]) + '"><span class="nm">🧩 ' + esc(cb[1]) + '</span>' +
+      tg('me', canMake(c, 'Me', cb)) + tg('rb', canMake(c, MAIN_PARTY, cb)) + '</button>').join('')
     : '<div class="empty">No combos yet</div>';
 }
 $('addProdBtn').onclick = () => openProduct(null);
@@ -2223,7 +2409,7 @@ function openGoods(action, pre) {
       '<label class="flabel">Used for</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button>' +
       (st.for === 'Damaged' ? '<button type="button" data-v="Damaged">Damaged</button>' : '') + '</div>' : '') +
     (action === 'Return' ? '<div class="hint" style="margin-top:8px">Comes back to ' + esc(party) + '.</div><label class="flabel">Whose order was it?</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button></div>' : '') +
-    '<label class="flabel" id="gQtyL">Quantity</label><div class="stepper"><button type="button" id="gMinus">−</button><input id="gQty" class="field" type="number" inputmode="decimal" placeholder="0"><button type="button" id="gPlus">+</button></div><div class="hint" id="gHint"></div>' +
+    '<label class="flabel" id="gQtyL">Quantity</label><input id="gQty" class="field" type="number" inputmode="decimal" placeholder="0"><div class="hint" id="gHint"></div>' +
     '<div id="gOwn"><label class="flabel" id="gRateL">Price</label><input id="gRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0"></div>' +
     (action === 'Return' ? '<label class="chk"><input type="checkbox" id="gDmg"' + (st.dmg ? ' checked' : '') + '> Came back damaged (not back in stock)</label>' : '') +
     '<div id="gBrk"></div>' +
@@ -2276,15 +2462,13 @@ function openGoods(action, pre) {
       list.map(x => '<div class="kv"><span>' + esc(x.product) + '</span><b>' + qtyTxt(x.qty) + (x.rate !== undefined ? ' × ' + inr(x.rate) : '') + '</b></div>').join('') + '</div>' : '';
     const amt = rnd2(list.reduce((t, x) => t + (x.rate || 0) * x.qty, 0)), cost = rnd2(list.reduce((t, x) => t + (avg[x.product] || 0) * x.qty, 0));
     $('gExplain').innerHTML = action === 'Sent' ? 'Moves stock from your place to <b>' + esc(party) + '</b>. No money.'
-      : action === 'Used' ? (own() ? '<b>' + esc(party) + '</b> owes you ' + inr(amt) + ' (cost ' + inr(Math.min(amt, cost)) + ' to business).' + (amt > cost ? ' Your commission: ' + inr(amt - cost) + ' (personal).' : '')
+      : action === 'Used' ? (own() ? '<b>' + esc(party) + '</b> owes you ' + inr(amt) + ' (cost ' + inr(Math.min(amt, cost)) + ' to business).' + (amt > cost ? ' Your commission: ' + secret(amt - cost) + ' (personal).' : '')
         : forVal() === 'Damaged' ? 'Stock goes down and is counted as damaged.' : 'Only the stock goes down. No money.')
       : ($('gDmg').checked ? 'Counted as damaged, not back in stock.' : 'Back in stock at <b>' + esc(party) + '</b>.') + (own() ? ' ' + esc(party) + ' owes you ' + inr(amt) + ' less, and your commission goes down too.' : ' No money.');
   };
   $('gItem').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; item = b.dataset.v; st.touchedRate = false; upd(); };
   if ($('gPlace')) $('gPlace').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.place = b.dataset.v; if (st.place === 'Me' && st.for === 'Own use') st.for = 'My order'; upd(); };
   if ($('gFor')) $('gFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.for = b.dataset.v; st.touchedRate = st.touchedRate && !!old.length; upd(); };
-  $('gMinus').onclick = () => { $('gQty').value = Math.max(0, (Number($('gQty').value) || 0) - 1) || ''; upd(); };
-  $('gPlus').onclick = () => { $('gQty').value = (Number($('gQty').value) || 0) + 1; upd(); };
   $('gQty').oninput = upd; $('gRate').oninput = () => { st.touchedRate = true; upd(); };
   if ($('gDmg')) $('gDmg').onchange = upd;
   upd();
@@ -2300,6 +2484,79 @@ function openGoods(action, pre) {
     if (cb) submitOp('saveStockGroup', { combo: item, count: q, rows: list, group: editTag || '' }, A.icon + ' ' + (old.length ? 'Updated' : A.title + ' · ' + what));
     else if (editTag) submitOp('saveStockGroup', { combo: G.combo, count: q, rows: list, group: editTag }, A.icon + ' Updated');
     else { const p = list[0]; if (editRow) p.id = editRow[13]; submitOp(editRow ? 'updateStockTx' : 'addStockTx', p, A.icon + ' ' + (editRow ? 'Updated' : A.title + ' · ' + what)); }
+  };
+}
+
+/* --- many products / combos at once: Send to Romitbhai, Bought, Return --- */
+function batchList(items, opt) {   // items: [{ name, combo, have, rate }]
+  const row = (x, i) => '<div class="blr" data-i="' + i + '"><div class="nm">' + (x.combo ? '🧩 ' : '') + esc(x.name) +
+    (x.have !== undefined && opt.haveTxt ? '<small>' + esc(opt.haveTxt) + ' ' + qtyTxt(x.have) + '</small>' : '') + '</div>' +
+    (opt.rate ? '<input class="rt" type="number" inputmode="decimal" data-rt="' + i + '" value="' + esc(x.rate) + '" aria-label="Price">' : '') +
+    '<input class="qn" type="number" inputmode="numeric" data-q="' + i + '" placeholder="0" aria-label="How many"></div>';
+  const cb = items.map((x, i) => [x, i]).filter(y => y[0].combo), pr = items.map((x, i) => [x, i]).filter(y => !y[0].combo);
+  return '<div class="bl" id="btList">' + (cb.length ? '<div class="sub">Combos</div>' + cb.map(y => row(y[0], y[1])).join('') : '') +
+    (pr.length ? '<div class="sub">Products</div>' + pr.map(y => row(y[0], y[1])).join('') : '') + '</div>';
+}
+function batchWire(onChange) {
+  $('btList').oninput = onChange;
+}
+function batchRead(items) {
+  const out = [];
+  document.querySelectorAll('#btList [data-q]').forEach(inp => { const q = Number(inp.value) || 0, i = +inp.dataset.q;
+    inp.closest('.blr').classList.toggle('on', q > 0);
+    if (q > 0) { const rt = document.querySelector('#btList [data-rt="' + i + '"]'); out.push({ it: items[i], q: q, rate: rt ? Number(rt.value) : undefined }); } });
+  return out;
+}
+function openBatch(action) {
+  const c = stockCalc(), place = action === 'Sent' ? 'Me' : MAIN_PARTY;
+  const prods = products().filter(p => p[4]).sort((a, b) => a[1].localeCompare(b[1]));
+  const items = (action === 'Bought' ? [] : combos().filter(x => x[4]).map(cb => ({ name: cb[1], combo: true, have: action === 'Sent' ? canMake(c, 'Me', cb) : undefined })))
+    .concat(prods.map(p => ({ name: p[1], combo: false, have: action === 'Return' ? undefined : at(c, 'Me', p[1]), rate: p[2] })));
+  if (!items.length) { toast('Add a product first', 'warn'); return openProduct(null); }
+  const T = { Sent: '🚚 Send to ' + MAIN_PARTY, Bought: '🛒 Bought', Return: '🔄 Return · came back to ' + MAIN_PARTY }[action];
+  openSheet(T,
+    (action === 'Bought' ? '<div class="card"><label class="flabel" style="margin-top:0">Bought from</label><input id="btParty" class="field" list="btParties" autocomplete="off" placeholder="e.g. Ketan">' +
+      '<datalist id="btParties"><option value="' + PERSONAL + '">' + partyNames().filter(n => n !== MAIN_PARTY && n !== PERSONAL).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
+      '<div class="hint" style="margin-top:8px">Always on credit: this adds to what you owe the supplier. Pay later from Parties → Pay. Bought with your own money? Write <b>Personal</b>: it goes to the Business khata (business owes you).</div></div>' : '') +
+    (action === 'Return' ? '<div class="card"><label class="flabel" style="margin-top:0">Whose order was it?</label><div class="seg" id="btFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">My order</button><button type="button" data-v="Own use">His own use</button></div>' +
+      '<label class="chk"><input type="checkbox" id="btDmg"> Came back damaged (not back in stock)</label></div>' : '') +
+    (action === 'Bought' ? '<div class="hcols" style="padding-right:12px"><span style="min-width:62px">Price ₹</span><span style="min-width:72px">How many</span></div>' : '') +
+    batchList(items, { haveTxt: action === 'Bought' ? 'In stock now:' : 'My place:', rate: action === 'Bought' }) +
+    '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="btDate" class="field" type="date" value="' + today() + '"></div>' +
+    '<div><label class="flabel" style="margin-top:0">Note</label><input id="btNote" class="field" placeholder="optional"></div></div></div>' +
+    '<p class="bsum" id="btSum"></p><button class="btn" id="btSave">Save</button>');
+  const seg = id => { const b = $(id) && $(id).querySelector('.on'); return b ? b.dataset.v : ''; };
+  ['btFor'].forEach(id => { if ($(id)) $(id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); upd(); }; });
+  // the stock entries this form makes
+  const build = () => {
+    const base = { action: action, date: $('btDate').value || today(), note: $('btNote').value.trim() };
+    if (action === 'Sent') base.party = MAIN_PARTY;
+    if (action === 'Bought') { base.party = $('btParty').value.trim(); base.place = 'Me'; }
+    if (action === 'Return') { base.party = MAIN_PARTY; base.for = seg('btFor') || 'My order'; base.damaged = $('btDmg').checked; }
+    const ops = [];
+    batchRead(items).forEach(x => {
+      const cb = x.it.combo ? comboOf(x.it.name) : null;
+      if (!cb) { ops.push({ fn: 'addStockTx', p: Object.assign({}, base, { product: x.it.name, qty: x.q }, action === 'Bought' ? { rate: x.rate } : {}), what: qtyTxt(x.q) + ' × ' + x.it.name }); return; }
+      ops.push({ fn: 'saveStockGroup', p: { combo: cb[1], count: x.q, group: '', rows: cb[2].map(y => Object.assign({}, base, { product: y[0], qty: rnd2(y[1] * x.q) })) }, what: qtyTxt(x.q) + ' × ' + cb[1] });
+    });
+    return ops;
+  };
+  const newRows = ops => { const out = []; ops.forEach(o => (o.fn === 'saveStockGroup' ? o.p.rows : [o.p]).forEach(rp => out.push(stockRowLocal(rp, null)))); return out; };
+  const upd = () => {
+    const ops = build(), rows = newRows(ops), pcs = rows.reduce((t, r) => t + r[4], 0), amt = rnd2(rows.reduce((t, r) => t + (r[1] === 'Bought' ? r[6] : 0), 0));
+    $('btSum').innerHTML = ops.length ? '<b>' + ops.length + '</b> item' + (ops.length === 1 ? '' : 's') + ' · <b>' + qtyTxt(pcs) + '</b> pcs' + (action === 'Bought' ? ' · total <b>' + inr(amt) + '</b> on credit' : '') : 'Enter the quantity next to each item.';
+  };
+  batchWire(upd); upd();
+  $('btSave').onclick = () => {
+    const ops = build();
+    if (!ops.length) return toastError('Enter a quantity');
+    if (action === 'Bought') { if (!ops[0].p.party) return toastError('Enter who you bought from');
+      if (/^(me|damaged)$/i.test(ops[0].p.party || '')) return toastError('Pick another name');
+      if (ops.some(o => !(o.p.rate >= 0))) return toastError('Enter the price'); }
+    const rows = newRows(ops), err = ledgerProblem(stockRows().concat(rows)); if (err) return toastError(err);
+    closeSheet();
+    const A = ACT[action];
+    ops.forEach((o, k) => submitOp(o.fn, o.p, k === ops.length - 1 ? A.icon + ' ' + A.title + ' · ' + ops.map(x => x.what).join(', ') : ''));
   };
 }
 
@@ -2335,7 +2592,7 @@ function openReturnPick() {
     '<button data-v="Came back"><b>↩️ ' + esc(MAIN_PARTY) + ' → my place</b><span>He sent stock back to you</span></button>' +
     '<button data-v="Returned to supplier"><b>📤 To supplier</b><span>You sent stock back to the seller</span></button></div>');
   $('rtPick').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; const v = b.dataset.v;
-    if (v === 'Return') openGoods('Return'); else openStockForm(v, v === 'Came back' ? { party: MAIN_PARTY } : {}); };
+    if (v === 'Return') openBatch('Return'); else openStockForm(v, v === 'Came back' ? { party: MAIN_PARTY } : {}); };
 }
 $('addRetBtn').onclick = openReturnPick;
 function renderReturns() {
@@ -2432,8 +2689,9 @@ function askReprice(p, a, owns) {
 
 /* --- Parties (business balance; your commission is shown only in personal Loans) --- */
 function renderParties() {
-  const c = stockCalc(), names = partyNames();
-  let get = 0, pay = 0; names.forEach(n => { const v = c.party[n] || 0; if (v > 0) get += v; else pay -= v; });
+  const c = stockCalc(), names = partyNames().filter(n => n !== PERSONAL);
+  const due = n => rnd2((c.party[n] || 0) + Math.max(0, c.comm[n] || 0));   // what they owe you, with your commission
+  let get = 0, pay = 0; names.forEach(n => { const v = due(n); if (v > 0) get += v; else pay -= v; });
   $('ptGet').textContent = inr(get); $('ptPay').textContent = inr(pay);
   const k = DATA.loans.filter(l => l.biz)[0], kp = k ? k.pending : 0;
   const me = k ? '<button class="loan" data-me="1" style="background:rgba(126,87,194,.14)"><div class="h"><b>👤 Personal (you)</b>' +
@@ -2441,17 +2699,78 @@ function renderParties() {
     '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + inr(Math.abs(kp)) + '</b> · same khata as "Business" in personal Loans</span></div></button>' : '';
   const list = names.slice().sort((a, b) => Math.abs(c.party[b] || 0) - Math.abs(c.party[a] || 0));
   $('ptList').innerHTML = me + (list.length ? list.map(n => {
-    const v = c.party[n] || 0, pcs = Object.keys(c.loc[n] || {}).reduce((t, pr) => t + Math.max(0, c.loc[n][pr]), 0);
+    const v = due(n), pcs = Object.keys(c.loc[n] || {}).reduce((t, pr) => t + Math.max(0, c.loc[n][pr]), 0), o = ownUse(n);
     const last = stockRows().filter(r => r[2] === n || r[8] === n).map(r => r[0]).sort().pop();
     return '<button class="loan' + (Math.abs(v) < 0.001 && !pcs ? ' settled' : '') + '" data-party="' + esc(n) + '"><div class="h"><b>' + esc(n) + '</b>' +
       (v > 0.001 ? '<span class="badge b-rec">Owes you</span>' : v < -0.001 ? '<span class="badge b-pay">You owe</span>' : '<span class="badge b-set">Square</span>') + '</div>' +
-      '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + inr(Math.abs(v)) + '</b>' + (pcs ? ' · ' + qtyTxt(pcs) + ' pcs at their place' : '') + '</span><span>' + (last ? dayLabel(last) : '') + '</span></div></button>';
+      '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + inr(Math.abs(v)) + '</b>' + (pcs ? ' · ' + qtyTxt(pcs) + ' pcs at their place' : '') + '</span><span>' + (last ? dayLabel(last) : '') + '</span></div>' +
+      (o.combos || o.pcs ? '<div class="f" style="margin-top:4px"><span>Own use ' + ownTxt(o.combos, o.pcs) + ' · ' + inr(o.amount) + ' · paid ' + inr(o.paid) + '</span></div>' : '') + '</button>';
   }).join('') : '<div class="empty">No parties yet. Buy stock or send stock to someone, and they show up here.</div>');
 }
+/* --- Statements: month by month (or year by year) for each party --- */
+// same rules as the server: bal + = the party owes you, − = you owe the party (commission included)
+function statementOf(n) {
+  const m = {}; let bal = 0;
+  stockRows().slice().sort((a, b) => a[0] > b[0] ? 1 : a[0] < b[0] ? -1 : 0).forEach(r => {
+    const a = r[1], g = Number(r[6]) || 0; let k = null, d = 0;
+    if (a === 'Bought' && !r[7] && r[2] === n) { k = 'stockIn'; d = -g; }
+    else if (a === 'Returned to supplier' && r[2] === n) { k = 'back'; d = g; }
+    else if (a === 'Loan' && r[2] === n) { k = 'loan'; d = -g; }
+    else if (a === 'Paid' && r[2] === n) { k = 'paid'; d = g; }
+    else if (a === 'Used' && r[9] === 'Own use' && r[8] === n) { k = 'own'; d = g; }
+    else if (a === 'Return' && r[9] === 'Own use' && r[2] === n) { k = 'ownBack'; d = -g; }
+    else if (a === 'Got paid' && r[2] === n) { k = 'got'; d = -g; }
+    if (!k) return;
+    const key = String(r[0]).slice(0, 7), x = m[key] = m[key] || { m: key, stockIn: 0, back: 0, loan: 0, paid: 0, own: 0, ownBack: 0, got: 0, bal: 0 };
+    x[k] += g; bal += d; x.bal = rnd2(bal);
+  });
+  return Object.keys(m).sort().map(k => m[k]);
+}
+const STM_KEYS = ['stockIn', 'back', 'loan', 'paid', 'own', 'ownBack', 'got'];
+function stmByYear(list) {
+  const y = {}; list.forEach(x => { const k = x.m.slice(0, 4), o = y[k] = y[k] || { m: k, bal: 0 }; STM_KEYS.forEach(f => o[f] = rnd2((o[f] || 0) + x[f])); o.bal = x.bal; });
+  return Object.keys(y).sort().map(k => y[k]);
+}
+function periodName(k) { return k.length === 4 ? k : MON[Number(k.slice(5, 7)) - 1] + ' ' + k.slice(0, 4); }
+// who: 'owner' (your view) or 'party' (the party's own panel)
+function statementCards(list, who) {
+  const L = who === 'owner' ? { stockIn: 'Stock they supplied', back: 'Returned to them', loan: 'Money they put in', paid: 'You paid them', own: 'Their own use', ownBack: 'Own-use returns', got: 'They paid you' }
+    : { stockIn: 'Stock you sent', back: 'Came back to you', loan: 'You paid for the owner', paid: 'Paid to you', own: 'Your own use', ownBack: 'Your own returns', got: 'You paid' };
+  const end = v => who === 'owner' ? (v > 0.001 ? ['They owe you', 'pos'] : v < -0.001 ? ['You owe', 'neg'] : ['All square', ''])
+    : (v < -0.001 ? ['You\'ll get', 'pos'] : v > 0.001 ? ['You owe', 'neg'] : ['All square', '']);
+  if (!list.length) return '<div class="empty">No money or stock entries yet</div>';
+  return list.slice().reverse().map(x => { const e = end(x.bal);
+    return '<div class="card stm"><div class="hd"><span>' + periodName(x.m) + '</span></div>' +
+      STM_KEYS.filter(f => Math.abs(x[f]) > 0.001).map(f => '<div class="kv"><span>' + L[f] + '</span><b>' + inr(x[f]) + '</b></div>').join('') +
+      '<div class="kv end"><span>' + e[0] + ' at the end</span><b class="' + e[1] + '">' + inr(Math.abs(x.bal)) + '</b></div></div>'; }).join('');
+}
+let STM = { by: 'month', party: '' };
+function openStatements(party) {
+  if (party !== undefined) STM.party = party;
+  const names = partyNames().filter(n => n !== PERSONAL).sort(), year = STM.by === 'year';
+  const seg = '<div class="seg" id="stmBy"><button data-v="month"' + (!year ? ' class="on"' : '') + '>Monthly</button><button data-v="year"' + (year ? ' class="on"' : '') + '>Yearly</button></div>' +
+    '<select id="stmParty" class="field" style="margin-bottom:12px"><option value="">All parties</option>' + names.map(n => '<option' + (n === STM.party ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>';
+  let body;
+  if (STM.party) { const l = statementOf(STM.party); body = statementCards(year ? stmByYear(l) : l, 'owner'); }
+  else {
+    const now = today(), cur = year ? now.slice(0, 4) : now.slice(0, 7);
+    body = '<div class="lh" style="margin-top:0">' + (year ? 'This year' : 'This month') + ' · ' + periodName(cur) + '<span>tap a party</span></div>' + names.map(n => {
+      const l = statementOf(n), p = (year ? stmByYear(l) : l).filter(x => x.m === cur)[0], last = l.length ? l[l.length - 1].bal : 0;
+      if (!l.length) return '';
+      const parts = p ? STM_KEYS.filter(f => Math.abs(p[f]) > 0.001).map(f => ({ stockIn: 'stock ', back: 'returned ', loan: 'put in ', paid: 'paid ', own: 'own use ', ownBack: 'own returns ', got: 'got ' })[f] + inr(p[f])).join(' · ') : 'Nothing this ' + (year ? 'year' : 'month');
+      return '<button class="loan" data-stp="' + esc(n) + '"><div class="h"><b>' + esc(n) + '</b>' + (last > 0.001 ? '<span class="badge b-rec">Owes you ' + inr(last) + '</span>' : last < -0.001 ? '<span class="badge b-pay">You owe ' + inr(-last) + '</span>' : '<span class="badge b-set">Square</span>') + '</div>' +
+        '<div class="f" style="margin-top:6px"><span>' + esc(parts) + '</span></div></button>'; }).join('');
+  }
+  openSheet('📊 Statements', seg + body);
+  $('stmBy').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { STM.by = b.dataset.v; openStatements(); } };
+  $('stmParty').onchange = () => openStatements($('stmParty').value);
+  $('drawer').querySelectorAll('[data-stp]').forEach(b => b.onclick = () => openStatements(b.dataset.stp));
+}
+$('ptStmt').onclick = () => openStatements('');
 $('ptList').onclick = e => { if (e.target.closest('[data-me]')) { const l = DATA.loans.filter(x => x.biz)[0]; if (l) openBizKhata(l); return; }
   const b = e.target.closest('[data-party]'); if (b) openParty(b.dataset.party); };
 function openParty(n) {
-  const c = stockCalc(), v = c.party[n] || 0;
+  const c = stockCalc(), cm = Math.max(0, c.comm[n] || 0), v = rnd2((c.party[n] || 0) + cm), o = ownUse(n);
   const stock = Object.keys(c.loc[n] || {}).filter(pr => Math.abs(c.loc[n][pr]) > 1e-9).sort();
   const pcs = stock.reduce((t, pr) => t + Math.max(0, c.loc[n][pr]), 0);
   const supplier = stockRows().some(r => (r[1] === 'Bought' || r[1] === 'Returned to supplier' || r[1] === 'Paid' || r[1] === 'Loan') && r[2] === n);
@@ -2463,18 +2782,23 @@ function openParty(n) {
   openSheet('👤 ' + esc(n),
     '<div class="card"><div class="lt-amt" style="color:' + (v > 0 ? 'var(--green)' : v < 0 ? 'var(--red)' : 'var(--text)') + '">' + inr(Math.abs(v)) + '</div>' +
     '<div class="lt-row"><span>' + (v > 0.001 ? esc(n) + ' owes you' : v < -0.001 ? 'You owe ' + esc(n) : 'All square') + '</span><b></b></div>' +
+    (cm > 0.001 ? '<div class="lt-row"><span>Business · commission</span><b>' + inr(v - cm) + ' · ' + secret(cm) + '</b></div>' : '') +
     (holder ? '<div class="lt-row"><span>Stock with ' + esc(n) + '</span><b>' + qtyTxt(pcs) + ' pcs</b></div>' : '') + '</div>' +
+    (o.combos || o.pcs || o.paid ? '<div class="ownc"><div class="hd">Own use</div><div class="kv"><span>Used for himself</span><b>' + ownTxt(o.combos, o.pcs) + '</b></div>' +
+      '<div class="kv"><span>Amount</span><b>' + inr(o.amount) + '</b></div><div class="kv"><span>Paid</span><b class="pos">' + inr(o.paid) + '</b></div>' +
+      '<div class="kv big"><span>To receive</span><b class="pos">' + inr(Math.max(0, v)) + '</b></div></div>' : '') +
     (stock.length ? '<div class="label">Stock with ' + esc(n) + '</div><div class="card" style="padding:6px 14px">' +
       stock.map(pr => '<div class="kv"><span>' + esc(pr) + '</span><b>' + qtyTxt(c.loc[n][pr]) + '</b></div>').join('') + '</div>' : '') +
-    '<div class="btnrow">' + btns.join('') + '</div>' +
+    '<div class="btnrow">' + btns.join('') + '</div>' + '<button class="btn alt" id="paStmt">📊 Monthly statement</button>' +
     '<div class="lh">History<span>' + hist.length + ' entries</span></div><div class="list" id="paHist">' + hist.map(x => stockItem(x.r, x.i, true)).join('') + '</div>');
   $('drawer').querySelectorAll('[data-pa]').forEach(b => b.onclick = () => {
     const a = b.dataset.pa, pre = { party: n, place: n };
     if (a === 'Loan') return openLoan({ party: n });
     if (a === 'Paid' && v < 0) pre.amount = rnd2(-v);
-    if (a === 'Got paid' && v + (c.comm[n] || 0) > 0) pre.amount = rnd2(Math.max(0, v) + Math.max(0, c.comm[n] || 0));
+    if (a === 'Got paid' && v > 0) pre.amount = rnd2(v);
     openStockForm(a, pre);
   });
+  $('paStmt').onclick = () => openStatements(n);
   $('paHist').onclick = e => { const b = e.target.closest('[data-si]'); if (b) openStockEntry(stockRows()[+b.dataset.si]); };
 }
 
@@ -2578,17 +2902,17 @@ function commissionCards() {
   const c = stockCalc();
   return Object.keys(c.comm).filter(n => c.comm[n] > 0.009).map(n => '<button class="loan" data-comm="' + esc(n) + '"><div class="h"><b>💰 Commission · ' + esc(n) + '</b><span class="badge b-rec">You\'ll get</span></div>' +
     '<div style="font-size:12px;color:var(--muted);margin-top:3px">From ' + esc(n) + '\'s own use of your stock · comes with their payment</div>' +
-    '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + inr(c.comm[n]) + '</b> commission to come</span></div></button>').join('');
+    '<div class="f" style="margin-top:8px"><span><b style="color:var(--text)">' + secret(c.comm[n]) + '</b> commission to come</span></div></button>').join('');
 }
 function openCommission(n) {
   const rows = stockRows().filter(r => r[11] && (r[1] === 'Got paid' ? r[2] === n : (r[1] === 'Used' ? r[8] : r[2]) === n && r[9] === 'Own use')).slice().reverse();
   const c = stockCalc();
   openSheet('💰 Commission · ' + esc(n),
-    '<div class="card"><div class="lt-amt pos">' + inr(c.comm[n] || 0) + '</div><div class="lt-row"><span>Still to come</span><b></b></div></div>' +
+    '<div class="card"><div class="lt-amt pos">' + secret(c.comm[n] || 0) + '</div><div class="lt-row"><span>Still to come</span><b></b></div></div>' +
     '<div class="list">' + rows.map(r => '<div class="item"><div class="ic" style="background:rgba(46,158,91,.14)">' + (r[1] === 'Got paid' ? '📥' : r[1] === 'Used' ? '📦' : '🔄') + '</div>' +
       '<div class="mid"><div>' + (r[1] === 'Got paid' ? 'Received with payment' : r[1] === 'Used' ? qtyTxt(r[4]) + ' × ' + esc(r[3]) + ' own use' : qtyTxt(r[4]) + ' × ' + esc(r[3]) + ' returned') + '</div>' +
       '<div class="s">' + esc(dayLabel(r[0])) + (r[1] === 'Got paid' ? '' : ' · (' + inr(r[5]) + ' − cost ' + inr(r[10]) + ') × ' + qtyTxt(r[4])) + '</div></div>' +
-      '<div class="amt" style="color:' + (r[1] === 'Used' ? 'var(--green)' : 'var(--text2)') + '">' + (r[1] === 'Used' ? '+' : '−') + inr(r[11]) + '</div></div>').join('') + '</div>' +
+      '<div class="amt" style="color:' + (r[1] === 'Used' ? 'var(--green)' : 'var(--text2)') + '">' + (r[1] === 'Used' ? '+' : '−') + secret(r[11]) + '</div></div>').join('') + '</div>' +
     '<p class="lt-note">Received commission is in History as Income · Commission. It is added in Business mode → Parties → ' + esc(n) + ' → Got paid.</p>');
 }
 
@@ -2783,7 +3107,7 @@ function partyCall(fn, arg) {
 }
 function enterParty(d) {
   document.documentElement.classList.add('party');
-  if (!document.querySelector('main section.pys.on')) document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.s === 'pstock') b.click(); });
+  if (!document.querySelector('main section.pys.on')) document.querySelectorAll('#tabbar button').forEach(b => { if (b.dataset.s === 'pover') b.click(); });
   DATA = null; $('topSub').textContent = (API.party || 'Party') + ' · stock panel';
   if (d) { PD = d; store('pdata', PD); }
   if (PD) renderParty();
@@ -2791,66 +3115,253 @@ function enterParty(d) {
 }
 function partyRefresh(silent) {
   $('refreshBtn').classList.add('spin');
-  partyCall('getPartyData').then(d => { PD = d; store('pdata', d); renderParty(); if (!silent) toast('✅ Up to date'); })
+  partyCall('getPartyData', silent ? {} : { fresh: true }).then(d => { PD = d; store('pdata', d); renderParty(); if (!silent) toast('✅ Up to date'); })
     .catch(e => { if (!silent) toastError(isNetErr(e) ? 'No internet' : e); if (/key|sign in/i.test(String(e && e.message || e))) signOut(); })
     .finally(() => { $('refreshBtn').classList.remove('spin'); hideSplash(); });
 }
 function pyItems() { return PD.products.map(p => ({ name: p[0], combo: false, price: p[1] })).concat(PD.combos.map(c => ({ name: c[0], combo: true, items: c[1], price: c[2] }))); }
 function pyCan(cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb.items.map(x => (PD.stock[x[0]] || 0) / x[1])) + 1e-9)); }
+const pyHas = f => (PD.feats || ['used', 'return']).indexOf(f) > -1;
 function renderParty() {
   const n = PD.party, pcs = Object.keys(PD.stock).reduce((t, k) => t + Math.max(0, PD.stock[k]), 0);
+  const hold = pyHas('used') || pyHas('return'), sup = pyHas('supply') || pyHas('paidfor') || (PD.get || 0) > 0.001 || (PD.paidToYou || 0) > 0;
+  const view = pyHas('view') && PD.view, hub = (PD.hubs || [])[0] || '';
   $('pyHello').textContent = 'Hello, ' + n;
+  document.querySelector('#tabbar [data-s="pstock"]').style.display = hold || view ? '' : 'none';
+  $('pyActs2').style.display = hold ? '' : 'none';
+  renderPyHelper(view, hub);
+  $('pyHold').style.display = hold ? '' : 'none'; $('pyOwn').style.display = pyHas('used') ? '' : 'none';
+  $('pySup').style.display = sup ? '' : 'none'; $('pySupActs').style.display = pyHas('supply') || pyHas('paidfor') ? '' : 'none';
+  $('pySupActs').querySelector('[data-v="supply"]').style.display = pyHas('supply') ? '' : 'none';
+  $('pySupActs').querySelector('[data-v="paidfor"]').style.display = pyHas('paidfor') ? '' : 'none';
+  $('pySupActs').style.gridTemplateColumns = pyHas('supply') && pyHas('paidfor') ? '1fr 1fr' : '1fr';
+  $('pyGet').textContent = inr(PD.get || 0); $('pyPaid').textContent = inr(PD.paidToYou || 0);
+  $('pyActs2').querySelector('[data-v="Used"]').style.display = pyHas('used') ? '' : 'none';
+  $('pyActs2').querySelector('[data-v="Return"]').style.display = pyHas('return') ? '' : 'none';
+  $('pyDelNote').style.display = hold ? '' : 'none';
+  $('pyStmtW').style.display = (PD.statement || []).length ? '' : 'none';
+  const d = PD.day || { total: 0, items: {} };
+  $('pyDay').innerHTML = !pyHas('used') ? '' : d.total ? '<div class="dayb ok"><b>✅ Today: ' + qtyTxt(d.total) + ' parcels added</b><small>' + esc(dayItems(d)) + '</small></div>'
+    : d.none ? '<div class="dayb none"><b>Today: no parcels</b><small>You marked that nothing went out today</small></div>'
+    : '<div class="dayb warn"><b>🔔 Today\'s parcels not added yet</b><small>' + esc(lastTxt(d)) + '</small><div class="row"><button class="btn" id="pyDayAdd">📦 Add parcels</button><a id="pyDayNone">No parcels today</a></div></div>';
+  if ($('pyDayAdd')) { $('pyDayAdd').onclick = () => openPyBatch('Used');
+    $('pyDayNone').onclick = () => partyCall('partyNoParcels', { cid: uid() }).then(x => { PD = x; store('pdata', x); renderParty(); toast('👍 Marked: no parcels today'); })
+      .catch(e => toastError(isNetErr(e) ? 'No internet' : e)); }
   $('pyPcs').textContent = qtyTxt(pcs); $('pyOwe').textContent = inr(Math.max(0, PD.owes));
-  const tg = v => '<span class="tg rb' + (v <= 0 ? ' z' : '') + '">' + qtyTxt(v) + '</span>';
-  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow" data-py="' + esc(p[0]) + '"><span class="nm">📦 ' + esc(p[0]) + '</span>' + tg(PD.stock[p[0]] || 0) + '</button>').join('') : '<div class="empty">No products yet</div>';
+  const o = PD.own || { combos: 0, pcs: 0, amount: 0, paid: 0 };
+  $('pyOwn').innerHTML = '<div class="hd">Your own use</div>' +
+    '<div class="kv"><span>Used for yourself</span><b>' + ownTxt(o.combos, o.pcs) + '</b></div>' +
+    '<div class="kv"><span>Amount</span><b>' + inr(o.amount) + '</b></div>' +
+    '<div class="kv"><span>Paid</span><b class="pos">' + inr(o.paid) + '</b></div>' +
+    '<div class="kv big"><span>To pay</span><b' + (PD.owes > 0.001 ? ' class="neg"' : '') + '>' + inr(Math.max(0, PD.owes)) + '</b></div>';
+  const tg = (v, cls) => '<span class="tg ' + (cls || 'rb') + (v <= 0 ? ' z' : '') + '">' + qtyTxt(v) + '</span>';
+  const two = !hold && view, V = PD.view || { me: {}, at: {} }, H = (V.at || {})[hub] || {};
+  const tgs = (pr, cb) => two ? tg(cb ? pyCanIn(V.me, cb) : V.me[pr] || 0, 'me') + tg(cb ? pyCanIn(H, cb) : H[pr] || 0) : tg(cb ? pyCan(cb) : PD.stock[pr] || 0);
+  $('pyCbH').textContent = two ? 'Combos · green = home · purple = at ' + hub : 'Combos · tap one for a single entry';
+  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow"' + (two ? '' : ' data-py="' + esc(p[0]) + '"') + '><span class="nm">📦 ' + esc(p[0]) + '</span>' + tgs(p[0]) + '</button>').join('') : '<div class="empty">No products yet</div>';
   const cbs = pyItems().filter(x => x.combo);
-  $('pyCombos').innerHTML = cbs.length ? cbs.map(c => '<button class="srow" data-py="' + esc(c.name) + '"><span class="nm">🧩 ' + esc(c.name) + '</span>' + tg(pyCan(c)) + '</button>').join('') : '<div class="empty">No combos</div>';
+  $('pyCombos').innerHTML = cbs.length ? cbs.map(c => '<button class="srow"' + (two ? '' : ' data-py="' + esc(c.name) + '"') + '><span class="nm">🧩 ' + esc(c.name) + '</span>' + tgs(c.name, c) + '</button>').join('') : '<div class="empty">No combos</div>';
   const lab = e => {
-    const what = qtyTxt(e.qty) + ' × ' + e.item;
+    const what = qtyTxt(e.qty) + ' × ' + e.item, un = qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs');
+    if (e.helper && e.a === 'Sent') return { ic: '🚚', t: 'Took ' + what + ' to ' + e.place, am: un };
+    if (e.helper && e.a === 'Came back') return { ic: '↩️', t: 'Brought back ' + what + ' from ' + e.place, am: un };
+    if (e.helper && e.a === 'Return') return { ic: '🔄', t: 'Our return ' + what + ' at ' + e.place + (e.dmg ? ' · damaged' : ''), am: un };
     if (e.a === 'Used') return { ic: '📦', t: what + (e.for === 'Own use' ? ' · my own use' : ' · order parcel'), am: qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs') };
-    if (e.a === 'Return') return { ic: '🔄', t: 'Return ' + what + (e.for === 'Own use' ? ' · my own' : '') + (e.dmg ? ' · damaged' : ''), am: qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs') };
+    if (e.a === 'Return') return { ic: '🔄', t: (e.for === 'Own use' ? 'Own return ' : 'Return ') + what + (e.for === 'Own use' ? '' : ' · owner\'s order') + (e.dmg ? ' · damaged' : ''), am: qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs') };
     if (e.a === 'Sent') return { ic: '🚚', t: 'Received ' + what, am: '+' + qtyTxt(e.qty) + (e.combo ? ' combos' : ' pcs') };
     if (e.a === 'Came back') return { ic: '↩️', t: 'Sent back ' + what, am: '−' + qtyTxt(e.qty) + ' pcs' };
+    if (e.a === 'Bought') return { ic: '🚚', t: 'You sent ' + what + ' @ ' + inr(e.rate), am: inr(e.amt) };
+    if (e.a === 'Returned to supplier') return { ic: '↩️', t: 'Came back to you: ' + what, am: '−' + inr(e.amt) };
+    if (e.a === 'Paid') return { ic: '💰', t: 'Paid to you', am: inr(e.amt) };
+    if (e.a === 'Loan') return { ic: '🧾', t: 'You paid for him', am: inr(e.amt) };
     return { ic: '💰', t: 'You paid ' + inr(e.amt), am: inr(e.amt) };
   };
   $('pyList').innerHTML = PD.entries.length ? PD.entries.map((e, i) => { const L = lab(e);
     return '<button class="ent" data-pe="' + i + '"><span class="ic">' + L.ic + '</span><span class="tx"><b>' + esc(L.t) + '</b><small>' +
-      esc([dayLabel(e.d), e.for === 'Own use' && e.amt ? inr(e.amt) : '', e.note, e.mine ? '' : 'added by owner'].filter(Boolean).join(' · ')) +
+      esc([dayLabel(e.d), e.for === 'Own use' && e.amt ? inr(e.amt) : '', e.note, e.mine || e.helper || !e.by ? '' : 'by ' + (e.by === 'Owner' ? 'owner' : e.by)].filter(Boolean).join(' · ')) +
       (e.asked ? ' <span class="tagq">· ⏳ delete requested</span>' : '') + '</small></span><span class="am">' + esc(L.am) + '</span></button>'; }).join('')
     : '<div class="empty">No entries yet</div>';
+  // requests: stock sent / paid for you (and delete requests), with the owner's answer
+  const RQ = { Pending: ['⏳ Waiting', 'b-pend'], Approved: ['✓ Accepted', 'b-rec'], Rejected: ['✕ Rejected', 'b-pay'], Cancelled: ['Cancelled', 'b-set'] };
+  const rq = (PD.requests || []).filter(r => r.type !== 'delete' || r.status !== 'Approved').slice(0, 30);
+  $('pyReqs').innerHTML = rq.length ? '<div class="lh" style="margin-top:0">Requests</div><div class="slist">' + rq.map((r, i) => {
+    const t = r.type === 'supply' ? '🚚 ' + (r.data.items || []).map(x => x[1] + ' × ' + x[0] + ' @ ₹' + x[2]).join(', ') : r.type === 'paidfor' ? '🧾 Paid for you · ' + inr(r.data.amount) + ' · ' + (r.data.note || '')
+      : r.type === 'move' ? (PY_MOVE[r.data.action] || ['📦'])[0] + ' ' + r.what : '🗑️ ' + r.what;
+    const S = RQ[r.status] || [r.status, 'b-set'];
+    return '<button class="ent" data-rq="' + i + '"><span class="tx"><b>' + esc(t) + '</b><small>' + esc([dayLabel(r.data.date || r.date), r.type === 'supply' ? inr(r.data.total || 0) : '', r.answer ? '“' + r.answer + '”' : ''].filter(Boolean).join(' · ')) +
+      '</small></span><span class="badge ' + S[1] + '">' + S[0] + '</span></button>'; }).join('') + '</div>' : '';
+  $('pyReqs').onclick = ev => { const b = ev.target.closest('[data-rq]'); if (!b) return; const r = rq[+b.dataset.rq];
+    if (r.status !== 'Pending' || r.type === 'delete') return;
+    openSheet('Request', '<div class="card"><div class="lt-row"><span>' + esc(b.querySelector('b').textContent) + '</span><b></b></div><div class="lt-row"><span>Status</span><b>Waiting for the owner</b></div></div><button class="btn danger" id="pyCan">Cancel this request</button>');
+    $('pyCan').onclick = () => { $('pyCan').disabled = true; partyCall('partyCancel', { id: r.id, cid: uid() }).then(x => { PD = x; store('pdata', x); renderParty(); closeDrawer(); toast('Request cancelled'); })
+      .catch(e => { $('pyCan').disabled = false; toastError(isNetErr(e) ? 'No internet' : e); }); };
+  };
+}
+/* --- helper panel (e.g. Pratik): stock at home and at the main place, today's orders there, send / bring back / our returns --- */
+const PY_MOVE = { Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
+function pyCanIn(stock, cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb.items.map(x => (stock[x[0]] || 0) / x[1])) + 1e-9)); }
+function renderPyHelper(view, hub) {
+  const V = PD.view || { me: {}, at: {}, today: {} }, sum = o => Object.keys(o || {}).reduce((t, k) => t + Math.max(0, o[k]), 0);
+  const D = (V.today || {})[hub] || { orders: {}, total: 0, returns: {}, rtotal: 0, own: 0 }, list = o => Object.keys(o || {}).map(k => qtyTxt(o[k]) + ' ' + k).join(' · ');
+  $('pyView').innerHTML = !view ? '' :
+    '<div class="three3" style="grid-template-columns:1fr 1fr"><div class="card"><div class="t">Home stock</div><div class="v">' + qtyTxt(sum(V.me)) + '</div><div class="t">pcs</div></div>' +
+    '<div class="card rb"><div class="t">At ' + esc(hub) + '</div><div class="v">' + qtyTxt(sum((V.at || {})[hub])) + '</div><div class="t">pcs</div></div></div>' +
+    (D.total ? '<div class="dayb ok"><b>📦 Today at ' + esc(hub) + ': ' + qtyTxt(D.total) + ' of our orders</b><small>' + esc(list(D.orders)) + '</small></div>'
+      : '<div class="dayb none"><b>Today at ' + esc(hub) + ': no orders added yet</b><small>' + esc(hub) + ' adds the parcels during the day</small></div>') +
+    (D.own ? '<p class="lt-note" style="margin:-4px 0 10px">' + esc(hub) + '\'s own use today: ' + qtyTxt(D.own) + '</p>' : '') +
+    (D.rtotal ? '<div class="dayb none"><b>🔄 Returns noted today: ' + qtyTxt(D.rtotal) + '</b><small>' + esc(list(D.returns)) + '</small></div>' : '');
+  const acts = $('pyMoveActs'), on = { Sent: pyHas('move'), 'Came back': pyHas('move'), Return: pyHas('ourret') };
+  let n = 0; [...acts.children].forEach(b => { const v = b.dataset.v; b.style.display = on[v] && hub ? '' : 'none'; if (on[v] && hub) n++;
+    b.querySelector('.mvl').textContent = PY_MOVE[v][1] + ' ' + hub; });
+  acts.style.display = n ? '' : 'none'; acts.style.gridTemplateColumns = 'repeat(' + Math.max(1, n) + ',1fr)';
+  const wait = (PD.requests || []).filter(r => r.status === 'Pending');
+  $('pyWait').innerHTML = wait.length ? '<div class="lh" style="margin-top:0">Waiting for approval<span>tap to cancel</span></div><div class="slist">' + wait.map(r => {
+      const t = r.type === 'move' ? (PY_MOVE[r.data.action] || ['📦'])[0] + ' ' + r.what : r.type === 'supply' ? '🚚 Stock sent · ' + inr(r.data.total || 0) : r.type === 'paidfor' ? '🧾 Paid for you · ' + inr(r.data.amount) : '🗑️ ' + r.what;
+      return '<button class="ent" data-wq="' + esc(r.id) + '"><span class="tx"><b>' + esc(t) + '</b><small>' + esc(dayLabel(r.data.date || r.date)) + '</small></span><span class="badge b-pend">⏳ Waiting</span></button>'; }).join('') + '</div>' : '';
+}
+$('pyWait').onclick = ev => { const b = ev.target.closest('[data-wq]'); if (!b) return; const r = (PD.requests || []).filter(x => x.id === b.dataset.wq)[0]; if (!r) return;
+  openSheet('Request', '<div class="card"><div class="lt-row"><span>' + esc(b.querySelector('b').textContent) + '</span><b></b></div><div class="lt-row"><span>Status</span><b>Waiting for the owner</b></div></div><button class="btn danger" id="pyCan">Cancel this request</button>');
+  $('pyCan').onclick = () => { $('pyCan').disabled = true; partyCall('partyCancel', { id: r.id, cid: uid() }).then(x => { PD = x; store('pdata', x); renderParty(); closeDrawer(); toast('Request cancelled'); })
+    .catch(e => { $('pyCan').disabled = false; toastError(isNetErr(e) ? 'No internet' : e); }); };
+};
+$('pyMoveActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyMove(b.dataset.v, (PD.hubs || [])[0]); };
+$('pyStmt').onclick = () => openSheet('📊 Monthly statement', statementCards(PD.statement || [], 'party') + '<p class="lt-note">Every month: what came in and went out, and what was left at the end of the month.</p>');
+// send to / bring back from the main place, or our returns there → waits for the owner
+function openPyMove(action, hub) {
+  if (!hub) return;
+  const V = PD.view || { me: {}, at: {} }, from = action === 'Sent' ? V.me || {} : action === 'Came back' ? (V.at || {})[hub] || {} : null;
+  const items = pyItems().filter(x => x.combo).map(x => ({ name: x.name, combo: true, have: from ? pyCanIn(from, x) : undefined, x: x }))
+    .concat(pyItems().filter(x => !x.combo).map(x => ({ name: x.name, combo: false, have: from ? from[x.name] || 0 : undefined, x: x })));
+  const M = PY_MOVE[action], ret = action === 'Return';
+  openSheet(M[0] + ' ' + M[1] + ' ' + esc(hub),
+    '<p class="lt-note" style="margin-top:0">' + (action === 'Sent' ? 'Stock you take from home to ' + esc(hub) + '.' : action === 'Came back' ? 'Stock you bring back home from ' + esc(hub) + '.' : 'Our orders that came back as returns at ' + esc(hub) + '. ' + esc(hub) + ' will see them.') +
+    ' It counts only after the owner accepts it.</p>' +
+    (ret ? '<div class="card"><label class="chk" style="margin:0"><input type="checkbox" id="pmDmg"> Came back damaged</label></div>' : '') +
+    batchList(items, { haveTxt: action === 'Sent' ? 'At home:' : action === 'Came back' ? 'At ' + hub + ':' : '' }) +
+    '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="pmDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
+    '<div><label class="flabel" style="margin-top:0">Note</label><input id="pmNote" class="field" placeholder="optional"></div></div></div>' +
+    '<p class="bsum" id="pmSum"></p><button class="btn" id="pmSave">Send for approval</button>');
+  const need = list => { const n = {}; list.forEach(y => { if (y.it.combo) y.it.x.items.forEach(z => n[z[0]] = (n[z[0]] || 0) + z[1] * y.q); else n[y.it.name] = (n[y.it.name] || 0) + y.q; }); return n; };
+  const upd = () => { const l = batchRead(items); $('pmSum').innerHTML = l.length ? '<b>' + l.reduce((t, y) => t + y.q, 0) + '</b> in all · ' + esc(l.map(y => y.q + ' × ' + y.it.name).join(', ')) : 'Enter how many next to each item.'; };
+  batchWire(upd); upd();
+  $('pmSave').onclick = () => {
+    const l = batchRead(items);
+    if (!l.length) return toastError('Enter a quantity');
+    if (l.some(y => Math.round(y.q) !== y.q)) return toastError('Use whole numbers');
+    if (($('pmDate').value || today()) > today()) return toastError('The date cannot be in the future');
+    if (from) { const n = need(l); for (const pr in n) if (n[pr] > (from[pr] || 0) + 1e-9) return toastError('Only ' + qtyTxt(from[pr] || 0) + ' ' + pr + (action === 'Sent' ? ' at home' : ' at ' + hub)); }
+    const b = $('pmSave'); b.disabled = true; b.textContent = 'Sending…';
+    partyCall('partyMove', { action: action, to: hub, items: l.map(y => [y.it.name, y.q]), damaged: !!($('pmDmg') && $('pmDmg').checked), date: $('pmDate').value || today(), note: $('pmNote').value.trim(), cid: uid() })
+      .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Sent to the owner for approval'); })
+      .catch(e => { b.disabled = false; b.textContent = 'Send for approval'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
+  };
+}
+$('pySupActs').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; if (b.dataset.v === 'supply') openPySupply(); else openPyPaidFor(); };
+// supplier: "I sent you this stock" (price + how many per product) → waits for the owner
+function openPySupply() {
+  const bp = {}; (PD.buyPrices || []).forEach(x => bp[x[0]] = x[1]);
+  const items = PD.products.map(p => ({ name: p[0], combo: false, rate: bp[p[0]] || '' })).sort((a, b) => a.name.localeCompare(b.name));
+  openSheet('🚚 Stock sent',
+    '<p class="lt-note" style="margin-top:0">Write what you sent and at what price. It counts only after ' + 'the owner accepts it.</p>' +
+    '<div class="hcols" style="padding-right:12px"><span style="min-width:62px">Price ₹</span><span style="min-width:72px">How many</span></div>' +
+    batchList(items, { haveTxt: '', rate: true }) +
+    '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="psDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
+    '<div><label class="flabel" style="margin-top:0">Note</label><input id="psNote" class="field" placeholder="optional"></div></div></div>' +
+    '<p class="bsum" id="psSum"></p><button class="btn" id="psSave">Send for approval</button>');
+  const upd = () => { const l = batchRead(items), tot = l.reduce((t, y) => t + y.q * (y.rate || 0), 0);
+    $('psSum').innerHTML = l.length ? '<b>' + l.length + '</b> item' + (l.length === 1 ? '' : 's') + ' · total <b>' + inr(tot) + '</b>' : 'Enter how many next to each product.'; };
+  batchWire(upd); upd();
+  $('psSave').onclick = () => {
+    const l = batchRead(items);
+    if (!l.length) return toastError('Enter a quantity');
+    if (l.some(y => !(y.rate >= 0) || isNaN(y.rate))) return toastError('Enter the price');
+    if (($('psDate').value || today()) > today()) return toastError('The date cannot be in the future');
+    const b = $('psSave'); b.disabled = true; b.textContent = 'Sending…';
+    partyCall('partySupply', { items: l.map(y => [y.it.name, y.q, y.rate]), date: $('psDate').value || today(), note: $('psNote').value.trim(), cid: uid() })
+      .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Sent to the owner for approval'); })
+      .catch(e => { b.disabled = false; b.textContent = 'Send for approval'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
+  };
+}
+// supplier: "I paid this for you" (e.g. tape for packing) → waits for the owner
+function openPyPaidFor() {
+  openSheet('🧾 Paid for you',
+    '<div class="card"><input id="pfAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0">' +
+    '<label class="flabel">What for</label><input id="pfNote" class="field" placeholder="e.g. Tape for packing">' +
+    '<label class="flabel">Date</label><input id="pfDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
+    '<p class="lt-note">It counts only after the owner accepts it.</p><button class="btn" id="pfSave">Send for approval</button>');
+  $('pfSave').onclick = () => {
+    const a = { amount: Number($('pfAmt').value), note: $('pfNote').value.trim(), date: $('pfDate').value || today(), cid: uid() };
+    if (!(a.amount > 0)) return toastError('Enter the amount'); if (!a.note) return toastError('Write what it was for');
+    if (a.date > today()) return toastError('The date cannot be in the future');
+    $('pfSave').disabled = true;
+    partyCall('partyPaidFor', a).then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Sent to the owner for approval'); })
+      .catch(e => { $('pfSave').disabled = false; toastError(isNetErr(e) ? 'No internet' : e); });
+  };
 }
 $('pyStock').onclick = $('pyCombos').onclick = e => { const b = e.target.closest('[data-py]'); if (b) openPyItem(b.dataset.py); };
+$('pyActs2').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyBatch(b.dataset.v); };
+// many combos / products at once (today's parcels, or returns)
+function openPyBatch(action) {
+  const used = action === 'Used', items = pyItems().filter(x => x.combo).map(x => ({ name: x.name, combo: true, have: pyCan(x), x: x }))
+    .concat(pyItems().filter(x => !x.combo).map(x => ({ name: x.name, combo: false, have: PD.stock[x.name] || 0, x: x })));
+  openSheet(used ? '📦 Add parcels' : '🔄 Own return',
+    (used ? '<div class="card"><label class="flabel" style="margin-top:0">Used for</label>' +
+    '<div class="seg" id="pbFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">Order parcels</button><button type="button" data-v="Own use">My own use</button></div></div>'
+    : '<p class="lt-note" style="margin-top:0">Only orders you used yourself. Returns of the owner\'s orders are noted by the owner\'s side.</p><div class="card"><label class="chk" style="margin:0"><input type="checkbox" id="pbDmg"> Came back damaged</label></div>') +
+    batchList(items, { haveTxt: 'With you:' }) +
+    '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="pbDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
+    '<div><label class="flabel" style="margin-top:0">Note</label><input id="pbNote" class="field" placeholder="optional"></div></div></div>' +
+    '<p class="bsum" id="pbSum"></p><button class="btn" id="pbSave">Save</button>');
+  const f = () => $('pbFor') ? $('pbFor').querySelector('.on').dataset.v : 'Own use';
+  if ($('pbFor')) $('pbFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$('pbFor').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
+  // pieces each product needs (combos share products)
+  const need = list => { const n = {}; list.forEach(y => { if (y.it.combo) y.it.x.items.forEach(z => n[z[0]] = (n[z[0]] || 0) + z[1] * y.q); else n[y.it.name] = (n[y.it.name] || 0) + y.q; }); return n; };
+  const upd = () => { const l = batchRead(items), own = f() === 'Own use', amt = l.reduce((t, y) => t + y.q * y.it.x.price, 0);
+    $('pbSum').innerHTML = l.length ? '<b>' + l.reduce((t, y) => t + y.q, 0) + '</b> ' + (used ? 'parcels' : 'returns') + (own ? ' · ' + (used ? 'you pay ' : 'you owe less by ') + '<b>' + inr(amt) + '</b>' : '') : 'Enter how many next to each item.'; };
+  batchWire(upd); upd();
+  $('pbSave').onclick = () => {
+    const l = batchRead(items);
+    if (!l.length) return toastError('Enter a quantity');
+    if (l.some(y => Math.round(y.q) !== y.q)) return toastError('Use whole numbers');
+    if (($('pbDate').value || today()) > today()) return toastError('The date cannot be in the future');
+    if (used) { const n = need(l); for (const pr in n) if (n[pr] > (PD.stock[pr] || 0) + 1e-9) return toastError('You have only ' + qtyTxt(PD.stock[pr] || 0) + ' ' + pr); }
+    const b = $('pbSave'); b.disabled = true; b.textContent = 'Saving…';
+    partyCall('partyAdd', { action: action, items: l.map(y => [y.it.name, y.q]), for: f(), damaged: !!($('pbDmg') && $('pbDmg').checked), date: $('pbDate').value || today(), note: $('pbNote').value.trim(), cid: uid() })
+      .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast((used ? '📦 ' : '🔄 ') + 'Saved · ' + l.map(y => y.q + ' × ' + y.it.name).join(', ')); })
+      .catch(e => { b.disabled = false; b.textContent = 'Save'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
+  };
+}
 function openPyItem(name) {
   const it = pyItems().filter(x => x.name === name)[0]; if (!it) return;
   const have = it.combo ? pyCan(it) : PD.stock[name] || 0;
   openSheet((it.combo ? '🧩 ' : '📦 ') + esc(name),
     '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">With you</span><span class="tg rb">' + qtyTxt(have) + (it.combo ? ' combos' : ' pcs') + '</span></div>' +
-    '<div class="acts" id="pyActs" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Used</button><button data-v="Return"><span>🔄</span>Return</button></div>');
+    '<div class="acts" id="pyActs" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Used</button><button data-v="Return"><span>🔄</span>Own return</button></div>');
   $('pyActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyForm(b.dataset.v, it); };
 }
 function openPyForm(action, it) {
   const used = action === 'Used';
-  openSheet((used ? '📦 Used · ' : '🔄 Return · ') + esc(it.name),
-    '<div class="card"><label class="flabel" style="margin-top:0">' + (used ? 'Used for' : 'Whose order was it?') + '</label>' +
-    '<div class="seg" id="pyFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">Order parcel</button><button type="button" data-v="Own use">My own use</button></div>' +
-    '<label class="flabel">' + (it.combo ? 'How many combos' : 'Quantity') + '</label><div class="stepper"><button type="button" id="pyMinus">−</button><input id="pyQty" class="field" type="number" inputmode="decimal" placeholder="0"><button type="button" id="pyPlus">+</button></div>' +
+  openSheet((used ? '📦 Used · ' : '🔄 Own return · ') + esc(it.name),
+    '<div class="card">' + (used ? '<label class="flabel" style="margin-top:0">Used for</label>' +
+    '<div class="seg" id="pyFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">Order parcel</button><button type="button" data-v="Own use">My own use</button></div>' : '<p class="lt-note" style="margin-top:0">Only for orders you used yourself.</p>') +
+    '<label class="flabel"' + (used ? '' : ' style="margin-top:0"') + '>' + (it.combo ? 'How many combos' : 'Quantity') + '</label><input id="pyQty" class="field" type="number" inputmode="decimal" placeholder="0">' +
     (used ? '' : '<label class="chk"><input type="checkbox" id="pyDmg"> Came back damaged</label>') +
-    '<div class="row2"><div><label class="flabel">Date</label><input id="pyDate" class="field" type="date" value="' + today() + '"></div>' +
+    '<div class="row2"><div><label class="flabel">Date</label><input id="pyDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
     '<div><label class="flabel">Note</label><input id="pyNote" class="field" placeholder="optional"></div></div></div>' +
     '<p class="lt-note" id="pyExp"></p><button class="btn" id="pySave">Save</button>');
-  const f = () => $('pyFor').querySelector('.on').dataset.v;
+  const f = () => $('pyFor') ? $('pyFor').querySelector('.on').dataset.v : 'Own use';
   const upd = () => { const q = Number($('pyQty').value) || 0, own = f() === 'Own use';
     $('pyExp').innerHTML = used ? (own ? 'You pay <b>' + inr(q * it.price) + '</b> for this (' + inr(it.price) + (it.combo ? ' a combo' : ' a piece') + ').' : 'Order parcel: only your stock goes down.')
       : (own ? 'What you owe goes down by <b>' + inr(q * it.price) + '</b>.' : 'An order parcel came back.') + ($('pyDmg') && $('pyDmg').checked ? ' Damaged: not added back to your stock.' : ' It is added back to your stock.'); };
-  $('pyFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$('pyFor').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
-  $('pyMinus').onclick = () => { $('pyQty').value = Math.max(0, (Number($('pyQty').value) || 0) - 1) || ''; upd(); };
-  $('pyPlus').onclick = () => { $('pyQty').value = (Number($('pyQty').value) || 0) + 1; upd(); };
+  if ($('pyFor')) $('pyFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$('pyFor').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
   $('pyQty').oninput = upd; if ($('pyDmg')) $('pyDmg').onchange = upd; upd();
   $('pySave').onclick = () => {
     const q = Number($('pyQty').value) || 0;
     if (!(q > 0)) return toastError('Enter the quantity');
     const have = it.combo ? pyCan(it) : PD.stock[it.name] || 0;
     if (used && q > have + 1e-9) return toastError('You have only ' + qtyTxt(have) + (it.combo ? ' combos' : ' pcs'));
+    if (Math.round(q) !== q) return toastError('Use whole numbers');
+    if (($('pyDate').value || today()) > today()) return toastError('The date cannot be in the future');
     const b = $('pySave'); b.disabled = true; b.textContent = 'Saving…';
     partyCall('partyAdd', { action: action, item: it.name, qty: q, for: f(), damaged: !!($('pyDmg') && $('pyDmg').checked), date: $('pyDate').value || today(), note: $('pyNote').value.trim(), cid: uid() })
       .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast((used ? '📦 ' : '🔄 ') + 'Saved · ' + qtyTxt(q) + ' × ' + it.name); })
@@ -2860,7 +3371,7 @@ function openPyForm(action, it) {
 $('pyList').onclick = e => { const b = e.target.closest('[data-pe]'); if (!b) return; const en = PD.entries[+b.dataset.pe]; if (!en) return;
   if (en.a === 'Got paid') return;
   const head = '<div class="card"><div class="lt-row"><span>What</span><b>' + esc(b.querySelector('b').textContent) + '</b></div><div class="lt-row"><span>Date</span><b>' + esc(fullDate(en.d)) + '</b></div>' +
-    (en.note ? '<div class="lt-row"><span>Note</span><b>' + esc(en.note) + '</b></div>' : '') + '<div class="lt-row"><span>Added by</span><b>' + (en.mine ? 'You' : 'Owner') + '</b></div></div>';
+    (en.note ? '<div class="lt-row"><span>Note</span><b>' + esc(en.note) + '</b></div>' : '') + '<div class="lt-row"><span>Added by</span><b>' + esc(en.mine || en.helper ? 'You' : en.by || 'Owner') + '</b></div>' + (en.helper ? '<div class="lt-row"><span>Accepted by</span><b>Owner</b></div>' : '') + '</div>';
   if (en.asked) return openSheet('Entry', head + '<p class="lt-note">⏳ Delete request sent. Waiting for the owner.</p>');
   if (en.canDel) {
     openSheet('Entry', head + '<button class="btn danger" id="pyDel">Delete entry</button>');
@@ -2873,7 +3384,7 @@ $('pyList').onclick = e => { const b = e.target.closest('[data-pe]'); if (!b) re
     };
     return;
   }
-  openSheet('Entry', head + '<p class="lt-note">' + (en.mine ? 'This entry is older than 2 days.' : 'The owner added this entry.') + ' To delete it, send a request. It is deleted only when the owner accepts.</p>' +
+  openSheet('Entry', head + '<p class="lt-note">' + (en.mine ? 'This entry is older than 2 days.' : en.helper ? 'The owner accepted this entry.' : (en.by && en.by !== 'Owner' ? esc(en.by) : 'The owner') + ' added this entry.') + ' To delete it, send a request. It is deleted only when the owner accepts.</p>' +
     '<div class="card"><label class="flabel" style="margin-top:0">Why delete? (optional)</label><input id="pyWhy" class="field" placeholder="e.g. Wrong quantity"></div><button class="btn" id="pyAsk">Send delete request</button>');
   $('pyAsk').onclick = () => { $('pyAsk').disabled = true;
     partyCall('partyRequest', { id: en.id, reason: $('pyWhy').value.trim(), cid: uid() }).then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Request sent to the owner'); })
