@@ -339,7 +339,7 @@
   html.standalone .backdrop { background:rgba(10,20,30,.4); }
   #toast.show { transform:none; } #toast.ok { background:var(--green); } #toast.err { background:var(--red); } #toast.warn { background:#D9822B; }
 
-  /* ---------- party panel (Romitbhai's own login) ---------- */
+  /* ---------- party panel (a party's own login) ---------- */
   html.party #modeBtn, html.party .tabbar .bz, html.party .tabbar .ps { display:none !important; }
   html:not(.party) .tabbar .py { display:none !important; }
   html.party main section:not(.pys) { display:none !important; }
@@ -547,13 +547,13 @@
   <section id="s-bhome">
     <button class="reqb" id="reqBanner" hidden></button>
     <div id="rbDay"></div>
-    <div class="three3"><div class="card me"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card rb"><div class="t" id="skAtL">At Romitbhai</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
-    <div class="tiles three" id="hmActs"><button data-act="Sent"><span>🚚</span>Send to Romitbhai</button><button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Return"><span>🔄</span>Return</button></div>
+    <div class="three3"><div class="card me"><div class="t">My place</div><div class="v" id="skMe">0</div></div><div class="card rb"><div class="t" id="skAtL">At main place</div><div class="v" id="skAt">0</div></div><div class="card"><div class="t">Stock value</div><div class="v" id="skVal">₹ 0</div></div></div>
+    <div class="tiles three" id="hmActs"><button data-act="Sent"><span>🚚</span><b class="mvl" id="hmSendL">Send</b></button><button data-act="Bought"><span>🛒</span>Bought</button><button data-act="Return"><span>🔄</span>Return</button></div>
     <div class="lh" style="margin-top:6px">Combos<button class="add" id="addComboBtn" type="button">+ Combo</button></div>
-    <div class="hcols"><span>Mine</span><span>Romit</span></div>
+    <div class="hcols"><span>Mine</span><span class="hubh">There</span></div>
     <div class="slist" id="cbCards"></div>
     <div class="lh">Products<button class="add" id="addProdBtn" type="button">+ Product</button></div>
-    <div class="hcols"><span>Mine</span><span>Romit</span></div>
+    <div class="hcols"><span>Mine</span><span class="hubh">There</span></div>
     <div class="slist" id="skCards"></div>
   </section>
   <section id="s-bmoney">
@@ -728,6 +728,7 @@ let netDown = false;
 
 function setData(d) {
   DATA = d; store('data', d);
+  if (d && d.hubs && d.hubs[0]) { MAIN_PARTY = d.hubs[0]; store('hub', MAIN_PARTY); }
   renderAll(); hideSplash();
 }
 function refresh(silent) {
@@ -1733,9 +1734,9 @@ const FEAT = () => ({ used: 'Add parcels', return: 'Own returns (their own order
 function openLogin(l) {
   const names = partyNames().filter(n => n !== PERSONAL); if (names.indexOf(MAIN_PARTY) < 0) names.push(MAIN_PARTY);
   openDrawer(l ? 'Party login · ' + esc(l[1]) : 'Give a party its own panel',
-    '<div class="card"><label class="flabel" style="margin-top:0">Party</label><input id="lgParty" class="field" list="lgNames" autocomplete="off" value="' + esc(l ? l[1] : '') + '" placeholder="e.g. Ketan">' +
+    '<div class="card"><label class="flabel" style="margin-top:0">Party</label><input id="lgParty" class="field" list="lgNames" autocomplete="off" value="' + esc(l ? l[1] : '') + '" placeholder="Party name">' +
     '<datalist id="lgNames">' + names.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
-    '<label class="flabel">Username</label><input id="lgUser" class="field" autocomplete="off" autocapitalize="none" value="' + esc(l ? l[2] : '') + '" placeholder="e.g. ketan">' +
+    '<label class="flabel">Username</label><input id="lgUser" class="field" autocomplete="off" autocapitalize="none" value="' + esc(l ? l[2] : '') + '" placeholder="Username">' +
     '<label class="flabel">' + (l ? 'New password (leave empty to keep)' : 'Password') + '</label><input id="lgPass" class="field" type="text" autocomplete="off" placeholder="at least 6 characters">' +
     '<div class="hint">A new password signs the party out on every phone.</div></div>' +
     '<div class="label">What they can do</div><div class="card" style="padding:4px 14px">' +
@@ -1812,7 +1813,7 @@ const BIZ_ICON = { Packaging: '🎁', Courier: '🚚', Stock: '📦', 'Supplier 
                    Shipping: '🚚', Ads: '📣', Returns: '↩️', Sales: '💵' };
 const ACT = {
   'Bought':               { icon: '🛒', title: 'Bought stock' },
-  'Sent':                 { icon: '🚚', title: 'Sent to Romitbhai' },
+  'Sent':                 { icon: '🚚', get title() { return 'Sent to ' + MAIN_PARTY; } },
   'Used':                 { icon: '📦', title: 'Stock used' },
   'Came back':            { icon: '↩️', title: 'Came back to me' },
   'Return':        { icon: '🔄', title: 'Return' },
@@ -1821,7 +1822,8 @@ const ACT = {
   'Loan':                 { icon: '🤝', title: 'Loan from a party' },
   'Got paid':             { icon: '💰', title: 'Got paid' }
 };
-const MAIN_PARTY = 'Romitbhai';            // all stock goes to this party
+// the main place (where parcels are packed) comes from the server (Code.gs MAIN_PARTY), so no names live in this file
+let MAIN_PARTY = (DATA && DATA.hubs && DATA.hubs[0]) || load('hub', '') || 'Main place';
 const PERSONAL = 'Personal';               // stock bought with your own money → Business khata
 let MODE = load('mode', 'personal');
 let BZ = { type: 'Expense', cat: '', catManual: false, hist: '' };
@@ -2021,7 +2023,7 @@ $('bTiles').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) r
 function openLoan(pre) {
   pre = pre || {}; const E = pre.edit;
   openSheet('🤝 ' + (E ? 'Edit · ' : '') + 'Loan from a party',
-    '<div class="card"><label class="flabel" style="margin-top:0">Who paid / lent</label><input id="lnParty" class="field" list="lnParties" autocomplete="off" placeholder="Name, e.g. Pratik" value="' + esc(E ? E[2] : pre.party || '') + '">' +
+    '<div class="card"><label class="flabel" style="margin-top:0">Who paid / lent</label><input id="lnParty" class="field" list="lnParties" autocomplete="off" placeholder="Party name" value="' + esc(E ? E[2] : pre.party || '') + '">' +
     '<datalist id="lnParties">' + partyNames().map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
     '<input id="lnAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(E ? E[6] : '') + '">' +
     '<label class="flabel">What for</label><input id="lnNote" class="field" placeholder="e.g. Tape for packing" value="' + esc(E ? E[12] : '') + '">' +
@@ -2058,7 +2060,7 @@ function openStockForm(action, pre) {
     (rateLabel ? '<div id="sfRateBox"><label class="flabel">' + rateLabel + '</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(pre.rate !== undefined && E ? pre.rate : '') + '"></div>' : '<div></div>') + '</div>';
   const accSel = label => '<div id="sfAccBox"><label class="flabel">' + label + '</label><select id="sfAcc" class="field">' + options(DATA.opts.accounts, pre.account || DATA.opts.accounts[0]) + '</select></div>';
   let body = '';
-  if (action === 'Bought') body = partyIn('Bought from (supplier)', 'Name, e.g. Ketan') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>' +
+  if (action === 'Bought') body = partyIn('Bought from (supplier)', 'Supplier name') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>' +
     '<label class="flabel">Delivered to</label><select id="sfPlace" class="field">' + placeOpts(true, parties) + '<option value="__new">Someone else…</option></select>' +
     '<div' + (E && E[7] ? '' : ' style="display:none"') + '><label class="flabel">Payment</label>' + seg('sfCredit', [['1', 'On credit (pay later)'], ['0', 'Paid now']], E ? (E[7] ? '0' : '1') : '1') + '</div>' + accSel('Paid from');
   if (action === 'Sent') body = partyIn('Sent to') + prodSel + qtyRate('');
@@ -2070,7 +2072,7 @@ function openStockForm(action, pre) {
     '<label class="flabel">Whose order was it?</label>' + seg('sfFor', [['My order', 'My order'], ['Own use', 'Their own order']], pre.for || 'My order') +
     '<div id="sfOwnBox"><label class="flabel">Price per piece (what they were charged)</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(E ? pre.rate : '') + '"><div class="total" id="sfTotal"></div></div>' +
     '<label class="chk"><input type="checkbox" id="sfDmg"' + (E && E[8] === 'Damaged' ? ' checked' : '') + '> Came back damaged (not back in stock)</label>';
-  if (action === 'Returned to supplier') body = partyIn('Returned to (supplier)', 'Name, e.g. Ketan') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>';
+  if (action === 'Returned to supplier') body = partyIn('Returned to (supplier)', 'Supplier name') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>';
   if (money) body = partyIn(action === 'Paid' ? 'Paid to' : 'Got paid by') +
     '<input id="sfAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(pre.amount || '') + '">' +
     accSel(action === 'Paid' ? 'Paid from' : 'Money came into') +
@@ -2358,7 +2360,7 @@ function renderStock() {
   const c = stockCalc(), avg = avgCosts(); let me = 0, atp = 0, val = 0;
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
   $('skMe').textContent = qtyTxt(me); $('skAt').textContent = qtyTxt(atp); $('skVal').textContent = inr(val);
-  $('skAtL').textContent = 'At ' + MAIN_PARTY;
+  $('skAtL').textContent = 'At ' + MAIN_PARTY; $('hmSendL').textContent = 'Send to ' + MAIN_PARTY; document.querySelectorAll('.hubh').forEach(x => { const w = MAIN_PARTY.split(' ')[0]; x.textContent = w.length > 6 ? w.slice(0, 5) : w; });
   const tg = (cls, v) => '<span class="tg ' + cls + (v <= 0 ? ' z' : '') + '">' + qtyTxt(v) + '</span>';
   const list = products().filter(p => p[4]).sort((a, b) => a[1].localeCompare(b[1]));
   $('skCards').innerHTML = list.length ? list.map(p => '<button class="srow" data-item="' + esc(p[1]) + '"><span class="nm">' + esc(p[1]) + '</span>' +
@@ -2487,7 +2489,7 @@ function openGoods(action, pre) {
   };
 }
 
-/* --- many products / combos at once: Send to Romitbhai, Bought, Return --- */
+/* --- many products / combos at once: Send to the main place, Bought, Return --- */
 function batchList(items, opt) {   // items: [{ name, combo, have, rate }]
   const row = (x, i) => '<div class="blr" data-i="' + i + '"><div class="nm">' + (x.combo ? '🧩 ' : '') + esc(x.name) +
     (x.have !== undefined && opt.haveTxt ? '<small>' + esc(opt.haveTxt) + ' ' + qtyTxt(x.have) + '</small>' : '') + '</div>' +
@@ -2515,7 +2517,7 @@ function openBatch(action) {
   if (!items.length) { toast('Add a product first', 'warn'); return openProduct(null); }
   const T = { Sent: '🚚 Send to ' + MAIN_PARTY, Bought: '🛒 Bought', Return: '🔄 Return · came back to ' + MAIN_PARTY }[action];
   openSheet(T,
-    (action === 'Bought' ? '<div class="card"><label class="flabel" style="margin-top:0">Bought from</label><input id="btParty" class="field" list="btParties" autocomplete="off" placeholder="e.g. Ketan">' +
+    (action === 'Bought' ? '<div class="card"><label class="flabel" style="margin-top:0">Bought from</label><input id="btParty" class="field" list="btParties" autocomplete="off" placeholder="Party name">' +
       '<datalist id="btParties"><option value="' + PERSONAL + '">' + partyNames().filter(n => n !== MAIN_PARTY && n !== PERSONAL).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
       '<div class="hint" style="margin-top:8px">Always on credit: this adds to what you owe the supplier. Pay later from Parties → Pay. Bought with your own money? Write <b>Personal</b>: it goes to the Business khata (business owes you).</div></div>' : '') +
     (action === 'Return' ? '<div class="card"><label class="flabel" style="margin-top:0">Whose order was it?</label><div class="seg" id="btFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">My order</button><button type="button" data-v="Own use">His own use</button></div>' +
@@ -3099,7 +3101,7 @@ function signOut() {
   closeDrawer(); showConnect(false); if (u) $('lUser').value = u;
   toast('👋 Signed out');
 }
-/* ======================= Party panel (Romitbhai's own login) ======================= */
+/* ======================= Party panel (a party's own login) ======================= */
 const isParty = () => !!(API && API.role === 'party');
 let PD = isParty() ? load('pdata', null) : null;
 function partyCall(fn, arg) {
@@ -3197,7 +3199,7 @@ function renderParty() {
       .catch(e => { $('pyCan').disabled = false; toastError(isNetErr(e) ? 'No internet' : e); }); };
   };
 }
-/* --- helper panel (e.g. Pratik): stock at home and at the main place, today's orders there, send / bring back / our returns --- */
+/* --- helper panel: stock at home and at the main place, today's orders there, send / bring back / our returns --- */
 const PY_MOVE = { Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
 function pyCanIn(stock, cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb.items.map(x => (stock[x[0]] || 0) / x[1])) + 1e-9)); }
 function renderPyHelper(view, hub) {
