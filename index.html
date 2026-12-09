@@ -589,13 +589,13 @@
     <div class="three3" id="pySup" style="grid-template-columns:1fr 1fr"><div class="card me"><div class="t">You'll get</div><div class="v" id="pyGet">₹ 0</div></div><div class="card"><div class="t">Paid to you</div><div class="v" id="pyPaid">₹ 0</div></div></div>
     <div class="tiles" id="pySupActs" style="grid-template-columns:1fr 1fr"><button data-v="supply"><span>🚚</span>Stock sent</button><button data-v="paidfor"><span>🧾</span>Paid for you</button></div>
     <div id="pyView"></div>
-    <div class="tiles" id="pyMoveActs"><button data-v="Sent"><span>🚚</span><b class="mvl">Send to</b></button><button data-v="Came back"><span>↩️</span><b class="mvl">Bring back</b></button><button data-v="Return"><span>🔄</span><b class="mvl">Our returns</b></button></div>
+    <div class="tiles" id="pyMoveActs"><button data-v="Used"><span>📦</span><b class="mvl">Our parcels</b></button><button data-v="Sent"><span>🚚</span><b class="mvl">Send to</b></button><button data-v="Came back"><span>↩️</span><b class="mvl">Bring back</b></button><button data-v="Return"><span>🔄</span><b class="mvl">Our returns</b></button></div>
     <div id="pyWait"></div>
     <div class="ownc" id="pyOwn"></div>
     <div class="slist" id="pyStmtW" style="display:none"><button class="srow" id="pyStmt"><span class="nm">📊 Monthly statement</span><span class="chev">›</span></button></div>
   </section>
   <section id="s-pstock" class="pys">
-    <div class="tiles" id="pyActs2" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Add parcels</button><button data-v="Return"><span>🔄</span>Own return</button></div>
+    <div class="tiles" id="pyActs2" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Own parcels</button><button data-v="Return"><span>🔄</span>Own return</button></div>
     <div class="lh" style="margin-top:2px" id="pyCbH">Combos · tap one for a single entry</div>
     <div class="slist" id="pyCombos"></div>
     <div class="lh">Products</div>
@@ -1706,10 +1706,10 @@ function openSettings() {
       (DATA.fds || []).map(f => '<button class="set-row" data-fd="' + esc(f[0]) + '"><span>🔒 ' + esc(f[3]) + ' · ' + esc(f[1]) + '<div class="s">' + inr(f[2]) +
         (f[4] ? ' · matures ' + esc(fullDate(f[4])) : '') + '</div></span><span class="chev">›</span></button>').join('') +
       '<button class="set-row" id="sAddFd"><span style="color:var(--accent);font-weight:600">+ Add locked money</span></button></div>' +
-    '<div class="label">Party logins</div><div class="card" style="padding:2px 14px">' +
+    (MODE !== 'biz' ? '' : '<div class="label">Party logins</div><div class="card" style="padding:2px 14px">' +
       (DATA.logins || []).map(l => '<button class="set-row" data-lg="' + esc(l[0]) + '"><span>🔑 ' + esc(l[1]) + (l[4] ? '' : '<span class="tag">Off</span>') + '<div class="s">' + esc(l[2]) + ' · ' +
         (l[3].map(f => FEAT()[f]).join(', ') || 'view only') + '</div></span><span class="chev">›</span></button>').join('') +
-      '<button class="set-row" id="sAddLg"><span style="color:var(--accent);font-weight:600">+ Give a party its own panel</span></button></div>' +
+      '<button class="set-row" id="sAddLg"><span style="color:var(--accent);font-weight:600">+ Give a party its own panel</span></button></div>') +
     (IN_GOOGLE ? '' : '<div class="label">Account</div><div class="card" style="padding:2px 14px"><button class="set-row" id="sConn"><span>👤 ' +
       (API && API.user ? 'Signed in as ' + esc(API.user) : 'Connected with key') + '<div class="s">' +
       esc(API ? API.url.replace(/^https:\/\/script\.google\.com\/macros\/s\/(.{6}).*/, 'script.google.com/…$1…') : '') +
@@ -1719,7 +1719,7 @@ function openSettings() {
   $('sBud').onclick = openBudgets;
   $('sAddBill').onclick = () => openBillEdit(null);
   $('sAddFd').onclick = () => openFd(null);
-  $('sAddLg').onclick = () => openLogin(null);
+  if ($('sAddLg')) $('sAddLg').onclick = () => openLogin(null);
   $('drawer').querySelectorAll('[data-lg]').forEach(el => el.onclick = () => openLogin((DATA.logins || []).filter(l => l[0] === el.dataset.lg)[0]));
   $('drawer').querySelectorAll('[data-fd]').forEach(el => el.onclick = () => openFd((DATA.fds || []).filter(f => f[0] === el.dataset.fd)[0]));
   if ($('sConn')) { let armed = false; $('sConn').onclick = () => {
@@ -1728,8 +1728,8 @@ function openSettings() {
     signOut(); }; }
   $('drawer').querySelectorAll('[data-bill]').forEach(el => el.onclick = () => openBillEdit(bills.filter(b => b.id === el.dataset.bill)[0]));
 }
-const FEAT = () => ({ used: 'Add parcels', return: 'Own returns (their own orders only)', supply: 'Stock sent (needs your OK)', paidfor: 'Paid for you (needs your OK)',
-  move: 'Send to and bring back from ' + MAIN_PARTY + ' (needs your OK)', ourret: 'Our returns at ' + MAIN_PARTY + ' (needs your OK)', view: 'See stock at both places and today\'s orders' });
+const FEAT = () => ({ used: 'Own parcels (their own orders only)', return: 'Own returns (their own orders only)', supply: 'Stock sent (needs your OK)', paidfor: 'Paid for you (needs your OK)',
+  move: 'Send to and bring back from ' + MAIN_PARTY + ' (needs your OK)', ourused: 'Our parcels at ' + MAIN_PARTY + ' (needs your OK)', ourret: 'Our returns at ' + MAIN_PARTY + ' (needs your OK)', view: 'See stock at both places and today\'s orders' });
 // a party's own panel: who, username, password, which features
 function openLogin(l) {
   // parties that do not have a login yet (a party with a login is not offered again)
@@ -1745,7 +1745,7 @@ function openLogin(l) {
     '<label class="flabel">' + (l ? 'New password (leave empty to keep)' : 'Password') + '</label><input id="lgPass" class="field" type="text" autocomplete="off" placeholder="at least 6 characters">' +
     '<div class="hint">A new password signs the party out on every phone.</div></div>' +
     '<div class="label">What they can do</div>' +
-    '<div class="seg" id="lgRole"><button type="button" data-v="used,return">Parcel place</button><button type="button" data-v="supply,paidfor">Supplier</button><button type="button" data-v="move,ourret,view,paidfor">Helper</button></div>' +
+    '<div class="seg" id="lgRole"><button type="button" data-v="used,return">Parcel place</button><button type="button" data-v="supply,paidfor">Supplier</button><button type="button" data-v="move,ourused,ourret,view,paidfor">Helper</button></div>' +
     '<div class="card" style="padding:4px 14px">' +
     Object.keys(FEAT()).map(f => '<label class="chk" style="margin:10px 0"><input type="checkbox" data-ft="' + f + '"' + (l ? (l[3].indexOf(f) > -1 ? ' checked' : '') : '') + '> ' + FEAT()[f] + '</label>').join('') +
     '<div class="hint" style="margin-bottom:8px">Everyone with a panel sees their own entries, requests, monthly statement and what they owe or will get. \"See stock\" also shows your stock and today\'s orders at ' + esc(MAIN_PARTY) + '. Nobody sees your personal side or other parties\' money.</div></div>' +
@@ -2096,7 +2096,7 @@ function openStockForm(action, pre) {
   if (action === 'Return') body = '<label class="flabel" style="margin-top:0">Came back to</label><select id="sfParty" class="field">' + placeOpts(false, parties) + '</select>' + prodSel + qtyRate('') +
     '<label class="flabel">Whose order was it?</label>' + seg('sfFor', [['My order', 'My order'], ['Own use', 'Their own order']], pre.for || 'My order') +
     '<div id="sfOwnBox"><label class="flabel">Price per piece (what they were charged)</label><input id="sfRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(E ? pre.rate : '') + '"><div class="total" id="sfTotal"></div></div>' +
-    '<label class="chk"><input type="checkbox" id="sfDmg"' + (E && E[8] === 'Damaged' ? ' checked' : '') + '> Came back damaged (not back in stock)</label>';
+    (E && E[8] === 'Damaged' ? '<label class="chk"><input type="checkbox" id="sfDmg" checked> Came back damaged (old entry)</label>' : '');
   if (action === 'Returned to supplier') body = partyIn('Returned to (supplier)', 'Supplier name') + prodSel + qtyRate('Price per piece') + '<div class="total" id="sfTotal"></div>';
   if (money) body = partyIn(action === 'Paid' ? 'Paid to' : 'Got paid by') +
     '<input id="sfAmt" class="field amount" type="number" inputmode="decimal" placeholder="₹ 0" value="' + esc(pre.amount || '') + '">' +
@@ -2190,7 +2190,7 @@ function openStockForm(action, pre) {
       if (v('sfRate') === '') return toastError('Enter the price'); if (!p.account && !p.party) return toastError('On credit: enter who you bought from'); }
     if (action === 'Returned to supplier') { p.rate = Number(v('sfRate')); if (v('sfRate') === '') return toastError('Enter the price'); }
     if (action === 'Used' && p.for === 'Own use') { p.rate = Number(v('sfRate')); if (v('sfRate') === '') return toastError('Enter the price'); if (E) p.keepCost = true; }
-    if (action === 'Return') { p.for = segVal('sfFor'); p.damaged = $('sfDmg').checked; if (p.for === 'Own use') p.rate = Number(v('sfRate')); }
+    if (action === 'Return') { p.for = segVal('sfFor'); p.damaged = !!($('sfDmg') && $('sfDmg').checked); if (p.for === 'Own use') p.rate = Number(v('sfRate')); }
     if (money) { p.amount = Number(v('sfAmt')); p.account = v('sfAcc'); if (!(p.amount > 0)) return toastError('Enter an amount');
       if (action === 'Got paid' && $('sfCommBox').style.display !== 'none') p.commission = Number(v('sfComm')) || 0; }
     if (action !== 'Used' && action !== 'Bought' && !p.party) return toastError('Enter the party name');
@@ -2318,13 +2318,13 @@ function renderRequests() {
   b.innerHTML = '🔔 <span style="flex:1">' + q.length + ' request' + (q.length === 1 ? '' : 's') + ' from ' + esc(q.map(x => x.party).filter((x, i, a) => a.indexOf(x) === i).join(', ')) + '</span>›';
 }
 $('reqBanner').onclick = openRequests;
-const MOVE_TXT = { Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
+const MOVE_TXT = { Used: ['📦', 'Our parcels at'], Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
 // the STOCK rows a request will make (to check it and show the stock after), same as the server builds them
 function reqRows(r) {
   const d = r.data || {}, out = [], row = (a, pt, pr, q, rate, place, f) => [d.date, a, pt, pr, q, rate || 0, rnd2(q * (rate || 0)), '', place, f || '', 0, 0, '', 'x', ''];
   if (r.type === 'supply') (d.items || []).forEach(x => out.push(row('Bought', r.party, x[0], Number(x[1]), Number(x[2]), 'Me')));
   if (r.type === 'move') (d.items || []).forEach(x => { const cb = comboOf(x[0]), list = cb ? cb[2].map(y => [y[0], y[1] * x[1]]) : [[x[0], Number(x[1])]];
-    list.forEach(y => out.push(row(d.action, d.to, y[0], y[1], 0, d.action === 'Return' && d.damaged ? 'Damaged' : d.to, d.action === 'Return' ? 'My order' : ''))); });
+    list.forEach(y => out.push(row(d.action, d.to, y[0], y[1], 0, d.action === 'Return' && d.damaged ? 'Damaged' : d.to, d.action === 'Return' || d.action === 'Used' ? 'My order' : ''))); });
   if (r.type === 'paidfor') out.push([d.date, 'Loan', r.party, '', '', 0, Number(d.amount), '', '', '', 0, 0, d.note || '', 'x', '']);
   return out;
 }
@@ -2382,7 +2382,8 @@ function renderStock() {
   renderRequests();
   const d = (DATA.partyDays || {})[MAIN_PARTY];
   $('rbDay').innerHTML = !d ? '' : d.total ? '<div class="dayb ok"><b>✅ ' + esc(MAIN_PARTY) + ' today: ' + qtyTxt(d.total) + ' parcels' + (dayTime(d) ? ' · ' + dayTime(d) : '') + '</b><small>' + esc(dayItems(d)) + '</small></div>'
-    : d.none ? '<div class="dayb none"><b>' + esc(MAIN_PARTY) + ': no parcels today</b><small>He marked that nothing went out today</small></div>'
+    : d.waiting ? '<div class="dayb none"><b>⏳ ' + esc(MAIN_PARTY) + ' today: ' + qtyTxt(d.waiting) + ' parcels waiting for your OK</b><small>Open Requests to accept them</small></div>'
+    : d.none ? '<div class="dayb none"><b>' + esc(MAIN_PARTY) + ': no parcels today</b><small>Marked that nothing went out today</small></div>'
     : '<div class="dayb warn"><b>🕒 ' + esc(MAIN_PARTY) + ': no parcels added today</b><small>' + esc(lastTxt(d)) + '</small></div>';
   const c = stockCalc(), avg = avgCosts(); let me = 0, atp = 0, val = 0;
   products().forEach(p => { const m = at(c, 'Me', p[1]); let o = 0; partyNames().forEach(n => o += at(c, n, p[1])); me += m; atp += o; val += (m + o) * (avg[p[1]] || 0); });
@@ -2440,7 +2441,7 @@ function openGoods(action, pre) {
     (action === 'Return' ? '<div class="hint" style="margin-top:8px">Comes back to ' + esc(party) + '.</div><label class="flabel">Whose order was it?</label><div class="seg" id="gFor" style="margin-bottom:0"><button type="button" data-v="My order">My order</button><button type="button" data-v="Own use">His own use</button></div>' : '') +
     '<label class="flabel" id="gQtyL">Quantity</label><input id="gQty" class="field" type="number" inputmode="decimal" placeholder="0"><div class="hint" id="gHint"></div>' +
     '<div id="gOwn"><label class="flabel" id="gRateL">Price</label><input id="gRate" class="field" type="number" inputmode="decimal" placeholder="₹ 0"></div>' +
-    (action === 'Return' ? '<label class="chk"><input type="checkbox" id="gDmg"' + (st.dmg ? ' checked' : '') + '> Came back damaged (not back in stock)</label>' : '') +
+    (action === 'Return' && st.dmg ? '<label class="chk"><input type="checkbox" id="gDmg" checked> Came back damaged (old entry)</label>' : '') +
     '<div id="gBrk"></div>' +
     '<div class="row2"><div><label class="flabel">Date</label><input id="gDate" class="field" type="date" value="' + esc(first ? first[0] : today()) + '"></div>' +
     '<div><label class="flabel">Note</label><input id="gNote" class="field" placeholder="optional" value="' + esc(first ? first[12] : '') + '"></div></div></div>' +
@@ -2468,7 +2469,7 @@ function openGoods(action, pre) {
     const base = { action: action, date: $('gDate').value || today(), note: $('gNote').value.trim() };
     if (action === 'Sent') base.party = party;
     if (action === 'Used') { base.place = st.place; base.party = st.place === 'Me' ? '' : st.place; base.for = forVal(); if (base.for === 'Own use' && st.place === 'Me') base.for = 'My order'; }
-    if (action === 'Return') { base.party = party; base.for = forVal(); base.damaged = $('gDmg').checked; }
+    if (action === 'Return') { base.party = party; base.for = forVal(); base.damaged = !!($('gDmg') && $('gDmg').checked); }
     const ownNow = base.for === 'Own use';
     if (!cb) return [Object.assign({}, base, { product: item, qty: q }, ownNow ? { rate: rate } : {}, editRow && action === 'Used' && ownNow ? { keepCost: true } : {})];
     const rates = comboRates(cb, rate);
@@ -2493,7 +2494,7 @@ function openGoods(action, pre) {
     $('gExplain').innerHTML = action === 'Sent' ? 'Moves stock from your place to <b>' + esc(party) + '</b>. No money.'
       : action === 'Used' ? (own() ? '<b>' + esc(party) + '</b> owes you ' + inr(amt) + ' (cost ' + inr(Math.min(amt, cost)) + ' to business).' + (amt > cost ? ' Your commission: ' + secret(amt - cost) + ' (personal).' : '')
         : forVal() === 'Damaged' ? 'Stock goes down and is counted as damaged.' : 'Only the stock goes down. No money.')
-      : ($('gDmg').checked ? 'Counted as damaged, not back in stock.' : 'Back in stock at <b>' + esc(party) + '</b>.') + (own() ? ' ' + esc(party) + ' owes you ' + inr(amt) + ' less, and your commission goes down too.' : ' No money.');
+      : ($('gDmg') && $('gDmg').checked ? 'Counted as damaged, not back in stock.' : 'Back in stock at <b>' + esc(party) + '</b>.') + (own() ? ' ' + esc(party) + ' owes you ' + inr(amt) + ' less, and your commission goes down too.' : ' No money.');
   };
   $('gItem').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; item = b.dataset.v; st.touchedRate = false; upd(); };
   if ($('gPlace')) $('gPlace').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st.place = b.dataset.v; if (st.place === 'Me' && st.for === 'Own use') st.for = 'My order'; upd(); };
@@ -2548,7 +2549,7 @@ function openBatch(action) {
       '<datalist id="btParties"><option value="' + PERSONAL + '">' + partyNames().filter(n => n !== MAIN_PARTY && n !== PERSONAL).map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
       '<div class="hint" style="margin-top:8px">Always on credit: this adds to what you owe the supplier. Pay later from Parties → Pay. Bought with your own money? Write <b>Personal</b>: it goes to the Business khata (business owes you).</div></div>' : '') +
     (action === 'Return' ? '<div class="card"><label class="flabel" style="margin-top:0">Whose order was it?</label><div class="seg" id="btFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">My order</button><button type="button" data-v="Own use">His own use</button></div>' +
-      '<label class="chk"><input type="checkbox" id="btDmg"> Came back damaged (not back in stock)</label></div>' : '') +
+      '<div class="hint" style="margin-top:8px">Damaged pieces are not counted as returns.</div></div>' : '') +
     (action === 'Bought' ? '<div class="hcols" style="padding-right:12px"><span style="min-width:62px">Price ₹</span><span style="min-width:72px">How many</span></div>' : '') +
     batchList(items, { haveTxt: action === 'Bought' ? 'In stock now:' : 'My place:', rate: action === 'Bought' }) +
     '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="btDate" class="field" type="date" value="' + today() + '"></div>' +
@@ -2561,7 +2562,7 @@ function openBatch(action) {
     const base = { action: action, date: $('btDate').value || today(), note: $('btNote').value.trim() };
     if (action === 'Sent') base.party = MAIN_PARTY;
     if (action === 'Bought') { base.party = $('btParty').value.trim(); base.place = 'Me'; }
-    if (action === 'Return') { base.party = MAIN_PARTY; base.for = seg('btFor') || 'My order'; base.damaged = $('btDmg').checked; }
+    if (action === 'Return') { base.party = MAIN_PARTY; base.for = seg('btFor') || 'My order'; base.damaged = false; }
     const ops = [];
     batchRead(items).forEach(x => {
       const cb = x.it.combo ? comboOf(x.it.name) : null;
@@ -3169,12 +3170,14 @@ function renderParty() {
   $('pyActs2').querySelector('[data-v="Return"]').style.display = pyHas('return') ? '' : 'none';
   $('pyDelNote').style.display = hold ? '' : 'none';
   $('pyStmtW').style.display = (PD.statement || []).length ? '' : 'none';
+  // daily reminder: our parcels at the main place (for the helper who adds them)
   const d = PD.day || { total: 0, items: {} };
-  $('pyDay').innerHTML = !pyHas('used') ? '' : d.total ? '<div class="dayb ok"><b>✅ Today: ' + qtyTxt(d.total) + ' parcels added</b><small>' + esc(dayItems(d)) + '</small></div>'
+  $('pyDay').innerHTML = !pyHas('ourused') || !PD.day || !hub ? '' : d.total ? '<div class="dayb ok"><b>✅ Today at ' + esc(hub) + ': ' + qtyTxt(d.total) + ' of our parcels</b><small>' + esc(dayItems(d)) + (d.waiting ? ' · ⏳ ' + qtyTxt(d.waiting) + ' more waiting for OK' : '') + '</small></div>'
+    : d.waiting ? '<div class="dayb none"><b>⏳ Today: ' + qtyTxt(d.waiting) + ' parcels waiting for the owner\'s OK</b><small>They count once the owner accepts</small></div>'
     : d.none ? '<div class="dayb none"><b>Today: no parcels</b><small>You marked that nothing went out today</small></div>'
-    : '<div class="dayb warn"><b>🔔 Today\'s parcels not added yet</b><small>' + esc(lastTxt(d)) + '</small><div class="row"><button class="btn" id="pyDayAdd">📦 Add parcels</button><a id="pyDayNone">No parcels today</a></div></div>';
-  if ($('pyDayAdd')) { $('pyDayAdd').onclick = () => openPyBatch('Used');
-    $('pyDayNone').onclick = () => partyCall('partyNoParcels', { cid: uid() }).then(x => { PD = x; store('pdata', x); renderParty(); toast('👍 Marked: no parcels today'); })
+    : '<div class="dayb warn"><b>🔔 Today\'s parcels not added yet</b><small>' + esc(lastTxt(d)) + '</small><div class="row"><button class="btn" id="pyDayAdd">📦 Add our parcels</button><a id="pyDayNone">No parcels today</a></div></div>';
+  if ($('pyDayAdd')) { $('pyDayAdd').onclick = () => openPyMove('Used', hub);
+    $('pyDayNone').onclick = () => partyCall('partyNoParcels', { to: hub, cid: uid() }).then(x => { PD = x; store('pdata', x); renderParty(); toast('👍 Marked: no parcels today'); })
       .catch(e => toastError(isNetErr(e) ? 'No internet' : e)); }
   $('pyPcs').textContent = qtyTxt(pcs); $('pyOwe').textContent = inr(Math.max(0, PD.owes));
   const o = PD.own || { combos: 0, pcs: 0, amount: 0, paid: 0 };
@@ -3192,6 +3195,7 @@ function renderParty() {
   $('pyCombos').innerHTML = cbs.length ? cbs.map(c => '<button class="srow"' + (two ? '' : ' data-py="' + esc(c.name) + '"') + '><span class="nm">🧩 ' + esc(c.name) + '</span>' + tgs(c.name, c) + '</button>').join('') : '<div class="empty">No combos</div>';
   const lab = e => {
     const what = qtyTxt(e.qty) + ' × ' + e.item, un = qtyTxt(e.qty) + (e.combo ? ' combo' + (e.qty === 1 ? '' : 's') : ' pcs');
+    if (e.helper && e.a === 'Used') return { ic: '📦', t: 'Our parcels ' + what + ' at ' + e.place, am: un };
     if (e.helper && e.a === 'Sent') return { ic: '🚚', t: 'Took ' + what + ' to ' + e.place, am: un };
     if (e.helper && e.a === 'Came back') return { ic: '↩️', t: 'Brought back ' + what + ' from ' + e.place, am: un };
     if (e.helper && e.a === 'Return') return { ic: '🔄', t: 'Our return ' + what + ' at ' + e.place + (e.dmg ? ' · damaged' : ''), am: un };
@@ -3227,7 +3231,7 @@ function renderParty() {
   };
 }
 /* --- helper panel: stock at home and at the main place, today's orders there, send / bring back / our returns --- */
-const PY_MOVE = { Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
+const PY_MOVE = { Used: ['📦', 'Our parcels at'], Sent: ['🚚', 'Send to'], 'Came back': ['↩️', 'Bring back from'], Return: ['🔄', 'Our returns at'] };
 function pyCanIn(stock, cb) { return Math.max(0, Math.floor(Math.min.apply(null, cb.items.map(x => (stock[x[0]] || 0) / x[1])) + 1e-9)); }
 function renderPyHelper(view, hub) {
   const V = PD.view || { me: {}, at: {}, today: {} }, sum = o => Object.keys(o || {}).reduce((t, k) => t + Math.max(0, o[k]), 0);
@@ -3235,14 +3239,14 @@ function renderPyHelper(view, hub) {
   $('pyView').innerHTML = !view ? '' :
     '<div class="three3" style="grid-template-columns:1fr 1fr"><div class="card"><div class="t">Home stock</div><div class="v">' + qtyTxt(sum(V.me)) + '</div><div class="t">pcs</div></div>' +
     '<div class="card rb"><div class="t">At ' + esc(hub) + '</div><div class="v">' + qtyTxt(sum((V.at || {})[hub])) + '</div><div class="t">pcs</div></div></div>' +
-    (D.total ? '<div class="dayb ok"><b>📦 Today at ' + esc(hub) + ': ' + qtyTxt(D.total) + ' of our orders</b><small>' + esc(list(D.orders)) + '</small></div>'
-      : '<div class="dayb none"><b>Today at ' + esc(hub) + ': no orders added yet</b><small>' + esc(hub) + ' adds the parcels during the day</small></div>') +
+    (pyHas('ourused') ? '' : D.total ? '<div class="dayb ok"><b>📦 Today at ' + esc(hub) + ': ' + qtyTxt(D.total) + ' of our orders</b><small>' + esc(list(D.orders)) + '</small></div>'
+      : '<div class="dayb none"><b>Today at ' + esc(hub) + ': no orders added yet</b><small>Parcels are added during the day</small></div>') +
     (D.own ? '<p class="lt-note" style="margin:-4px 0 10px">' + esc(hub) + '\'s own use today: ' + qtyTxt(D.own) + '</p>' : '') +
     (D.rtotal ? '<div class="dayb none"><b>🔄 Returns noted today: ' + qtyTxt(D.rtotal) + '</b><small>' + esc(list(D.returns)) + '</small></div>' : '');
-  const acts = $('pyMoveActs'), on = { Sent: pyHas('move'), 'Came back': pyHas('move'), Return: pyHas('ourret') };
+  const acts = $('pyMoveActs'), on = { Used: pyHas('ourused'), Sent: pyHas('move'), 'Came back': pyHas('move'), Return: pyHas('ourret') };
   let n = 0; [...acts.children].forEach(b => { const v = b.dataset.v; b.style.display = on[v] && hub ? '' : 'none'; if (on[v] && hub) n++;
     b.querySelector('.mvl').textContent = PY_MOVE[v][1] + ' ' + hub; });
-  acts.style.display = n ? '' : 'none'; acts.style.gridTemplateColumns = 'repeat(' + Math.max(1, n) + ',1fr)';
+  acts.style.display = n ? '' : 'none'; acts.style.gridTemplateColumns = 'repeat(' + Math.min(Math.max(1, n), n === 4 ? 2 : 3) + ',1fr)';
   const wait = (PD.requests || []).filter(r => r.status === 'Pending');
   $('pyWait').innerHTML = wait.length ? '<div class="lh" style="margin-top:0">Waiting for approval<span>tap to cancel</span></div><div class="slist">' + wait.map(r => {
       const t = r.type === 'move' ? (PY_MOVE[r.data.action] || ['📦'])[0] + ' ' + r.what : r.type === 'supply' ? '🚚 Stock sent · ' + inr(r.data.total || 0) : r.type === 'paidfor' ? '🧾 Paid for you · ' + inr(r.data.amount) : '🗑️ ' + r.what;
@@ -3258,15 +3262,15 @@ $('pyStmt').onclick = () => openSheet('📊 Monthly statement', statementCards(P
 // send to / bring back from the main place, or our returns there → waits for the owner
 function openPyMove(action, hub) {
   if (!hub) return;
-  const V = PD.view || { me: {}, at: {} }, from = action === 'Sent' ? V.me || {} : action === 'Came back' ? (V.at || {})[hub] || {} : null;
+  const V = PD.view || { me: {}, at: {} }, from = action === 'Sent' ? V.me || {} : action === 'Came back' || action === 'Used' ? (V.at || {})[hub] || {} : null;
   const items = pyItems().filter(x => x.combo).map(x => ({ name: x.name, combo: true, have: from ? pyCanIn(from, x) : undefined, x: x }))
     .concat(pyItems().filter(x => !x.combo).map(x => ({ name: x.name, combo: false, have: from ? from[x.name] || 0 : undefined, x: x })));
   const M = PY_MOVE[action], ret = action === 'Return';
   openSheet(M[0] + ' ' + M[1] + ' ' + esc(hub),
-    '<p class="lt-note" style="margin-top:0">' + (action === 'Sent' ? 'Stock you take from home to ' + esc(hub) + '.' : action === 'Came back' ? 'Stock you bring back home from ' + esc(hub) + '.' : 'Our orders that came back as returns at ' + esc(hub) + '. ' + esc(hub) + ' will see them.') +
+    '<p class="lt-note" style="margin-top:0">' + (action === 'Sent' ? 'Stock you take from home to ' + esc(hub) + '.' : action === 'Came back' ? 'Stock you bring back home from ' + esc(hub) + '.'
+      : action === 'Used' ? 'Our order parcels that went out from ' + esc(hub) + '.' : 'Our orders that came back as returns at ' + esc(hub) + '. Damaged pieces are not counted as returns. ' + esc(hub) + ' will see them.') +
     ' It counts only after the owner accepts it.</p>' +
-    (ret ? '<div class="card"><label class="chk" style="margin:0"><input type="checkbox" id="pmDmg"> Came back damaged</label></div>' : '') +
-    batchList(items, { haveTxt: action === 'Sent' ? 'At home:' : action === 'Came back' ? 'At ' + hub + ':' : '' }) +
+    batchList(items, { haveTxt: action === 'Sent' ? 'At home:' : action === 'Came back' || action === 'Used' ? 'At ' + hub + ':' : '' }) +
     '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="pmDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
     '<div><label class="flabel" style="margin-top:0">Note</label><input id="pmNote" class="field" placeholder="optional"></div></div></div>' +
     '<p class="bsum" id="pmSum"></p><button class="btn" id="pmSave">Send for approval</button>');
@@ -3280,7 +3284,7 @@ function openPyMove(action, hub) {
     if (($('pmDate').value || today()) > today()) return toastError('The date cannot be in the future');
     if (from) { const n = need(l); for (const pr in n) if (n[pr] > (from[pr] || 0) + 1e-9) return toastError('Only ' + qtyTxt(from[pr] || 0) + ' ' + pr + (action === 'Sent' ? ' at home' : ' at ' + hub)); }
     const b = $('pmSave'); b.disabled = true; b.textContent = 'Sending…';
-    partyCall('partyMove', { action: action, to: hub, items: l.map(y => [y.it.name, y.q]), damaged: !!($('pmDmg') && $('pmDmg').checked), date: $('pmDate').value || today(), note: $('pmNote').value.trim(), cid: uid() })
+    partyCall('partyMove', { action: action, to: hub, items: l.map(y => [y.it.name, y.q]), date: $('pmDate').value || today(), note: $('pmNote').value.trim(), cid: uid() })
       .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast('📨 Sent to the owner for approval'); })
       .catch(e => { b.disabled = false; b.textContent = 'Send for approval'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
   };
@@ -3333,16 +3337,13 @@ $('pyActs2').onclick = e => { const b = e.target.closest('[data-v]'); if (b) ope
 function openPyBatch(action) {
   const used = action === 'Used', items = pyItems().filter(x => x.combo).map(x => ({ name: x.name, combo: true, have: pyCan(x), x: x }))
     .concat(pyItems().filter(x => !x.combo).map(x => ({ name: x.name, combo: false, have: PD.stock[x.name] || 0, x: x })));
-  openSheet(used ? '📦 Add parcels' : '🔄 Own return',
-    (used ? '<div class="card"><label class="flabel" style="margin-top:0">Used for</label>' +
-    '<div class="seg" id="pbFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">Order parcels</button><button type="button" data-v="Own use">My own use</button></div></div>'
-    : '<p class="lt-note" style="margin-top:0">Only orders you used yourself. Returns of the owner\'s orders are noted by the owner\'s side.</p><div class="card"><label class="chk" style="margin:0"><input type="checkbox" id="pbDmg"> Came back damaged</label></div>') +
+  openSheet(used ? '📦 Own parcels' : '🔄 Own return',
+    '<p class="lt-note" style="margin-top:0">' + (used ? 'Only parcels of your own orders. You pay for these.' : 'Only returns of your own orders. Damaged pieces are not counted as returns.') + '</p>' +
     batchList(items, { haveTxt: 'With you:' }) +
     '<div class="card"><div class="row2"><div><label class="flabel" style="margin-top:0">Date</label><input id="pbDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
     '<div><label class="flabel" style="margin-top:0">Note</label><input id="pbNote" class="field" placeholder="optional"></div></div></div>' +
     '<p class="bsum" id="pbSum"></p><button class="btn" id="pbSave">Save</button>');
-  const f = () => $('pbFor') ? $('pbFor').querySelector('.on').dataset.v : 'Own use';
-  if ($('pbFor')) $('pbFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$('pbFor').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
+  const f = () => 'Own use';
   // pieces each product needs (combos share products)
   const need = list => { const n = {}; list.forEach(y => { if (y.it.combo) y.it.x.items.forEach(z => n[z[0]] = (n[z[0]] || 0) + z[1] * y.q); else n[y.it.name] = (n[y.it.name] || 0) + y.q; }); return n; };
   const upd = () => { const l = batchRead(items), own = f() === 'Own use', amt = l.reduce((t, y) => t + y.q * y.it.x.price, 0);
@@ -3355,7 +3356,7 @@ function openPyBatch(action) {
     if (($('pbDate').value || today()) > today()) return toastError('The date cannot be in the future');
     if (used) { const n = need(l); for (const pr in n) if (n[pr] > (PD.stock[pr] || 0) + 1e-9) return toastError('You have only ' + qtyTxt(PD.stock[pr] || 0) + ' ' + pr); }
     const b = $('pbSave'); b.disabled = true; b.textContent = 'Saving…';
-    partyCall('partyAdd', { action: action, items: l.map(y => [y.it.name, y.q]), for: f(), damaged: !!($('pbDmg') && $('pbDmg').checked), date: $('pbDate').value || today(), note: $('pbNote').value.trim(), cid: uid() })
+    partyCall('partyAdd', { action: action, items: l.map(y => [y.it.name, y.q]), for: f(), date: $('pbDate').value || today(), note: $('pbNote').value.trim(), cid: uid() })
       .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast((used ? '📦 ' : '🔄 ') + 'Saved · ' + l.map(y => y.q + ' × ' + y.it.name).join(', ')); })
       .catch(e => { b.disabled = false; b.textContent = 'Save'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
   };
@@ -3365,25 +3366,22 @@ function openPyItem(name) {
   const have = it.combo ? pyCan(it) : PD.stock[name] || 0;
   openSheet((it.combo ? '🧩 ' : '📦 ') + esc(name),
     '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">With you</span><span class="tg rb">' + qtyTxt(have) + (it.combo ? ' combos' : ' pcs') + '</span></div>' +
-    '<div class="acts" id="pyActs" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Used</button><button data-v="Return"><span>🔄</span>Own return</button></div>');
+    '<div class="acts" id="pyActs" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Own parcel</button><button data-v="Return"><span>🔄</span>Own return</button></div>');
   $('pyActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyForm(b.dataset.v, it); };
 }
 function openPyForm(action, it) {
   const used = action === 'Used';
-  openSheet((used ? '📦 Used · ' : '🔄 Own return · ') + esc(it.name),
-    '<div class="card">' + (used ? '<label class="flabel" style="margin-top:0">Used for</label>' +
-    '<div class="seg" id="pyFor" style="margin-bottom:0"><button type="button" data-v="My order" class="on">Order parcel</button><button type="button" data-v="Own use">My own use</button></div>' : '<p class="lt-note" style="margin-top:0">Only for orders you used yourself.</p>') +
-    '<label class="flabel"' + (used ? '' : ' style="margin-top:0"') + '>' + (it.combo ? 'How many combos' : 'Quantity') + '</label><input id="pyQty" class="field" type="number" inputmode="decimal" placeholder="0">' +
-    (used ? '' : '<label class="chk"><input type="checkbox" id="pyDmg"> Came back damaged</label>') +
+  openSheet((used ? '📦 Own parcel · ' : '🔄 Own return · ') + esc(it.name),
+    '<div class="card"><p class="lt-note" style="margin-top:0">Only for your own orders.</p>' +
+    '<label class="flabel">' + (it.combo ? 'How many combos' : 'Quantity') + '</label><input id="pyQty" class="field" type="number" inputmode="decimal" placeholder="0">' +
     '<div class="row2"><div><label class="flabel">Date</label><input id="pyDate" class="field" type="date" max="' + today() + '" value="' + today() + '"></div>' +
     '<div><label class="flabel">Note</label><input id="pyNote" class="field" placeholder="optional"></div></div></div>' +
     '<p class="lt-note" id="pyExp"></p><button class="btn" id="pySave">Save</button>');
-  const f = () => $('pyFor') ? $('pyFor').querySelector('.on').dataset.v : 'Own use';
+  const f = () => 'Own use';
   const upd = () => { const q = Number($('pyQty').value) || 0, own = f() === 'Own use';
     $('pyExp').innerHTML = used ? (own ? 'You pay <b>' + inr(q * it.price) + '</b> for this (' + inr(it.price) + (it.combo ? ' a combo' : ' a piece') + ').' : 'Order parcel: only your stock goes down.')
-      : (own ? 'What you owe goes down by <b>' + inr(q * it.price) + '</b>.' : 'An order parcel came back.') + ($('pyDmg') && $('pyDmg').checked ? ' Damaged: not added back to your stock.' : ' It is added back to your stock.'); };
-  if ($('pyFor')) $('pyFor').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; [...$('pyFor').children].forEach(x => x.classList.toggle('on', x === b)); upd(); };
-  $('pyQty').oninput = upd; if ($('pyDmg')) $('pyDmg').onchange = upd; upd();
+      : 'What you owe goes down by <b>' + inr(q * it.price) + '</b>. It is added back to your stock.'; };
+  $('pyQty').oninput = upd; upd();
   $('pySave').onclick = () => {
     const q = Number($('pyQty').value) || 0;
     if (!(q > 0)) return toastError('Enter the quantity');
@@ -3392,7 +3390,7 @@ function openPyForm(action, it) {
     if (Math.round(q) !== q) return toastError('Use whole numbers');
     if (($('pyDate').value || today()) > today()) return toastError('The date cannot be in the future');
     const b = $('pySave'); b.disabled = true; b.textContent = 'Saving…';
-    partyCall('partyAdd', { action: action, item: it.name, qty: q, for: f(), damaged: !!($('pyDmg') && $('pyDmg').checked), date: $('pyDate').value || today(), note: $('pyNote').value.trim(), cid: uid() })
+    partyCall('partyAdd', { action: action, item: it.name, qty: q, for: f(), date: $('pyDate').value || today(), note: $('pyNote').value.trim(), cid: uid() })
       .then(d => { PD = d; store('pdata', d); renderParty(); closeDrawer(); toast((used ? '📦 ' : '🔄 ') + 'Saved · ' + qtyTxt(q) + ' × ' + it.name); })
       .catch(e => { b.disabled = false; b.textContent = 'Save'; toastError(isNetErr(e) ? 'No internet. Try again when online.' : e); });
   };
