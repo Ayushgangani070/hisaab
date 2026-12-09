@@ -1905,13 +1905,19 @@ function avgCosts(rows) {
   return out;
 }
 // same replay as the server: stock per place, business balance and commission per party, counts per party+product
-function stockCalc(rows) {
+// onDay (optional): replay in date order and call onDay(day, loc, touched) after each day; a returned text stops it (used for the day-by-day check)
+function stockCalc(rows, onDay) {
   const loc = {}, party = {}, comm = {}, cnt = {};
-  const add = (pl, pr, q) => { if (!pl || !pr) return; (loc[pl] = loc[pl] || {})[pr] = ((loc[pl] || {})[pr] || 0) + q; };
+  let touched = {}, day = null, stop = '';
+  const add = (pl, pr, q) => { if (!pl || !pr) return; (loc[pl] = loc[pl] || {})[pr] = ((loc[pl] || {})[pr] || 0) + q; if (onDay) (touched[pl] = touched[pl] || {})[pr] = 1; };
   const c = (pt, pr) => cnt[pt + '\u0001' + pr] = cnt[pt + '\u0001' + pr] || { got: 0, me: 0, own: 0, dmg: 0, back: 0, rtoMe: 0, rtoOwn: 0 };
   const P = (pt, v) => { if (pt) party[pt] = (party[pt] || 0) + v; };
   const C = (pt, v) => { if (pt) comm[pt] = (comm[pt] || 0) + v; };
-  (rows || stockRows()).forEach(r => {
+  let list = rows || stockRows();
+  if (onDay) list = list.map((r, i) => [String(r[0] || '').slice(0, 10), i, r]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]);
+  list.forEach(r => {
+    if (stop) return;
+    if (onDay) { const d = String(r[0] || '').slice(0, 10); if (day !== null && d !== day) { stop = onDay(day, loc, touched) || ''; touched = {}; if (stop) return; } day = d; }
     const a = r[1], pt = r[2], pr = r[3], q = Number(r[4]) || 0, g = Number(r[6]) || 0, L = Number(r[11]) || 0, pl = r[8] || 'Me', f = r[9];
     if (a === 'Bought') { add(pl, pr, q); if (!r[7]) P(pt, -g); if (pl !== 'Me') c(pl, pr).got += q; }
     else if (a === 'Sent') { add('Me', pr, -q); add(pt, pr, q); c(pt, pr).got += q; }
@@ -1924,7 +1930,7 @@ function stockCalc(rows) {
     else if (a === 'Loan') P(pt, -g);
     else if (a === 'Got paid') { P(pt, -(g - L)); C(pt, -L); }
   });
-  return { loc: loc, party: party, comm: comm, cnt: cnt };
+  return { loc: loc, party: party, comm: comm, cnt: cnt, stop: stop };
 }
 function at(c, pl, pr) { return ((c.loc[pl] || {})[pr]) || 0; }
 function partyNames() {
@@ -2202,11 +2208,13 @@ function openStockForm(action, pre) {
   };
 }
 function ledgerProblem(rows) {
-  const c = stockCalc(rows);
-  const days = rows.map(r => String(r[0] || '').slice(0, 10)).filter((d, i, a) => d && a.indexOf(d) === i).sort();
-  for (const d of days.slice(0, -1)) { const cd = stockCalc(rows.filter(r => String(r[0] || '').slice(0, 10) <= d));
-    for (const pl in cd.loc) for (const pr in cd.loc[pl]) if (cd.loc[pl][pr] < -1e-9)
-      return 'On ' + fullDate(d) + ' there was not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-cd.loc[pl][pr]) + '). Check the date.'; }
+  // one pass in date order: stock can never go below zero at the end of any day
+  const c = stockCalc(rows, (d, loc, touched) => {
+    for (const pl in touched) for (const pr in touched[pl]) if (loc[pl][pr] < -1e-9)
+      return 'On ' + fullDate(d) + ' there was not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-loc[pl][pr]) + '). Check the date.';
+    return '';
+  });
+  if (c.stop) return c.stop;
   for (const pl in c.loc) for (const pr in c.loc[pl]) if (c.loc[pl][pr] < -1e-9) return 'Not enough ' + pr + (pl === 'Me' ? ' at your place' : ' at ' + pl + '\'s place') + ' (short by ' + qtyTxt(-c.loc[pl][pr]) + ')';
   for (const k in c.cnt) { const x = c.cnt[k], pt = k.split('\u0001')[0], pr = k.split('\u0001')[1];
     if (x.rtoMe > x.me + 1e-9) return 'Only ' + qtyTxt(x.me) + ' ' + pr + ' were used for your orders at ' + pt + '\'s place';
