@@ -153,7 +153,7 @@
   .ptbl td:last-child { font-weight:700; } .ptbl td:first-child { max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .split { display:flex; gap:8px; margin-top:10px; } .split div { flex:1; background:var(--seg); border-radius:12px; padding:9px 10px; font-size:11.5px; color:var(--muted); }
   .split b { display:block; font-size:15px; color:var(--text); margin-top:2px; }
-  .chk { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; } .chk input { width:20px; height:20px; }
+  .chk { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; } .chk input { width:20px; height:20px; flex-shrink:0; }
   .prod { display:block; width:100%; text-align:left; border:0; background:var(--card); border-radius:16px; padding:13px 14px; margin-bottom:10px; color:var(--text); }
   .prod .h { display:flex; justify-content:space-between; align-items:center; gap:8px; } .prod .h b { font-size:15px; }
   .prod .q { font-size:20px; font-weight:700; white-space:nowrap; } .prod .q small { font-size:11px; color:var(--muted); font-weight:500; margin-left:3px; }
@@ -1732,14 +1732,21 @@ const FEAT = () => ({ used: 'Add parcels', return: 'Own returns (their own order
   move: 'Send to and bring back from ' + MAIN_PARTY + ' (needs your OK)', ourret: 'Our returns at ' + MAIN_PARTY + ' (needs your OK)', view: 'See stock at both places and today\'s orders' });
 // a party's own panel: who, username, password, which features
 function openLogin(l) {
-  const names = partyNames().filter(n => n !== PERSONAL); if (names.indexOf(MAIN_PARTY) < 0) names.push(MAIN_PARTY);
+  // parties that do not have a login yet (a party with a login is not offered again)
+  const names = partyNames().filter(n => n !== PERSONAL); if (MAIN_PARTY !== 'Main place' && names.indexOf(MAIN_PARTY) < 0) names.push(MAIN_PARTY);
+  const taken = (DATA.logins || []).map(x => x[1].toLowerCase()), free = names.filter(n => taken.indexOf(n.toLowerCase()) < 0).sort();
   openDrawer(l ? 'Party login · ' + esc(l[1]) : 'Give a party its own panel',
-    '<div class="card"><label class="flabel" style="margin-top:0">Party</label><input id="lgParty" class="field" list="lgNames" autocomplete="off" value="' + esc(l ? l[1] : '') + '" placeholder="Party name">' +
-    '<datalist id="lgNames">' + names.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
+    '<div class="card"><label class="flabel" style="margin-top:0">Party</label>' +
+    (l ? '<div class="field" style="display:flex;align-items:center">' + esc(l[1]) + '</div><input id="lgParty" type="hidden" value="' + esc(l[1]) + '">'
+      : '<select id="lgPick" class="field">' + free.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('') + '<option value="">+ New party…</option></select>' +
+        '<input id="lgParty" class="field" autocomplete="off" placeholder="New party name" style="margin-top:8px' + (free.length ? ';display:none' : '') + '">' +
+        (free.length ? '' : '<div class="hint">Every party already has a login. Type the name of a new party.</div>')) +
     '<label class="flabel">Username</label><input id="lgUser" class="field" autocomplete="off" autocapitalize="none" value="' + esc(l ? l[2] : '') + '" placeholder="Username">' +
     '<label class="flabel">' + (l ? 'New password (leave empty to keep)' : 'Password') + '</label><input id="lgPass" class="field" type="text" autocomplete="off" placeholder="at least 6 characters">' +
     '<div class="hint">A new password signs the party out on every phone.</div></div>' +
-    '<div class="label">What they can do</div><div class="card" style="padding:4px 14px">' +
+    '<div class="label">What they can do</div>' +
+    '<div class="seg" id="lgRole"><button type="button" data-v="used,return">Parcel place</button><button type="button" data-v="supply,paidfor">Supplier</button><button type="button" data-v="move,ourret,view,paidfor">Helper</button></div>' +
+    '<div class="card" style="padding:4px 14px">' +
     Object.keys(FEAT()).map(f => '<label class="chk" style="margin:10px 0"><input type="checkbox" data-ft="' + f + '"' + (l ? (l[3].indexOf(f) > -1 ? ' checked' : '') : '') + '> ' + FEAT()[f] + '</label>').join('') +
     '<div class="hint" style="margin-bottom:8px">Everyone with a panel sees their own entries, requests, monthly statement and what they owe or will get. \"See stock\" also shows your stock and today\'s orders at ' + esc(MAIN_PARTY) + '. Nobody sees your personal side or other parties\' money.</div></div>' +
     '<div class="card"><div class="set-row" style="border:0;padding:4px 0"><span>Login on</span><label class="switch"><input type="checkbox" id="lgOn"' + (!l || l[4] ? ' checked' : '') + '><i></i></label></div></div>' +
@@ -1747,10 +1754,22 @@ function openLogin(l) {
   const call = (fn, arg, msg) => { const b = $('lgSave'); b.disabled = true;
     apiPost(API.url, { key: API.key, fn: fn, arg: Object.assign(arg, { cid: uid() }) }).then(d => { setData(d); toast(msg); openSettings(); })
       .catch(e => { b.disabled = false; toastError(isNetErr(e) ? 'Needs internet' : e); }); };
+  // new login: the party comes from the list (or a new name); username = the name in lowercase until you change it
+  const pick = () => $('lgPick') && $('lgPick').value ? $('lgPick').value : $('lgParty').value.trim();
+  let userEdited = !!l;
+  const setRole = v => document.querySelectorAll('[data-ft]').forEach(x => x.checked = v.split(',').indexOf(x.dataset.ft) > -1);
+  const onPick = () => { const n = pick();
+    if ($('lgPick')) $('lgParty').style.display = $('lgPick').value ? 'none' : '';
+    if (!userEdited) $('lgUser').value = n.toLowerCase().replace(/[^a-z0-9._-]/g, '');
+    if (!l && n && n === MAIN_PARTY) setRole('used,return'); };
+  if ($('lgPick')) { $('lgPick').onchange = onPick; $('lgParty').oninput = onPick; onPick(); }
+  $('lgUser').oninput = () => { userEdited = true; };
+  $('lgRole').onclick = e => { const b = e.target.closest('[data-v]'); if (b) setRole(b.dataset.v); };
   $('lgSave').onclick = () => {
-    const a = { id: l ? l[0] : '', newId: l ? '' : 'L' + uid(), party: $('lgParty').value.trim(), user: $('lgUser').value.trim(), pass: $('lgPass').value,
+    const a = { id: l ? l[0] : '', newId: l ? '' : 'L' + uid(), party: l ? l[1] : pick(), user: $('lgUser').value.trim(), pass: $('lgPass').value,
       feats: [...document.querySelectorAll('[data-ft]')].filter(x => x.checked).map(x => x.dataset.ft), active: $('lgOn').checked };
-    if (!a.party) return toastError('Pick the party'); if (!/^[a-z0-9._-]{3,30}$/i.test(a.user)) return toastError('Username: 3–30 letters or numbers, no spaces');
+    if (!a.party) return toastError('Pick the party');
+    if (!l && taken.indexOf(a.party.toLowerCase()) > -1) return toastError(a.party + ' already has a login'); if (!/^[a-z0-9._-]{3,30}$/i.test(a.user)) return toastError('Username: 3–30 letters or numbers, no spaces');
     if ((!l || a.pass) && a.pass.length < 6) return toastError('Password: at least 6 characters');
     call('saveLogin', a, l ? '🔑 Login saved' : '🔑 Login created · share the username and password with ' + a.party);
   };
