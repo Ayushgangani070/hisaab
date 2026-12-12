@@ -3384,12 +3384,12 @@ function openPyHistory(name) {
   });
   let bal = cur; rows.forEach(r => { r.after = bal; bal -= r.eff; });   // walk back from today's stock
   const kind = { Sent: ['🚚', 'Received from home'], Return: ['🔄', 'Return'], 'Came back': ['↩️', 'Sent back home'] };
-  const list = rows.length ? rows.map(r => { const k = r.e.a === 'Used' ? ['📦', r.e.for === 'Own use' ? 'Own use' : 'Order parcel'] : kind[r.e.a];
-    return '<div class="ent"><span class="ic">' + k[0] + '</span><span class="tx"><b>' + esc(k[1]) + ' · ' + qtyTxt(r.q) + ' pcs</b><small>' + esc([dayLabel(r.e.d), r.e.combo ? 'combo: ' + r.e.item : '', r.e.note].filter(Boolean).join(' · ')) +
-      '</small></span><span class="am">' + (r.eff > 0 ? '+' : '−') + qtyTxt(r.q) + '<br><small>left ' + qtyTxt(r.after) + '</small></span></div>'; }).join('')
-    : '<div class="empty">No history yet</div>';
+  const tr = rows.map(r => { const k = r.e.a === 'Used' ? ['📦', r.e.for === 'Own use' ? 'Own use' : 'Order parcel'] : kind[r.e.a];
+    return '<tr><td>' + esc(dayLabel(r.e.d)) + '</td><td>' + k[0] + ' ' + esc(k[1]) + (r.e.combo ? '<br><small>' + esc(r.e.item) + '</small>' : '') + (r.e.note ? '<br><small>' + esc(r.e.note) + '</small>' : '') +
+      '</td><td style="text-align:right">' + (r.eff > 0 ? '+' : '−') + qtyTxt(r.q) + '</td><td style="text-align:right">' + qtyTxt(r.after) + '</td></tr>'; }).join('');
+  const list = rows.length ? '<table class="btbl"><tr><th>Date</th><th>What</th><th>Qty</th><th>Left</th></tr>' + tr + '</table>' : '<div class="empty">No history yet</div>';
   const acts = pyHas('used') || pyHas('return') ? '<div class="acts" id="pyHistActs" style="grid-template-columns:1fr 1fr;margin-top:10px">' + (pyHas('used') ? '<button data-v="Used"><span>📦</span>Own parcel</button>' : '') + (pyHas('return') ? '<button data-v="Return"><span>🔄</span>Own return</button>' : '') + '</div>' : '';
-  openSheet('📦 ' + esc(name) + ' · history', '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">At ' + esc(PD.party) + ' now</span><span class="tg rb">' + qtyTxt(cur) + ' pcs</span></div><div class="slist">' + list + '</div>' + acts);
+  openSheet('📦 ' + esc(name) + ' · history', '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">At ' + esc(PD.party) + ' now</span><span class="tg rb">' + qtyTxt(cur) + ' pcs</span></div><div class="card">' + list + '</div>' + acts);
   if ($('pyHistActs')) $('pyHistActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyForm(b.dataset.v, it); };
 }
 function openPyForm(action, it) {
