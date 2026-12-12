@@ -3190,7 +3190,7 @@ function renderParty() {
   const two = !hold && view, V = PD.view || { me: {}, at: {} }, H = (V.at || {})[hub] || {};
   const tgs = (pr, cb) => two ? tg(cb ? pyCanIn(V.me, cb) : V.me[pr] || 0, 'me') + tg(cb ? pyCanIn(H, cb) : H[pr] || 0) : tg(cb ? pyCan(cb) : PD.stock[pr] || 0);
   $('pyCbH').textContent = two ? 'Combos · green = home · purple = at ' + hub : 'Combos · tap one for a single entry';
-  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow"' + (two ? '' : ' data-py="' + esc(p[0]) + '"') + '><span class="nm">📦 ' + esc(p[0]) + '</span>' + tgs(p[0]) + '</button>').join('') : '<div class="empty">No products yet</div>';
+  $('pyStock').innerHTML = PD.products.length ? PD.products.slice().sort((a, b) => a[0].localeCompare(b[0])).map(p => '<button class="srow"' + (two ? '' : hold ? ' data-ph="' + esc(p[0]) + '"' : ' data-py="' + esc(p[0]) + '"') + '><span class="nm">📦 ' + esc(p[0]) + '</span>' + tgs(p[0]) + '</button>').join('') : '<div class="empty">No products yet</div>';
   const cbs = pyItems().filter(x => x.combo);
   $('pyCombos').innerHTML = cbs.length ? cbs.map(c => '<button class="srow"' + (two ? '' : ' data-py="' + esc(c.name) + '"') + '><span class="nm">🧩 ' + esc(c.name) + '</span>' + tgs(c.name, c) + '</button>').join('') : '<div class="empty">No combos</div>';
   const lab = e => {
@@ -3331,7 +3331,8 @@ function openPyPaidFor() {
       .catch(e => { $('pfSave').disabled = false; toastError(isNetErr(e) ? 'No internet' : e); });
   };
 }
-$('pyStock').onclick = $('pyCombos').onclick = e => { const b = e.target.closest('[data-py]'); if (b) openPyItem(b.dataset.py); };
+$('pyStock').onclick = e => { const h = e.target.closest('[data-ph]'); if (h) return openPyHistory(h.dataset.ph); const b = e.target.closest('[data-py]'); if (b) openPyItem(b.dataset.py); };
+$('pyCombos').onclick = e => { const b = e.target.closest('[data-py]'); if (b) openPyItem(b.dataset.py); };
 $('pyActs2').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyBatch(b.dataset.v); };
 // many combos / products at once (today's parcels, or returns)
 function openPyBatch(action) {
@@ -3368,6 +3369,28 @@ function openPyItem(name) {
     '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">With you</span><span class="tg rb">' + qtyTxt(have) + (it.combo ? ' combos' : ' pcs') + '</span></div>' +
     '<div class="acts" id="pyActs" style="grid-template-columns:1fr 1fr"><button data-v="Used"><span>📦</span>Own parcel</button><button data-v="Return"><span>🔄</span>Own return</button></div>');
   $('pyActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyForm(b.dataset.v, it); };
+}
+// tap a product at the main place: its movement history, newest first, with the stock left after each line
+function openPyHistory(name) {
+  const it = pyItems().filter(x => x.name === name && !x.combo)[0]; if (!it) return;
+  const cur = PD.stock[name] || 0, combos = {};
+  (PD.combos || []).forEach(c => combos[c[0]] = c[1] || []);
+  const rows = [];
+  (PD.entries || []).forEach(e => {
+    if (e.dmg || e.place !== PD.party || ['Sent', 'Used', 'Return', 'Came back'].indexOf(e.a) < 0) return;
+    const comp = e.combo ? (combos[e.item] || []).filter(x => x[0] === name)[0] : null;
+    const q = e.combo ? (comp ? e.qty * (Number(comp[1]) || 0) : 0) : (e.item === name ? Number(e.qty) || 0 : 0);
+    if (q > 0) rows.push({ e: e, q: q, eff: e.a === 'Sent' || e.a === 'Return' ? q : -q });
+  });
+  let bal = cur; rows.forEach(r => { r.after = bal; bal -= r.eff; });   // walk back from today's stock
+  const kind = { Sent: ['🚚', 'Received from home'], Return: ['🔄', 'Return'], 'Came back': ['↩️', 'Sent back home'] };
+  const list = rows.length ? rows.map(r => { const k = r.e.a === 'Used' ? ['📦', r.e.for === 'Own use' ? 'Own use' : 'Order parcel'] : kind[r.e.a];
+    return '<div class="ent"><span class="ic">' + k[0] + '</span><span class="tx"><b>' + esc(k[1]) + ' · ' + qtyTxt(r.q) + ' pcs</b><small>' + esc([dayLabel(r.e.d), r.e.combo ? 'combo: ' + r.e.item : '', r.e.note].filter(Boolean).join(' · ')) +
+      '</small></span><span class="am">' + (r.eff > 0 ? '+' : '−') + qtyTxt(r.q) + '<br><small>left ' + qtyTxt(r.after) + '</small></span></div>'; }).join('')
+    : '<div class="empty">No history yet</div>';
+  const acts = pyHas('used') || pyHas('return') ? '<div class="acts" id="pyHistActs" style="grid-template-columns:1fr 1fr;margin-top:10px">' + (pyHas('used') ? '<button data-v="Used"><span>📦</span>Own parcel</button>' : '') + (pyHas('return') ? '<button data-v="Return"><span>🔄</span>Own return</button>' : '') + '</div>' : '';
+  openSheet('📦 ' + esc(name) + ' · history', '<div class="card" style="display:flex;align-items:center"><span style="flex:1;color:var(--muted)">At ' + esc(PD.party) + ' now</span><span class="tg rb">' + qtyTxt(cur) + ' pcs</span></div><div class="slist">' + list + '</div>' + acts);
+  if ($('pyHistActs')) $('pyHistActs').onclick = e => { const b = e.target.closest('[data-v]'); if (b) openPyForm(b.dataset.v, it); };
 }
 function openPyForm(action, it) {
   const used = action === 'Used';
